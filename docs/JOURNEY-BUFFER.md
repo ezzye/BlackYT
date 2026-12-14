@@ -1,10 +1,6 @@
-# Journey buffer — v0.7.0 test update
+# Journey buffer
 
-This test update improves listening through short signal gaps and reduces repeated start–stop playback. The preceding rc2 build passed the physical Pixel check: 120 seconds of offline locked-screen progress, a natural transition to the next cached song, and automatic recovery of an uncached episode about 8.4 seconds after reconnecting. The automated check muted app audio; audible quality and a real Underground journey remain owner checks. The main website download now serves the v0.7.0-rc4 release candidate.
-
-## Install the update
-
-Download **BlackYT-Android-v0.7.0-rc4.apk** from the [test release](https://github.com/ezzye/BlackYT/releases/tag/v0.7.0-rc4). Open it in Files/Downloads and install over your existing BlackYT. The package uses the existing signing identity and versionCode 73. Do not uninstall or clear app storage: your saved playlists and episodes are kept when Android installs a compatible update. If Android reports a signing conflict, stop and contact blackyt@streamit2.me. Developer options, USB debugging, Termux and a running Mac are not needed for ordinary installation or listening.
+BlackYT temporarily saves audio to help with gaps in reception. Use the [Android install guide](INSTALL.md) to update. Keep the installed copy and choose **Update** so Android can preserve your playlists and episodes.
 
 ## Before going underground
 
@@ -46,3 +42,5 @@ Long-press the tiny icon for its full status. Screen-reader descriptions include
 No connection is needed to inspect the audio already saved on this phone. Existing audio whose complete size is unknown stays Part saved until actual preparation/resolution supplies trustworthy size information. The update preserves the original cache expiry; inspecting an item does not extend it.
 
 Rc3 also passed the Pixel offline/locked playback, natural queue transition and uncached recovery regression. See [rc3 device evidence](testing/pixel-offline-readiness-20261107.json) and [icon UI checks](testing/offline-icon-ui-20261107.json).
+
+In the earlier rc2 Pixel check the app advanced through 120 seconds offline with the screen locked, continued to the next cached song and recovered an uncached episode about 8.4 seconds after reconnection. The test muted app audio. It does not establish audible quality on a real Underground journey.

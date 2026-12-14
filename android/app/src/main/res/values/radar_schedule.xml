@@ -1,0 +1,10 @@
+<resources>
+    <string name="radar_bbc_loading">Getting the BBC schedule…</string>
+    <string name="radar_week_loading">Getting 7 days from the BBC…</string>
+    <string name="radar_bbc_unavailable">BBC schedule · UK time</string>
+    <string name="radar_day_summary">UK time  ·  ☆ saves a show</string>
+    <plurals name="radar_week_summary">
+        <item quantity="one">UK time  ·  %d show</item>
+        <item quantity="other">UK time  ·  %d shows</item>
+    </plurals>
+</resources>

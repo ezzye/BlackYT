@@ -1,0 +1,67 @@
+{
+  "versionName": "0.8.0-rc2-native",
+  "versionCode": 76,
+  "checked": "2026-12-14",
+  "baseVersion": "0.8.0-rc1-native",
+  "signedReleaseInstalled": true,
+  "installedApkMatchesArtifact": true,
+  "sha256": "def849312d2463072bf4effbb45086ba1621f7efb536bb0f71b4562a18550686",
+  "tests": 99,
+  "unitFailures": 0,
+  "unitTestVariants": {
+    "debug": {
+      "tests": 99,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 35
+    },
+    "release": {
+      "tests": 99,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 35
+    }
+  },
+  "lintErrors": 0,
+  "lintWarnings": 19,
+  "lintWarningsInRadarFiles": 0,
+  "signedDeviceTests": 14,
+  "device": "Pixel 10 Pro XL, Android 17 (API 37)",
+  "deviceTestSuite": "uk.blackyt.app.RadarDeviceTest",
+  "upgradeTestSuite": "uk.blackyt.app.RadarUpgradeDeviceTest",
+  "upgradeChecks": {
+    "sameSigningIdentity": true,
+    "existingPlaylistsMatch": true,
+    "existingListeningDataMatch": true,
+    "preparationPreferencesMatch": true,
+    "searchPreferencesMatch": true,
+    "personalRadarDataMatch": true,
+    "testPackageRestored": true
+  },
+  "discovery": {
+    "bbcSource": "https://www.bbc.co.uk/sounds/stations",
+    "bbcIndexPairs": 71,
+    "bbcLivePageTitlesChecked": 71,
+    "pixelSoundAppHandoffs": [
+      "Radio 6 Music",
+      "Radio 1Xtra",
+      "Radio London"
+    ],
+    "directoryService": "https://api.radio-browser.info/",
+    "queryByName": "Jazz FM",
+    "queryByGenre": "UK garage",
+    "ukOnlyPagesReturned": 7,
+    "compactDefaultFromCount": 7,
+    "stressCase": "100 stations, 50 shows on the last station. Selecting show 50 brought its Catch-up action into view.",
+    "testData": "Device tests use a separate, per-test store. No BBC stations are automatically added."
+  },
+  "limits": [
+    "The live page checks confirm destination titles, not audio, human listening or round-the-clock availability.",
+    "BBC Sounds held the first Back action after opening a station. A further Back or returning to BlackYT restored the chooser.",
+    "Radio Browser coverage and station websites change. Results are candidates, with a web search fallback."
+  ],
+  "ownerListening": "Pending",
+  "publicRelease": false
+}

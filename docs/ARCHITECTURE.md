@@ -13,7 +13,16 @@ flowchart LR
   NP -->|fresh Googlevideo audio URL| S
   S -->|direct HTTPS audio| GV[Googlevideo stream]
   S -->|MediaSession| OS[Android notification and lock screen]
+  UI --> R[Music Radar]
+  R -->|online station search| RB[Radio Browser]
+  R -->|schedules and credits| BBC[BBC]
+  R -->|episodes and credits| NTS[NTS]
+  R -->|open a page| EX[Browser or broadcaster app]
+  R -->|artist and title on request| NP
+  R -->|confirmed recording| PL[Local BlackYT playlist]
 ```
+
+Radar uses an on-device BBC station index. Opening a schedule, show or episode requests public metadata. A confirmed playlist entry holds a YT video ID and metadata. The broadcaster plays the programme and keeps control of its audio. See the [data flows](../android/docs/PRIVACY.md#music-radar) and [schedule client](../android/app/src/main/java/uk/blackyt/app/BbcScheduleClient.java).
 
 The Java app uses NewPipe Extractor `v0.26.5` for on-device search, filtering, creator lookup, channel video pages, and stream extraction. Media3 `1.9.3` plays the selected progressive audio URL in an Android foreground media service with a native media session. Audio requests go directly from the phone to YT's Googlevideo host; BlackYT has no cloud relay or separate advertising layer. There is no sign-in or offline audio download. YT can change its service and break search, extraction, or playback.
 

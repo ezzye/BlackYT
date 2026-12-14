@@ -1,6 +1,6 @@
 # BlackYT FAQ
 
-BlackYT website: https://blackyt.streamit2.me/
+[Download BlackYT.apk](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) · [Installation and updates](INSTALL.md) · [Check the release](../android/docs/RELEASE.md)
 
 ## Which devices can run BlackYT?
 
@@ -10,15 +10,23 @@ BlackYT is for Android only and requires Android 8.0 or newer. iPhone and iPad a
 
 No. A normal install from the public release needs only the Android phone and an internet connection. Developer options and USB debugging are for developers installing test builds from a computer. BlackYT does not need root access, bootloader unlocking, or a custom certificate.
 
-## Why does Android ask to allow installation from Chrome or Files?
+## Why does Android ask for permission to install apps?
 
-Android asks you to allow the specific app that opened the downloaded APK to install apps. On a Pixel, open **Settings → Apps → Special app access → Install unknown apps → Chrome → Allow from this source**. If you opened the APK from Files, choose Files instead. You can switch that permission off after installing. Other Android brands may use different labels. See [Google Pixel's installation help](https://support.google.com/pixelphone/answer/7391672).
+The permission belongs to the app that opens the APK. Check the name displayed by Android. It may be Chrome, Files or Download Manager. If you recognise the source and trust the download, grant it just for installation and turn it off again afterwards. See the [Android screenshots and instructions](INSTALL.md).
 
-If you see a Play Protect, “not verified,” developer-verification, work, or school restriction, stop and contact the maintainer or your administrator. Do not disable protection or try to bypass a restriction. See the [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq?hl=en).
+If Google Play Protect offers to scan a new app, [review what the scan sends](https://support.google.com/googleplay/answer/2812853). Choose **Scan app** if you agree or cancel. Keep protection on. Stop if you get a harmful-app warning, verification failure or device administrator block.
 
 ## How do I install it?
 
-Open the [v0.7.0-rc5 release page](https://github.com/ezzye/BlackYT/releases/tag/v0.7.0-rc5) and download **BlackYT-Android-v0.7.0-rc5.apk** (versionCode 74) from Assets. See [INSTALL.md](INSTALL.md) for steps.
+[Download BlackYT.apk](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) on your Android phone. Open the finished download and choose **Install** or **Update**. See the [full guide](INSTALL.md). Anyone can download and read the documentation without a GitHub account.
+
+## How do I add a station, show or track?
+
+- **Station.** In **Radar → Find stations** browse BBC Sounds or choose **Internet** to search by station name or genre. Only suitable public website links appear. Check the address. **＋ Add** also lets you enter a station or show yourself.
+- **Show.** In **Find shows**, choose a BBC station, tap **7 days** and search by presenter. Star the show. **★ Favourites** keeps it handy even if you remove its station.
+- **Track.** Open a BBC or NTS episode with published credits. Tap **＋ Playlist**, check the suggested recording and choose a local playlist. A remix or a radio edit can be different. You can keep the credit in **Saved finds** without selecting a recording.
+
+Live and catch-up audio opens at the broadcaster. External services may require an account or limit access. BlackYT does not copy a broadcast, identify audio through the microphone or write to a Spotify account. Read the [Radar walkthrough](../android/README.md#music-radar).
 
 ## Why is the app called BlackYT when my old icon says BlackYT Phone?
 
@@ -86,9 +94,9 @@ See [YT region-availability help](https://support.google.com/youtube/answer/9257
 Final v0.5.0 checks: **20 release unit tests and 14 phone instrumentation tests passed**; release lint had zero errors and 19 warnings. A complete 208.564-second song advanced naturally to the next queued track on mobile data. The full two-minute sample stayed locked/display asleep, and both conditions held at the next track. USB remained connected; playback was app-muted. See the versioned verification JSON for evidence and limits.
 
 
-## Journey-buffer test update
+## Journey buffer
 
-The current v0.7.0-rc5 release candidate includes a six-hour bounded audio cache and stronger rebuffering. See the [journey-buffer guide](JOURNEY-BUFFER.md) for installation, network/data controls, limits and the completed controlled Pixel test and remaining real-journey listening check.
+BlackYT includes a six-hour bounded audio cache and stronger rebuffering. See the [journey-buffer guide](JOURNEY-BUFFER.md) for installation, network/data controls, limits and the completed controlled Pixel test and remaining real-journey listening check.
 
 ### What does the small saved-audio icon mean?
 

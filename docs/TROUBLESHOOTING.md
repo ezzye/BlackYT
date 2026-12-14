@@ -1,6 +1,6 @@
 # BlackYT troubleshooting
 
-BlackYT website: https://blackyt.streamit2.me/
+[Download BlackYT.apk](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) · [Installation and updates](INSTALL.md) · [Check the release](../android/docs/RELEASE.md)
 
 Start with the issue that best matches what you see. For safety warnings about the APK, follow the stop instructions below; do not turn off Android protections to make an installation proceed.
 
@@ -8,13 +8,24 @@ Start with the issue that best matches what you see. For safety warnings about t
 
 | What you see | What to do |
 | --- | --- |
-| Release page or APK is missing | Use the [v0.7.0-rc5 release page](https://github.com/ezzye/BlackYT/releases/tag/v0.7.0-rc5) and choose **BlackYT-Android-v0.7.0-rc5.apk** under **Assets**, not the source-code ZIP. |
-| I cannot find the downloaded APK | In Chrome, open **⋮ → Downloads**. Or open Android's **Files** app and choose **Downloads**. Look for the exact `.apk` filename. Wait for the download to finish before opening it. |
-| Android says Chrome or Files cannot install apps from this source | Android controls this separately for each app that opens an APK. On a Pixel, go to **Settings → Apps → Special app access → Install unknown apps → Chrome → Allow from this source**. If Files opened the APK, choose Files instead. Return to Downloads and open the APK again. Labels differ on other phones. You can turn the permission off after installation. [Google Pixel help](https://support.google.com/pixelphone/answer/7391672). |
-| Android shows a Play Protect, “not verified,” developer-verification, work, or school warning or block | Stop. Do not turn off Play Protect or bypass the warning. Contact the project maintainer, your organization administrator, or consult the [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq?hl=en). |
+| Release page or APK is missing | Open the [latest GitHub release](https://github.com/ezzye/BlackYT/releases/latest) in your phone browser, expand **Assets** and select **BlackYT.apk**. The source archives are for developers. |
+| I cannot find the downloaded APK | Open **Chrome → ⋮ → Downloads** or **Files → Downloads**. Look for the most recent **BlackYT.apk**. Wait until the download is complete. |
+| Android asks to allow this source | Check Android is showing the browser, Files or Download Manager you used. If you trust the download, allow that source only and turn it off again afterwards. [See screenshots and instructions](INSTALL.md). |
+| Play Protect offers a scan | Read [Google’s explanation](https://support.google.com/googleplay/answer/2812853). If you agree, choose **Scan app** and wait for the result. Otherwise cancel. |
+| An app is flagged, verification fails or a device policy blocks it | Stop. Leave Play Protect and other protections on. Ask the maintainer or your device administrator. [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq). |
 | “App not installed,” “Problem parsing the package,” or the download will not open | Check that the phone runs Android 8.0 or newer, that the download completed, and that the name ends exactly in `.apk`. Download the APK asset again from the release page. If the same message remains, stop and contact the maintainer with the message and phone model. |
 | “App not installed because the package conflicts with an existing package” or a signature error | Do not uninstall your current app or clear its data to experiment. Updates need the same signing key as the installed copy. Contact the maintainer and include the exact error. |
 | Settings asks for Developer options or USB debugging | A normal phone install should not need either setting. Do not switch them on for this installation. If Android or a managed-device policy requires extra verification, stop and contact the maintainer or administrator. |
+
+## Music Radar
+
+| What you see | What to try |
+| --- | --- |
+| No Radar tab | Open **BlackYT**. Check the [release version](../android/docs/RELEASE.md) and [update](INSTALL.md) if needed. The older BlackYT Phone web shortcut is separate. |
+| I cannot find my station | Check spelling and clear active filters. Switch between **BBC Sounds** and **Internet**. If the directory has no usable page, try **＋ Add → Add station** with its official HTTPS website. |
+| Some days are missing | Tap **Try again** or open **BBC Sounds ↗**. Schedules use UK time. A service may be part-time. Check **7 days** and try a different date. |
+| No tracklist or song match | Check the broadcaster’s episode page. Some shows have no credits. For an unlisted mix, keep the episode or bookmark the credit in **Saved finds**. A different recording may be offered. Check artist, title and version before adding it. |
+| The show opens outside BlackYT | Live and catch-up playback uses the broadcaster’s site or app. Availability, sign-in and regional restrictions are up to the broadcaster. |
 
 ## Search and playback
 
@@ -54,9 +65,9 @@ Start with the issue that best matches what you see. For safety warnings about t
 If these steps do not help, [open a support issue](https://github.com/ezzye/BlackYT/issues/new) and include the phone model, Android version, exact error text, and which step you reached. Do not send passwords, signing keys, access tokens, or private account information.
 
 
-## Journey-buffer test update
+## Journey buffer
 
-The current v0.7.0-rc5 release candidate includes a six-hour bounded audio cache and stronger rebuffering. See the [journey-buffer guide](JOURNEY-BUFFER.md) for installation, network/data controls, limits and the completed controlled Pixel test and remaining real-journey listening check.
+BlackYT includes a six-hour bounded audio cache and stronger rebuffering. See the [journey-buffer guide](JOURNEY-BUFFER.md) for installation, network/data controls, limits and the completed controlled Pixel test and remaining real-journey listening check.
 
 ### What does the small saved-audio icon mean?
 
@@ -64,7 +75,7 @@ A green check means **Ready offline**: the whole selected audio file is currentl
 
 ## Playlist stops at the start despite Ready offline
 
-First update to rc4: use Download Android on the BlackYT website, open the APK and choose **Update** over your existing app. Do not uninstall: this preserves your saved playlists. Developer options, USB debugging and Termux are not needed. Rc4 can refresh a conflicting temporary buffer automatically once without mixing audio formats.
+[Update BlackYT](INSTALL.md) over the installed app. Keep your existing copy and its data. BlackYT can refresh a conflicting temporary buffer once without mixing audio formats.
 
 If still stuck, open track options and choose **Retry current song**, then check your connection. As a last resort, open Journey buffer and choose **Clear saved audio**. This clears the six-hour temporary cache, not your saved playlists. Ready offline reflects audio saved at that time; it cannot guarantee indefinite service availability. Buffered seconds count the current song only.
 

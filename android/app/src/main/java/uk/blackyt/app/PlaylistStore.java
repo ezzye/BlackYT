@@ -63,10 +63,15 @@ public final class PlaylistStore {
         for (Playlist p : list()) if (p.id.equals(id)) return p;
         return null;
     }
-    public Playlist create(String name) {
+    public Playlist create(String name) { return create(name,null); }
+
+    /** Create and add the chosen recording in the same write. Cancelled pickers leave no empty playlist. */
+    Playlist create(String name, Entry first) {
         String safe=cleanName(name);
+        JSONArray tracks = new JSONArray();
+        if (first != null) tracks.put(checked(first));
         synchronized (LOCK) {
-            JSONArray data=read();
+            JSONArray data=readForAddition();
             if (data.length() >= MAX_PLAYLISTS) throw new IllegalArgumentException("Playlist limit reached.");
             for (int i=0; i<data.length(); i++) {
                 JSONObject existing=data.optJSONObject(i);
@@ -76,7 +81,7 @@ public final class PlaylistStore {
             long now=System.currentTimeMillis();
             String id=java.util.UUID.randomUUID().toString();
             JSONObject item=new JSONObject();
-            try { item.put("id",id).put("name",safe).put("createdAtMs",now).put("updatedAtMs",now).put("tracks",new JSONArray()); }
+            try { item.put("id",id).put("name",safe).put("createdAtMs",now).put("updatedAtMs",now).put("tracks",tracks); }
             catch (Exception impossible) { throw new IllegalStateException(impossible); }
             data.put(item); write(data); return decode(item);
         }
@@ -88,9 +93,10 @@ public final class PlaylistStore {
     public int addAll(String playlistId, List<Entry> entries) {
         if (entries == null || entries.isEmpty()) return 0;
         synchronized (LOCK) {
-            JSONArray data=read(); JSONObject p=find(data,playlistId);
+            JSONArray data=readForAddition(); JSONObject p=find(data,playlistId);
             if (p == null) return 0;
-            JSONArray tracks=p.optJSONArray("tracks"); if (tracks == null) tracks=new JSONArray();
+            JSONArray tracks=p.optJSONArray("tracks");
+            if (tracks == null) throw new IllegalArgumentException("This playlist could not be read. Its data has been kept.");
             java.util.Set<String> known=new java.util.HashSet<>();
             for (int i=0; i<tracks.length(); i++) {
                 JSONObject stored=tracks.optJSONObject(i);
@@ -98,10 +104,8 @@ public final class PlaylistStore {
             }
             List<JSONObject> additions=new ArrayList<>();
             for (Entry entry : entries) {
-                if (entry == null || entry.track == null || entry.track.id == null
-                        || !entry.track.id.matches("[A-Za-z0-9_-]{11}"))
-                    throw new IllegalArgumentException("Choose valid YT results.");
-                if (known.add(entry.track.id)) additions.add(encode(entry.track,entry.rules));
+                JSONObject track = checked(entry);
+                if (known.add(entry.track.id)) additions.add(track);
             }
             if (tracks.length() + additions.size() > MAX_TRACKS_PER_PLAYLIST)
                 throw new IllegalArgumentException("This playlist cannot hold all selected items. Remove some items and try again.");
@@ -142,6 +146,12 @@ public final class PlaylistStore {
         for (int i=0; i<data.length(); i++) { JSONObject p=data.optJSONObject(i); if (p != null && id.equals(p.optString("id"))) return p; }
         return null;
     }
+    private static JSONObject checked(Entry entry) {
+        if (entry == null || entry.track == null || entry.track.id == null
+                || !entry.track.id.matches("[A-Za-z0-9_-]{11}"))
+            throw new IllegalArgumentException("Choose valid YT results.");
+        return encode(entry.track,entry.rules);
+    }
     private static JSONObject encode(YouTubeRepository.Track t, YouTubeRepository.Rules r) {
         JSONObject o=new JSONObject();
         try { o.put("id",t.id).put("title",limit(t.title,240)).put("channel",limit(t.channel,160))
@@ -165,9 +175,15 @@ public final class PlaylistStore {
         }
         return new Playlist(id,name,p.optLong("createdAtMs",0),p.optLong("updatedAtMs",0),entries);
     }
-    private JSONArray read() {
+    private JSONArray readForAddition() {
         try { return new JSONArray(preferences.getString(KEY,"[]")); }
-        catch(Exception ignored) { return new JSONArray(); }
+        catch(Exception problem) {
+            throw new IllegalArgumentException("Playlists could not be read. Your data has been kept.",problem);
+        }
+    }
+    private JSONArray read() {
+        try { return readForAddition(); }
+        catch(IllegalArgumentException ignored) { return new JSONArray(); }
     }
     private void write(JSONArray data) { preferences.edit().putString(KEY,data.toString()).apply(); }
     private static String cleanName(String name) {
