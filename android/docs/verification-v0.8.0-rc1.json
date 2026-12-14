@@ -1,0 +1,65 @@
+{
+  "versionName": "0.8.0-rc1-native",
+  "versionCode": 75,
+  "checked": "2026-12-14",
+  "baseVersion": "0.7.0-rc5-native",
+  "signedReleaseInstalled": true,
+  "installedApkMatchesArtifact": true,
+  "sha256": "c5c4b6b8e3dd2d34576c13d2d4da68451c74c524c171c713684ab3ae78c7980c",
+  "tests": 84,
+  "unitFailures": 0,
+  "unitTestVariants": {
+    "debug": {
+      "tests": 84,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 20
+    },
+    "release": {
+      "tests": 84,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 20
+    }
+  },
+  "lintErrors": 0,
+  "lintWarnings": 19,
+  "lintWarningsInRadarFiles": 0,
+  "signedDeviceTests": 8,
+  "device": "Pixel 10 Pro XL, Android 17 (API 37)",
+  "deviceTestSuite": "uk.blackyt.app.RadarDeviceTest",
+  "upgradeTestSuite": "uk.blackyt.app.RadarUpgradeDeviceTest",
+  "upgradeChecks": {
+    "sameSigningIdentity": true,
+    "existingPlaylistsMatch": true,
+    "existingListeningDataMatch": true,
+    "preparationPreferencesMatch": true,
+    "searchPreferencesMatch": true,
+    "testPackageRestored": true
+  },
+  "radio": {
+    "starterStations": 4,
+    "observedProviderPagesDuringPixelTrial": {
+      "live": 3,
+      "series": 3,
+      "datedEpisodes": 3,
+      "unsignedRadio": 1
+    },
+    "finalArtifactOutboundChecks": "All ten addresses, a saved episode source and a Spotify search verified via Android ActivityMonitor.",
+    "search": "Music returned 20 results including Nina Simone's Come Ye without autoplay.",
+    "queue": "A temporary paused item remained queued while browsing and marking radio.",
+    "cleanStart": {
+      "stations": 4,
+      "finds": 0
+    }
+  },
+  "limits": [
+    "Dated selections are curated. Full tracklists and playback stay with the stations.",
+    "Unsigned Radio text sharing was checked using a sample Android SEND intent.",
+    "No Spotify sign-in, saved-library action or third-party audio quality check."
+  ],
+  "ownerListening": "Pending",
+  "publicRelease": false
+}

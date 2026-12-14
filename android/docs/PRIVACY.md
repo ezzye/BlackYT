@@ -32,3 +32,9 @@ Contact: blackyt@streamit2.me · Unsigned Media Ltd.
 ## v0.7.0-rc1 temporary journey cache
 
 The test update replaces the opening-only cache with a 256 MiB private on-device cache and absolute six-hour per-stream lifetime. Expired ranges are not served; cleanup occurs while the app is active or on its next start. Played bytes are saved; optional preparation covers up to two queued items (about20minutes/24MiB each) and one visible prefix. Upcoming preparation stays unmetered-only by default; mobile data is opt-in. Descriptors bind video/rules/audio identity without retaining signed URLs. Off or Clear saved audio removes saved bytes, not playlists. Physical Pixel validation is pending; see ../../docs/JOURNEY-BUFFER.md.
+
+## Music Radar in the 0.8.0 test build
+
+Music Radar keeps stations, show pages, tracklist links, saved finds, timestamps and notes in separate app-private preferences. The built-in programme picks and artwork ship with the app. Pasting or sharing a station page or sharing a selected artist and title presents a draft locally. There is no directory server, remote catalogue update, microphone access, radio recording or rebroadcasting. A live mark is the time of the tap. A catch-up offset is entered by the listener.
+
+Opening a page hands its URL to the browser or matching app. The destination can see normal browsing information and may use its own cookies or account. Use public links and avoid URLs that contain private access tokens. **Find in BlackYT** sends artist and title through the existing YT search. **Spotify** sends those terms to Spotify through a web search link. Neither action sends personal notes. Removing a station or show keeps existing finds and their original links. Remove unwanted finds separately in Saved finds.

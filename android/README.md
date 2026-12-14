@@ -10,9 +10,20 @@ The current native release candidate is [v0.7.0-rc5](https://github.com/ezzye/Bl
 
 The old Chrome PWA home-screen app was labelled **BlackYT Phone** and belongs to the separate legacy v0.2.0 Termux setup. The native APK does not need that installation.
 
+## Music Radar in the 0.8.0-rc1 test build
+
+The local Android build adds **Radar** between Search and Library. The public download above remains a separate release.
+
+- Start with **Interplanetary Criminal** on Rinse FM, **Radiant Life with Ruby Savage** on NTS, **Gilles Peterson** on Worldwide FM and **Unsigned Radio** on Streamit2.me. **Live** opens that station’s current output. **Catch-up** opens the selected series. Start the player on the provider’s site.
+- Use **Radar → ＋ Add → Add station** with a name and a station page. Use **Add show**, pick a station or **New station and show**, and enter the series name and page. Only have a show link? Leave both station fields empty and BlackYT will display its domain. A show can have its own tracklist URL. Share a single HTTPS page from a browser to BlackYT to prefill these forms. Always check the address before saving.
+- Use **⋮** on a card to add another show, edit names and links, move the station to the top or remove it. Use **Make first show** on another show to feature it on the card. Removing a station keeps your finds. **Suggestions & removed stations** offers starter choices, Mi-Soul and the NTS archive show UK Garage Evolutions.
+- Tap a dated **Track picks** row, then **Save track**. These are small editorial selections from named episodes. Use **Full tracklist** for the provider’s list. Where you can select text, share one **Artist – Title** pair (or two lines) to BlackYT. Check the order in the editable preview and confirm to save. For live radio use **Mark live**, then **Saved finds → Add details** to enter a channel, song title or clue. For catch-up choose **Mark time** and enter the position in the external player. No microphone or audio recognition is used.
+- On Unsigned Radio, share an individual song to BlackYT or paste its track link. Keep the original link in **Saved finds**. **Find in BlackYT** starts a search. **Spotify** opens a Spotify search. Check the version before adding a result to a playlist. BlackYT never writes to a Spotify account.
+- Open **Library → Music Radar · Saved finds** to return later. Station pages and searches need connectivity. Saved links and notes remain available offline. Up to 100 stations, 50 shows per station and 500 finds are stored locally.
+
 ## Home, search, and listen
 
-1. Bottom navigation switches between **Home**, **Search**, **Library**, and **Queue**. Home has **Jump back in** and editable Explore topics. Search offers **Music**, **All videos**, and **Creators**. All videos includes spoken videos; creator pages show and page through available videos. Share or open supported YT links in BlackYT to preview before playback; shared timestamps are retained.
+1. Bottom navigation switches between **Home**, **Search**, **Radar** (0.8.0 test build), **Library**, and **Queue**. Home has **Jump back in** and editable Explore topics. Search offers **Music**, **All videos**, and **Creators**. All videos includes spoken videos; creator pages show and page through available videos. Share or open supported YT links in BlackYT to preview before playback; shared timestamps are retained.
 2. Recent-play history stores public track metadata and original artwork references locally; **Home → More (⋮) → Clear listening history** removes it. The last eight search phrases are stored locally and can also be cleared. Version 0.6.0 adds named playlists and optional suggestions; suggestions are never added automatically.
 3. Search with the compact search field, its action button, or the keyboard Search/Enter action. Paste a YT link or enter a phrase. Choose **Music**, **All videos**, or **Creators**; open **Filters** for optional include-any and exclude-any terms in video search. Music classification depends on YT metadata and is not guaranteed. BlackYT does not automatically classify videos as podcasts and does not provide RSS or subscription features.
 4. Use **Load more** for further pages, up to 200 matches. Tap a result to play it immediately. **Add** appends it to the FIFO queue. Queue items can be removed.

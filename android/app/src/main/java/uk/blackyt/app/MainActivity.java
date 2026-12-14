@@ -64,12 +64,15 @@ public final class MainActivity extends android.app.Activity {
     private static final String KEY_RECENTS = "recent_searches";
     private static final String KEY_HISTORY = "played_tracks";
     private static final int BG = Color.rgb(18, 18, 18);
-    private static final int PANEL = Color.rgb(32, 32, 32);
-    private static final int PANEL_LIGHT = Color.rgb(40, 40, 40);
-    private static final int CREAM = Color.rgb(255, 255, 255);
-    private static final int MUTED = Color.rgb(179, 179, 179);
-    private static final int LIME = Color.rgb(190, 242, 100);
-    private static final int TAB_HOME = 0, TAB_SEARCH = 1, TAB_LIBRARY = 2, TAB_QUEUE = 3;
+    static final int PANEL = Color.rgb(32, 32, 32);
+    static final int PANEL_LIGHT = Color.rgb(40, 40, 40);
+    static final int CREAM = Color.rgb(255, 255, 255);
+    static final int MUTED = Color.rgb(179, 179, 179);
+    static final int LIME = Color.rgb(190, 242, 100);
+    private static final int TAB_HOME = 0, TAB_SEARCH = 1, TAB_LIBRARY = 2, TAB_QUEUE = 3, TAB_RADAR = 4;
+    private static final String RADAR_STATE = "radar_state";
+    private RadarPage radar;
+    private boolean searchFromRadar;
     private static final int SEARCH_LIMIT = 200;
 
     private final ExecutorService searches = Executors.newFixedThreadPool(2);
@@ -308,6 +311,7 @@ public final class MainActivity extends android.app.Activity {
     };
 
     private void releasePageViews() {
+        if (radar != null) radar.detach();
         if (pageHost != null) cancelArtworkInTree(pageHost);
         queryInput = null;
         resultsBox = null;
@@ -353,9 +357,12 @@ public final class MainActivity extends android.app.Activity {
         getWindow().getDecorView().setSystemUiVisibility(0);
         artworkLoader = new ArtworkLoader(this);
         readHistory();
+        radar = new RadarPage(this, this::findRadarTrack);
         buildShell();
-        showTab(TAB_HOME);
+        Bundle radarState = state == null ? null : state.getBundle(RADAR_STATE);
+        showTab(radarState == null ? TAB_HOME : TAB_RADAR);
         connectController();
+        if (radarState != null) { radar.restore(radarState); return; }
         Intent launch = getIntent();
         if (handleIncomingLink(launch)) return;
         if (BuildConfig.DEBUG && launch != null) {
@@ -448,10 +455,12 @@ public final class MainActivity extends android.app.Activity {
         releasePageViews();
         fullPlayer = false;
         bottomTabs.setVisibility(View.VISIBLE);
+        if (tab != TAB_SEARCH) searchFromRadar = false;
         currentTab = tab;
         pageHost.removeAllViews();
         if (tab == TAB_HOME) pageHost.addView(buildHomePage(), new LinearLayout.LayoutParams(-1, -1));
         else if (tab == TAB_SEARCH) pageHost.addView(buildSearchExperience(), new LinearLayout.LayoutParams(-1, -1));
+        else if (tab == TAB_RADAR) pageHost.addView(radar.build(), new LinearLayout.LayoutParams(-1, -1));
         else if (tab == TAB_LIBRARY) pageHost.addView(buildLibraryPage(), new LinearLayout.LayoutParams(-1, -1));
         else pageHost.addView(buildQueueExperience(), new LinearLayout.LayoutParams(-1, -1));
         updateTabs();
@@ -1000,11 +1009,13 @@ public final class MainActivity extends android.app.Activity {
     private void updateTabs() {
         if (bottomTabs == null) return;
         bottomTabs.removeAllViews();
-        String[] labels = {"Home", "Search", "Library", "Queue"};
-        int[] icons = {R.drawable.ic_nav_home, R.drawable.ic_nav_search, R.drawable.ic_nav_library, R.drawable.ic_nav_queue};
+        int[] tabs = {TAB_HOME, TAB_SEARCH, TAB_RADAR, TAB_LIBRARY, TAB_QUEUE};
+        String[] labels = {"Home", "Search", "Radar", "Library", "Queue"};
+        int[] icons = {R.drawable.ic_nav_home, R.drawable.ic_nav_search, R.drawable.ic_nav_radar,
+                R.drawable.ic_nav_library, R.drawable.ic_nav_queue};
         for (int i = 0; i < labels.length; i++) {
-            final int tab = i;
-            boolean selected = i == currentTab;
+            final int tab = tabs[i];
+            boolean selected = tab == currentTab;
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
@@ -1457,6 +1468,8 @@ public final class MainActivity extends android.app.Activity {
         if (currentTab == TAB_SEARCH && creatorPageUrl != null) {
             closeCreatorPage(); return;
         }
+        if (currentTab == TAB_RADAR && radar.back()) return;
+        if (currentTab == TAB_SEARCH && searchFromRadar) { showTab(TAB_RADAR); return; }
         if (currentTab != TAB_HOME) { showTab(TAB_HOME); return; }
         finish();
     }
@@ -1714,7 +1727,7 @@ public final class MainActivity extends android.app.Activity {
     private void showAbout() {
         new android.app.AlertDialog.Builder(this)
                 .setTitle("About BlackYT")
-                .setMessage("BlackYT is an educational listening prototype. This app contains no in-app advertising or analytics SDKs. Search, artwork and audio requests go directly to YT/Google services, which receive your IP address and request information. Creator-recorded sponsorships can remain in content. Saved episodes, history and progress are stored on this device. Use content only where you have permission, and respect copyright, licences and the law.")
+                .setMessage("BlackYT is an educational listening prototype. This app contains no in-app advertising or analytics SDKs. Search, artwork and audio requests go directly to YT/Google services, which receive your IP address and request information. Creator-recorded sponsorships can remain in content. Saved episodes, history, progress and Music Radar finds stay on this device. Radar opens station pages and Spotify searches in the destination app or browser. Use content only where you have permission, and respect copyright, licences and the law.")
                 .setPositiveButton("Got it", null)
                 .show();
     }
@@ -1834,7 +1847,7 @@ public final class MainActivity extends android.app.Activity {
         return root;
     }
 
-    private LinearLayout row() {
+    LinearLayout row() {
         LinearLayout line = new LinearLayout(this);
         line.setOrientation(LinearLayout.HORIZONTAL);
         line.setGravity(Gravity.CENTER_VERTICAL);
@@ -1856,7 +1869,7 @@ public final class MainActivity extends android.app.Activity {
         return field;
     }
 
-    private Button button(String value, boolean primary) {
+    Button button(String value, boolean primary) {
         Button b = new Button(this);
         b.setText(value);
         b.setTextSize(14);
@@ -1872,7 +1885,7 @@ public final class MainActivity extends android.app.Activity {
         return b;
     }
 
-    private TextView text(String value, int size, int color, boolean bold) {
+    TextView text(String value, int size, int color, boolean bold) {
         TextView t = new TextView(this);
         t.setText(value);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
@@ -1890,7 +1903,7 @@ public final class MainActivity extends android.app.Activity {
         return icon;
     }
 
-    private ImageButton iconButton(int drawable, String description, int tint) {
+    ImageButton iconButton(int drawable, String description, int tint) {
         ImageButton button = new ImageButton(this);
         button.setImageResource(drawable);
         button.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -1923,27 +1936,27 @@ public final class MainActivity extends android.app.Activity {
         return image;
     }
 
-    private void touchFeedback(View view, int radius) {
+    void touchFeedback(View view, int radius) {
         // Foreground preserves artwork/selected colours while showing native press feedback.
         view.setForeground(new RippleDrawable(android.content.res.ColorStateList.valueOf(Color.argb(55, 255, 255, 255)),
                 null, background(Color.WHITE, radius)));
         view.setFocusable(true);
     }
 
-    private GradientDrawable background(int color, int radius) {
+    GradientDrawable background(int color, int radius) {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(color);
         shape.setCornerRadius(dp(radius));
         return shape;
     }
 
-    private LinearLayout.LayoutParams lp(int widthPx, int heightPx, int left, int top, int right, int bottom) {
+    LinearLayout.LayoutParams lp(int widthPx, int heightPx, int left, int top, int right, int bottom) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(widthPx, heightPx);
         p.setMargins(dp(left), dp(top), dp(right), dp(bottom));
         return p;
     }
 
-    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
+    int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private String format(long seconds) {
         seconds = Math.max(0, seconds);
         return seconds >= 3600 ? String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60)
@@ -1999,8 +2012,14 @@ public final class MainActivity extends android.app.Activity {
         super.onPause();
     }
 
+    @Override protected void onSaveInstanceState(Bundle state) {
+        if (currentTab == TAB_RADAR && !fullPlayer) state.putBundle(RADAR_STATE, radar.snapshot());
+        super.onSaveInstanceState(state);
+    }
+
     @Override protected void onDestroy() {
         destroyed = true;
+        if (radar != null) radar.destroy();
         preparationViews.clear();
         PlaybackPreparation.get(this).update("screen", java.util.Collections.emptyList());
         searchGeneration++;
@@ -2019,7 +2038,15 @@ public final class MainActivity extends android.app.Activity {
         }
         super.onDestroy();
     }
+    private void findRadarTrack(String query) {
+        switchSearchMode(true, false);
+        searchFromRadar = true;
+        queryInput.setText(query);
+        search();
+    }
+
     private void enterSearch(String query, boolean musicOnly, boolean creators) {
+        searchFromRadar = false;
         creatorMode = creators;
         musicMode = musicOnly;
         creatorPageUrl = null;
@@ -2061,11 +2088,19 @@ public final class MainActivity extends android.app.Activity {
         if (incoming == null) return false;
         try {
             YtLink.Result link = YtLink.parse(incoming);
+            radar.closeEditors();
             if (!link.isVideo()) { openCreator(link.channelUrl); return true; }
             enterSearch(link.canonicalUrl, false, false);
             showPlaybackFeedback("Shared link ready. Choose Play or Save; playback has not started.");
         } catch (IllegalArgumentException invalid) {
-            showPlaybackFeedback("Share a public YT video or creator link with BlackYT.");
+            RadarLinks.Share share = Intent.ACTION_SEND.equals(intent.getAction())
+                    ? RadarLinks.share(incoming) : null;
+            if (share != null) {
+                // A share is a draft. Recreating the activity must not import or replay it.
+                setIntent(new Intent(this, MainActivity.class));
+                showTab(TAB_RADAR);
+                radar.receive(share);
+            } else showPlaybackFeedback("Share a YT link, one HTTPS page or an artist – title pair.");
         }
         return true;
     }
@@ -2080,6 +2115,10 @@ public final class MainActivity extends android.app.Activity {
         LinearLayout root = pageColumn(scroll);
         root.addView(text("Your Library", 26, CREAM, true), lp(-1, dp(52), 0, 0, 0, 4));
         root.addView(text("Saved on this phone. Return to an episode where you left off.", 13, MUTED, false), lp(-1, -2, 0, 0, 0, 14));
+        TextView radioFinds = modeChip("Music Radar · Saved finds", false);
+        radioFinds.setOnClickListener(v -> { radar.openSaved(); showTab(TAB_RADAR); });
+        root.addView(radioFinds, lp(-1, -2, 0, 0, 0, 10));
+        radioFinds.setMinHeight(dp(48));
         List<PlaylistStore.Playlist> savedPlaylists=playlists.list();
         LinearLayout playlistHeading=row();
         playlistHeading.addView(text("Playlists · " + savedPlaylists.size(),18,CREAM,true),new LinearLayout.LayoutParams(0,dp(48),1));
