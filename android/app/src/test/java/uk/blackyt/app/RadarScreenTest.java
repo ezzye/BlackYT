@@ -86,9 +86,9 @@ public class RadarScreenTest {
 
     @Test public void favouriteShowAndStationHaveSeparateActionsAndCatchUpSurvivesRecreation() {
         RadarStore store = new RadarStore(org.robolectric.RuntimeEnvironment.getApplication());
-        RadarStore.Station station = store.stations().get(1);
+        RadarStore.Station station = store.stations().get(0);
         store.toggleShow(new RadarStore.ShowLink(station,station.shows.get(0)));
-        store.toggleFavourite("rinse");
+        store.toggleFavourite("nts");
         start(new Intent());
         click("Radar tab");
         click("Show favourites");
@@ -97,10 +97,10 @@ public class RadarScreenTest {
         controller = Robolectric.buildActivity(MainActivity.class).create(saved);
         activity = controller.get();
         assertNull(shadowOf(activity).getNextStartedActivity());
-        expectWeb("Open show Radiant Life","https://www.nts.live/shows/ruby-savage");
-        click("Unfavourite show Radiant Life");
+        expectWeb("Open show Interplanetary","https://www.rinse.fm/shows/interplanetary-criminal");
+        click("Unfavourite show Interplanetary");
         assertTrue(store.favouriteShows().isEmpty());
-        assertTrue(store.favourites().contains("rinse"));
+        assertTrue(store.favourites().contains("nts"));
         click("Show all stations");
         expectWeb("Catch-up · Radiant","https://www.nts.live/shows/ruby-savage");
     }
@@ -108,7 +108,8 @@ public class RadarScreenTest {
     @Test public void savesARealPickOnceAndKeepsTheSourceAndEscapedSpotifyQuery() {
         start(new Intent());
         click("Radar tab"); click("Show Track picks · 13 Sep");
-        expectWeb("Full tracklist · Radiant", "https://www.nts.live/shows/ruby-savage/episodes/ruby-savage-13th-september-2026");
+        assertNotNull(locate(activity.findViewById(android.R.id.content),"Full tracklist · Radiant"));
+        assertNotNull(locate(activity.findViewById(android.R.id.content),"Episodes · Radiant"));
         click("Save track Come Ye");
         assertEquals(1, new RadarStore(activity).finds().size());
         click("View saved finds for Come Ye");

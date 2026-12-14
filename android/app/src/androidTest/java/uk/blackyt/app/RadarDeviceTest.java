@@ -49,12 +49,18 @@ public final class RadarDeviceTest {
     private final String fixtureFile = "radar_ui_check_" + java.util.UUID.randomUUID();
     private final SharedPreferences radar = context.getSharedPreferences(fixtureFile, Context.MODE_PRIVATE);
     private final RadarStore store = new RadarStore(radar);
+    private final String playlistFile = "radar_playlist_check_" + java.util.UUID.randomUUID();
+    private final SharedPreferences playlistPrefs = context.getSharedPreferences(playlistFile,Context.MODE_PRIVATE);
+    private final PlaylistStore music = new PlaylistStore(playlistPrefs);
     private final ActivityLifecycleCallback inject = (instance, stage) -> {
         if (stage != Stage.PRE_ON_CREATE || !(instance instanceof MainActivity)) return;
         try {
             Field field = MainActivity.class.getDeclaredField("radarStore");
             field.setAccessible(true);
             field.set(instance, store);
+            Field library = MainActivity.class.getDeclaredField("playlists");
+            library.setAccessible(true);
+            library.set(instance,music);
         } catch (ReflectiveOperationException missing) { throw new AssertionError(missing); }
     };
     private final SharedPreferences ui = context.getSharedPreferences("blackyt_ui", 0);
@@ -75,6 +81,7 @@ public final class RadarDeviceTest {
         } finally {
             ActivityLifecycleMonitorRegistry.getInstance().removeLifecycleCallback(inject);
             context.deleteSharedPreferences(fixtureFile);
+            context.deleteSharedPreferences(playlistFile);
         }
         restoreKeys(ui, uiBefore, "query", "music", "creator_mode", "recent_searches", "include", "exclude");
     }
@@ -353,7 +360,9 @@ public final class RadarDeviceTest {
             expectPage(web, "Full tracklist · Gilles", "https://www.worldwidefm.net/episode/gilles-peterson-26-11-2026");
             click("Show Track picks · 13 Sep");
             String ruby = "https://www.nts.live/shows/ruby-savage/episodes/ruby-savage-13th-september-2026";
-            expectPage(web, "Full tracklist · Radiant", ruby);
+            click("Full tracklist · Radiant");
+            expectPage(web, "NTS · ", ruby);
+            click("Back from tracklist");
             click("Save track Come Ye"); click("View saved finds for Come Ye");
             assertTrue(web.isEmpty());
             expectPage(web, "Source · NTS", ruby);
@@ -479,6 +488,7 @@ public final class RadarDeviceTest {
         } finally { inst.removeMonitor(fresh); }
         settle();
         assertSame(store,read("radarStore"));
+        assertSame(music,read("playlists"));
     }
 
     @Test public void browse1XtraStarAProgrammeAndReturnToItsEpisodesAfterRelaunch() throws Exception {
@@ -521,7 +531,9 @@ public final class RadarDeviceTest {
             assertTrue(web.isEmpty());
             assertTrue(hasAction("Unfavourite show "+chosen.name));
             capture("xtra-starred");
-            expectPage(web,"Show · "+chosen.name,chosen.page);
+            click("Show · "+chosen.name);
+            expectPage(web,"BBC Sounds · "+chosen.name,chosen.page);
+            click("Back from episodes");
             String query = main(() -> input("Schedule search").getText().toString());
             recreateRadar();
             waitForListing();
@@ -531,11 +543,15 @@ public final class RadarDeviceTest {
             click("View show favourites");
             assertTrue(hasText("Favourite shows · 1"));
             assertFalse(hasAction("Manage BBC Radio 1Xtra"));
-            expectPage(web,"Open show "+chosen.name,chosen.page);
+            click("Open show "+chosen.name);
+            expectPage(web,"BBC Sounds · "+chosen.name,chosen.page);
+            click("Back from episodes");
             launch(new Intent());
             click("Radar tab"); click("Show favourites");
             assertTrue(visibleAction("Open show "+chosen.name));
-            expectPage(web,"Open show "+chosen.name,chosen.page);
+            click("Open show "+chosen.name);
+            expectPage(web,"BBC Sounds · "+chosen.name,chosen.page);
+            click("Back from episodes");
             click("Find shows"); fill("Show search",chosen.name); settle();
             assertTrue(visibleAction("Open show "+chosen.name));
             if (hasAction("Search 7 days · BBC Radio 1Xtra")) {
@@ -617,7 +633,9 @@ public final class RadarDeviceTest {
         try {
             fill("Show search","Ruby"); settle();
             click("Favourite show Radiant Life"); click("View show favourites");
-            expectPage(web,"Open show Radiant Life","https://www.nts.live/shows/ruby-savage");
+            click("Open show Radiant Life");
+            expectPage(web,"NTS · Radiant Life","https://www.nts.live/shows/ruby-savage");
+            click("Back from episodes");
             click("Find shows"); fill("Show search","NTS"); settle();
             expectPage(web,"Open schedule · NTS","https://www.nts.live/schedule");
             fill("Show search","Garage & soul"); settle();
@@ -818,6 +836,352 @@ public final class RadarDeviceTest {
     }
 
 
+    private void waitForControl(String description) {
+        await(() -> mainUnchecked(() -> views().stream().anyMatch(v -> desc(v).startsWith(description))),
+                40000,"No control " + description);
+        settle();
+    }
+
+    private void openTarget() throws Exception {
+        store.toggleShow(new RadarStore.ShowLink("BBC Radio 1Xtra","DJ Target",
+                "https://www.bbc.co.uk/sounds/brand/b0071ryj",false));
+        launch(new Intent());
+        click("Radar tab");
+        click("Show favourites");
+        click("Open show DJ Target");
+        waitForControl("Tracklist · ");
+        assertTrue(hasAction("BBC Sounds · DJ Target"));
+    }
+
+    private void waitForRecordings() {
+        await(() -> mainUnchecked(() -> views().stream().anyMatch(v ->
+                desc(v).startsWith("Create a playlist with this track") || desc(v).startsWith("Use recording · ")
+                        || desc(v).startsWith("Retry recording lookup"))),35000,"No music lookup result");
+        settle();
+    }
+
+    private void chooseRecording(String track) throws Exception {
+        waitForRecordings();
+        assertFalse("Music lookup failed for " + track,hasText("Couldn’t check recordings"));
+        assertFalse("No matching recording for " + track,hasText("No close recording found"));
+        if (hasAction("Use recording · ")) {
+            capture("recording-options");
+            String prefix = "Use recording · ";
+            String chosen = main(() -> views().stream().map(this::desc)
+                    .filter(s -> s.startsWith(prefix) && s.toLowerCase(java.util.Locale.ROOT)
+                            .contains(track.toLowerCase(java.util.Locale.ROOT)) && !s.contains("Check version"))
+                    .reduce((first,second) -> second).orElse(""));
+            assertFalse("No plausible version for " + track,chosen.isEmpty());
+            click(chosen);
+        }
+        assertTrue(hasAction("Create a playlist with this track"));
+        assertSame(music,read("playlists"));
+    }
+
+    private void reportTestRecording(PlaylistStore.Entry entry) {
+        // The fixture is isolated and only contains this test's explicitly chosen public results.
+        assertSame(music,read("playlists"));
+        assertTrue(entry.rules.musicOnly);
+        assertTrue(entry.track.id.matches("[A-Za-z0-9_-]{11}"));
+        android.os.Bundle info = new android.os.Bundle();
+        info.putString("stream","\nTest recording · " + entry.track.title + " · " + entry.track.channel
+                + " · " + entry.track.durationSeconds + "s · " + entry.track.id + "\n");
+        inst.sendStatus(2,info);
+    }
+
+    @Test public void djTargetEpisodeIntoANewAndExistingPlaylistWithNoManualSearch() throws Exception {
+        openTarget();
+        List<Intent> web = new ArrayList<>();
+        Instrumentation.ActivityMonitor monitor = monitorPages(web);
+        try {
+            capture("episodes");
+            // Available replays expire. After expiry use the same public programme page.
+            fill("Episode search","Double Embargo"); settle();
+            boolean inArchive = hasAction("Tracklist · Double Embargo!");
+            if (inArchive) click("Tracklist · Double Embargo!");
+            else { launch(share("https://www.bbc.co.uk/programmes/m0034yss")); choose("View tracklist"); }
+            waitForControl("Add to playlist · Deyah");
+            assertTrue(hasText("27 tracks"));
+            assertTrue(hasText("1:25"));
+            assertTrue(hasText("Mak10 Remix"));
+            assertTrue(web.isEmpty());
+            capture("tracklist");
+            expectPage(web,"BBC Sounds · Double Embargo!","https://www.bbc.co.uk/sounds/play/m0034yss");
+            fill("Track search","Mr Eazi"); settle();
+            assertTrue(visibleAction("Add to playlist · Sugar Daddy by Mr Eazi"));
+            assertFalse(hasAction("Add to playlist · Deyah"));
+            capture("filter");
+            click("Add to playlist · Sugar Daddy by Mr Eazi");
+            chooseRecording("Sugar Daddy");
+            assertTrue(music.list().isEmpty());
+            assertTrue(store.finds().isEmpty());
+            assertSilent();
+            capture("recording");
+            click("Create a playlist with this track");
+            fill("Playlist name","1Xtra finds");
+            recreateRadar();
+            assertEquals("1Xtra finds",main(() -> input("Playlist name").getText().toString()));
+            assertTrue(music.list().isEmpty());
+            click("Cancel new playlist");
+            assertTrue(music.list().isEmpty());
+            click("Create a playlist with this track");
+            fill("Playlist name","1Xtra finds");
+            assertSame(music,read("playlists"));
+            click("Create playlist and add recording");
+            waitForControl("Add to playlist · Sugar Daddy");
+            assertEquals("Mr Eazi",main(() -> input("Track search").getText().toString()));
+            PlaylistStore.Playlist first = new PlaylistStore(playlistPrefs).list().get(0);
+            assertEquals("1Xtra finds",first.name);
+            assertEquals(1,first.entries.size());
+            assertTrue(first.entries.get(0).track.title.toLowerCase(java.util.Locale.ROOT).contains("sugar daddy"));
+            reportTestRecording(first.entries.get(0));
+            click("Add to playlist · Sugar Daddy");
+            chooseRecording("Sugar Daddy");
+            waitForControl("Already in 1Xtra finds");
+            assertFalse(hasAction("Add recording to 1Xtra finds"));
+            capture("duplicate");
+            click("Back from playlist");
+            assertTrue(hasText("✓ 1Xtra finds"));
+            capture("added");
+            fill("Track search","Skepta"); settle();
+            click("Add to playlist · Aloe Vera (feat. Asake) by Skepta");
+            chooseRecording("Aloe Vera");
+            capture("picker");
+            assertSame(music,read("playlists"));
+            click("Add recording to 1Xtra finds");
+            PlaylistStore.Playlist second = new PlaylistStore(playlistPrefs).get(first.id);
+            assertEquals(2,second.entries.size());
+            assertNotEquals(first.entries.get(0).track.id,second.entries.get(1).track.id);
+            assertTrue(second.entries.get(1).track.title.toLowerCase(java.util.Locale.ROOT).contains("aloe vera"));
+            reportTestRecording(second.entries.get(1));
+            assertTrue(store.finds().isEmpty());
+            assertTrue(web.isEmpty());
+            assertEquals(uiBefore.get("recent_searches"),ui.getAll().get("recent_searches"));
+            assertEquals(uiBefore.get("query"),ui.getAll().get("query"));
+            click("Back from tracklist");
+            if (inArchive) {
+                assertEquals("Double Embargo",main(() -> input("Episode search").getText().toString()));
+                waitForControl("Tracklist · Double Embargo!");
+            }
+            launch(new Intent());
+            click("Library tab");
+            click("Open playlist 1Xtra finds, 2 tracks");
+            assertTrue(hasText("2 tracks · saved on this phone"));
+            assertTrue(hasAction("Options for "+first.entries.get(0).track.title));
+            assertTrue(hasAction("Options for "+second.entries.get(1).track.title));
+            settle();
+            capture("library");
+            assertSilent();
+        } finally { inst.removeMonitor(monitor); }
+    }
+
+    @Test public void editedReplayUsesTheLabelsOfTheOriginalAndSavesTheMusicCredit() throws Exception {
+        openTarget();
+        fill("Episode search","WhatsApp Wednesday"); settle();
+        if (hasAction("Tracklist · WhatsApp Wednesday! · 9 Dec 2026"))
+            click("Tracklist · WhatsApp Wednesday! · 9 Dec 2026");
+        else { launch(share("https://www.bbc.co.uk/sounds/play/m0034ycq")); choose("View tracklist"); }
+        waitForControl("Add to playlist · ");
+        assertTrue(hasText("37 tracks"));
+        assertTrue(hasText("Original broadcast"));
+        capture("original");
+        click("Save for later · ");
+        assertEquals(1,store.finds().size());
+        RadarStore.Find kept = store.finds().get(0);
+        assertEquals("https://www.bbc.co.uk/sounds/play/m0034ycq",kept.url);
+        assertFalse(kept.title.isEmpty());
+        assertFalse(kept.artist.isEmpty());
+        assertTrue(kept.note.contains("Original broadcast"));
+        assertTrue(hasAction("Saved in finds · " + kept.title));
+        click("Saved in finds · " + kept.title);
+        assertEquals(1,store.finds().size());
+        assertTrue(music.list().isEmpty());
+        launch(new Intent());
+        click("Radar tab"); click("Saved finds ·");
+        assertTrue(hasAction("Add to playlist · " + kept.title));
+        click("Reopen tracklist · "+kept.title);
+        waitForControl("Saved in finds · "+kept.title);
+        assertTrue(hasText("Original broadcast"));
+        recreateRadar();
+        waitForControl("Saved in finds · "+kept.title);
+        assertTrue(hasText("Original broadcast"));
+        assertSilent();
+    }
+
+    @Test public void savedFindAndStationPickUseTheSamePlaylistFlow() throws Exception {
+        launch(new Intent()); click("Radar tab"); click("Show Track picks · 13 Sep");
+        assertTrue(hasAction("Add to playlist · Come Ye by Nina Simone"));
+        click("Add to playlist · Come Ye by Nina Simone");
+        click("Save this track in Saved finds");
+        assertEquals(1,store.finds().size());
+        assertTrue(music.list().isEmpty());
+        click("View saved finds for Come Ye");
+        click("Add to playlist · Come Ye by Nina Simone");
+        chooseRecording("Come Ye");
+        assertFalse(hasAction("Save this track in Saved finds"));
+        assertSame(music,read("playlists"));
+        click("Create a playlist with this track");
+        fill("Playlist name","NTS picks");
+        click("Create playlist and add recording");
+        assertEquals(1,new PlaylistStore(playlistPrefs).list().get(0).entries.size());
+        assertEquals(1,store.finds().size());
+        reportTestRecording(music.list().get(0).entries.get(0));
+        assertSilent();
+    }
+
+    @Test public void alternateMixOrAbsentSongCanBeKeptWithoutAddingAnUnrelatedResult() throws Exception {
+        launch(share("https://www.bbc.co.uk/sounds/play/m0034yss"));
+        choose("View tracklist");
+        waitForControl("Add to playlist · Deyah");
+        click("Add to playlist · Deyah");
+        waitForRecordings();
+        if (hasText("Check version") && !hasText("YouTube Music")) {
+            assertTrue(hasAction("Use recording · "));
+            assertFalse(hasAction("Create a playlist with this track"));
+            capture("remix");
+        }
+        assertTrue(music.list().isEmpty());
+        click("Save this track in Saved finds");
+        assertTrue(store.finds().get(0).title.contains("Mak10 Remix"));
+        fill("Track search","Pa Salieu"); settle();
+        click("Add to playlist · Bruk Up by Pa Salieu");
+        waitForRecordings();
+        if (hasText("No close recording found")) {
+            assertFalse(hasAction("Create a playlist with this track"));
+            assertTrue(hasAction("Retry recording lookup"));
+            capture("unavailable");
+        }
+        click("Save this track in Saved finds");
+        assertEquals(2,store.finds().size());
+        assertEquals("Pa Salieu Bruk Up",store.finds().get(0).query());
+        assertTrue(music.list().isEmpty());
+        assertSilent();
+    }
+
+    @Test public void sharedEpisodeRequiresATapAndHasAnOfficialSource() throws Exception {
+        launch(share("https://www.bbc.co.uk/sounds/play/m0034yss?partner=example"));
+        assertFalse(hasAction("Back from tracklist"));
+        choose("View tracklist");
+        waitForControl("Add to playlist · Deyah");
+        assertTrue(hasText("Double Embargo!"));
+        assertTrue(hasText("27 tracks"));
+        assertTrue(store.finds().isEmpty());
+        fill("Track search","unlikely artist query"); settle();
+        assertTrue(hasText("No matches in this episode"));
+        List<Intent> web = new ArrayList<>();
+        Instrumentation.ActivityMonitor monitor = monitorPages(web);
+        try {
+            expectPage(web,"BBC programme page · ","https://www.bbc.co.uk/programmes/m0034yss");
+        } finally { inst.removeMonitor(monitor); }
+        click("Clear track search");
+        click("Add to playlist · Deyah");
+        click("Back from playlist");
+        assertTrue(hasAction("Back from tracklist"));
+        assertTrue(music.list().isEmpty());
+        assertTrue(store.finds().isEmpty());
+        assertSilent();
+    }
+
+    @Test public void ntsArchiveAndSharedGarageEpisodeUsePublicCreditsAndPlaylistLookup() throws Exception {
+        launch(new Intent()); click("Radar tab");
+        click("Episodes · Radiant Life");
+        waitForControl("Tracklist · ");
+        assertTrue(hasAction("NTS · Radiant Life"));
+        fill("Episode search","13 Sep 2026"); settle();
+        if (hasAction("Tracklist · Radiant Life")) click("Tracklist · Radiant Life");
+        else {
+            click("Back from episodes"); click("Show Track picks · 13 Sep"); click("Full tracklist · Radiant");
+        }
+        waitForControl("Add to playlist · Come Ye by Nina Simone");
+        assertTrue(hasText("23 tracks"));
+        assertTrue(hasText("Silver Moon Beach"));
+        assertFalse(hasText("0:08"));
+        capture("nts-credits");
+        click("Save for later · Come Ye");
+        assertEquals(1,store.finds().size());
+        assertEquals("",store.finds().get(0).offset);
+        assertEquals("https://www.nts.live/shows/ruby-savage/episodes/ruby-savage-13th-september-2026",
+                store.finds().get(0).url);
+        click("Add to playlist · Come Ye");
+        chooseRecording("Come Ye");
+        assertSame(music,read("playlists"));
+        click("Create a playlist with this track"); fill("Playlist name","Archive finds");
+        click("Create playlist and add recording");
+        assertTrue(hasText("✓ Archive finds"));
+        assertEquals(1,music.list().get(0).entries.size());
+        launch(share("https://www.nts.live/shows/uk-garage-evolutions/episodes/true-north-big-ang-25th-july-2021"));
+        choose("View tracklist");
+        waitForControl("Add to playlist · Happy Times by Big Ang");
+        assertTrue(hasText("19 tracks"));
+        assertTrue(hasText("UK Garage Evolutions"));
+        recreateRadar();
+        waitForControl("Add to playlist · Happy Times by Big Ang");
+        capture("garage-credits");
+        assertTrue(hasAction("NTS · UK Garage Evolutions"));
+        assertSilent();
+    }
+
+    @Test public void emptyEpisodeAndOlderPagesRemainBrowsableFromASharedSeries() throws Exception {
+        launch(share("https://www.bbc.co.uk/sounds/brand/b006wkry"));
+        choose("Browse episodes");
+        waitForControl("Tracklist · ");
+        assertTrue(hasText("Newsbeat"));
+        fill("Episode search","No matching broadcast 12345"); settle();
+        if (hasAction("Older episodes")) {
+            click("Older episodes");
+            waitForControl("Newer episodes");
+            assertTrue(hasText("No matching episodes"));
+            click("Newer episodes");
+            waitForControl("Older episodes");
+            assertFalse(hasAction("Newer episodes"));
+        }
+        launch(share("https://www.bbc.co.uk/sounds/play/m00354d3"));
+        choose("View tracklist");
+        waitForControl("Save this episode for later");
+        assertTrue(hasText("Don Toliver gigs"));
+        assertFalse(hasAction("Add to playlist · "));
+        assertTrue(hasAction("BBC programme page · "));
+        capture("empty");
+        click("Save this episode for later");
+        assertTrue(hasText("✓ Episode in Saved finds"));
+        assertEquals(1,store.finds().size());
+        assertEquals("https://www.bbc.co.uk/sounds/play/m00354d3",store.finds().get(0).url);
+        click("Back from tracklist"); click("Saved finds ·");
+        click("Reopen tracklist · BBC episode");
+        waitForControl("BBC programme page · Don Toliver gigs");
+        assertTrue(hasText("✓ Episode in Saved finds"));
+        assertTrue(music.list().isEmpty());
+        assertSilent();
+    }
+
+    @Test public void dayScheduleOffersEpisodesAndAReplayOpensItsOwnTracklist() throws Exception {
+        launch(share("https://www.bbc.co.uk/sounds/schedules/bbc_1xtra"));
+        choose("Browse BBC Radio 1Xtra schedule");
+        waitForListing();
+        fill("Schedule search","DJ Target"); settle();
+        if (hasAction("Episodes · DJ Target")) {
+            click("Episodes · DJ Target");
+            waitForControl("Tracklist · ");
+            assertTrue(hasText("DJ Target"));
+            click("Back from episodes");
+            assertEquals("DJ Target",main(() -> input("Schedule search").getText().toString()));
+        }
+        fill("Schedule search",""); settle();
+        click("Previous day"); waitForListing();
+        String episode = main(() -> views().stream().map(this::desc)
+                .filter(d -> d.startsWith("Episode · ")).findFirst().orElse(""));
+        assertFalse("No replay on yesterday’s 1Xtra schedule",episode.isEmpty());
+        click(episode);
+        assertTrue(hasAction("Back from tracklist"));
+        await(() -> mainUnchecked(() -> views().stream().anyMatch(v ->
+                desc(v).startsWith("Add to playlist · ") || desc(v).startsWith("Save this episode for later"))),
+                30000,"Replay did not return credits or a confirmed empty list");
+        assertTrue(hasAction("BBC Sounds · "));
+        assertTrue(music.list().isEmpty());
+        assertTrue(store.finds().isEmpty());
+        assertSilent();
+    }
+
     @Test public void originalYtShareStillOpensAsTimedPreview() throws Exception {
         launch(share("https://youtu.be/EmaXeEdlJkI?t=205s"));
         assertEquals("https://www.youtube.com/watch?v=EmaXeEdlJkI&t=205s",
@@ -844,6 +1208,7 @@ public final class RadarDeviceTest {
         } finally { inst.removeMonitor(monitor); }
         settle();
         assertSame("A test must never use personal Radar data", store, read("radarStore"));
+        assertSame("A test must never use personal playlists", music, read("playlists"));
         assertTrue("No active BlackYT window", mainUnchecked(() -> !activity.isDestroyed()
                 && activity.getWindow().getDecorView().isAttachedToWindow()));
     }
@@ -949,7 +1314,7 @@ public final class RadarDeviceTest {
     }
     private void capture(String name) throws Exception {
         if (!"true".equals(InstrumentationRegistry.getArguments().getString("radar_capture"))
-                || read("radarStore") != store) return;
+                || read("radarStore") != store || read("playlists") != music) return;
         settle();
         Bitmap bitmap = main(() -> {
             View view = activity.findViewById(android.R.id.content);

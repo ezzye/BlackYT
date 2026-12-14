@@ -262,7 +262,10 @@ final class RadarSchedule {
         String stamp = (week ? WEEKDAY.format(item.start.atZone(UK)) + "  ·  " : "") + item.time();
         String action = week ? (item.show.episode ? "Episode" : "Show") : item.action(now);
         String tag = live && week ? "On air  ·  " : "";
-        title.addView(a.text(tag + stamp + "  ·  " + action + " ↗",13,live ? LIME : MUTED,true));
+        boolean series = !item.show.episode;
+        boolean tracks = "Episode".equals(action);
+        String target = tracks ? "Tracklist ›" : "Show".equals(action) && series ? "Episodes ›" : action + " ↗";
+        title.addView(a.text(tag + stamp + "  ·  " + target,13,live ? LIME : MUTED,true));
         String name = week ? item.show.name : item.title;
         title.addView(a.text(name,17,CREAM,true),a.lp(-1,-2,0,3,0,0));
         String detail = item.show.episode ? "Episode only" : week ? "" : item.subtitle;
@@ -274,14 +277,23 @@ final class RadarSchedule {
             sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
             title.addView(sub,a.lp(-1,-2,0,2,0,0));
         }
-        title.setContentDescription(action + " · " + name + " · " + stamp + " · BBC Sounds"
+        title.setContentDescription(action + " · " + name + " · " + stamp + " · " + target + " · BBC Sounds"
                 + (detail.isEmpty() ? "" : " · " + detail));
         title.setOnClickListener(v -> {
             rows.hideKeyboard();
-            page.openPage(week ? item.show.page : item.page(Instant.now()));
+            if (tracks) page.openTracklist(item.replay());
+            else if ("Show".equals(action) && series) page.openShow(item.show);
+            else page.openPage(week ? item.show.page : item.page(Instant.now()));
         });
         a.touchFeedback(title,10);
         row.addView(title,page.weight());
+        if (!week && series) {
+            Button archive = page.action("Episodes","Episodes · " + item.show.name + " · " + stamp,false,
+                    () -> { rows.hideKeyboard(); page.openShow(item.show); });
+            archive.setTextColor(LIME);
+            archive.setTextSize(13);
+            row.addView(archive);
+        }
         ImageButton star = page.showStar(item.show,() -> { rows.hideKeyboard(); render(true,false); });
         star.setContentDescription(star.getContentDescription() + " · " + stamp);
         row.addView(star);

@@ -1,0 +1,120 @@
+{
+  "versionName": "0.8.0-rc4-native",
+  "versionCode": 78,
+  "checked": "2026-12-14",
+  "baseVersion": "0.8.0-rc3-native",
+  "signedReleaseInstalled": true,
+  "installedApkMatchesArtifact": true,
+  "sha256": "5757eacb89541c86e8bc80a916b2ab9f5008b25732b57ec3c2b7b1d4f9d3757c",
+  "tests": 145,
+  "unitFailures": 0,
+  "unitTestVariants": {
+    "debug": {
+      "tests": 145,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 81
+    },
+    "release": {
+      "tests": 145,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 81
+    }
+  },
+  "lintErrors": 0,
+  "lintWarnings": 19,
+  "lintWarningsInRadarFiles": 0,
+  "signedDeviceTests": 27,
+  "device": "Pixel 10 Pro XL, Android 17 (API 37)",
+  "deviceTestSuite": "uk.blackyt.app.RadarDeviceTest",
+  "upgradeTestSuite": "uk.blackyt.app.RadarUpgradeDeviceTest",
+  "upgradeChecks": {
+    "sameSigningIdentity": true,
+    "existingPlaylistsMatch": true,
+    "existingListeningDataMatch": true,
+    "preparationPreferencesMatch": true,
+    "searchPreferencesMatch": true,
+    "personalRadarDataMatch": true,
+    "testPackageRestored": true
+  },
+  "episodeCredits": {
+    "comparison": "Checked the public titles and artist names against the broadcaster pages on the Mac. Each page below is a sample. The lists and recording availability can change.",
+    "BBC": [
+      {
+        "page": "https://www.bbc.co.uk/programmes/m0034yss",
+        "artistTitlePairs": 27,
+        "source": "replay"
+      },
+      {
+        "page": "https://www.bbc.co.uk/programmes/m0034ycq",
+        "artistTitlePairs": 37,
+        "source": "original broadcast"
+      },
+      {
+        "page": "https://www.bbc.co.uk/programmes/m0034zgx",
+        "artistTitlePairs": 12,
+        "source": "replay"
+      }
+    ],
+    "NTS": [
+      {
+        "page": "https://www.nts.live/shows/ruby-savage/episodes/ruby-savage-13th-september-2026",
+        "artistTitlePairs": 23,
+        "sameTitleAndJoinedArtistLabel": 23
+      },
+      {
+        "page": "https://www.nts.live/shows/ruby-savage/episodes/ruby-savage-6th-december-2026",
+        "artistTitlePairs": 28,
+        "sameTitleAndJoinedArtistLabel": 26
+      },
+      {
+        "page": "https://www.nts.live/shows/uk-garage-evolutions/episodes/true-north-big-ang-25th-july-2021",
+        "artistTitlePairs": 19,
+        "sameTitleAndJoinedArtistLabel": 16
+      }
+    ],
+    "NTSNote": "Matched title order and artist names, allowing for punctuation and the way the website groups guests and remix artists. Supporter timestamps are excluded.",
+    "normalPhoneRoute": "Radar to Find shows to 1Xtra to 7 days to DJ Target to Double Embargo! to a local Mr Eazi filter. Back returned to the episodes and the filtered schedule.",
+    "additionalPaths": [
+      "Newsbeat archive paging, an episode without published credits, Save episode and reopening a find.",
+      "Direct daily schedule replay, a shared BBC episode, a shared NTS garage episode and NTS archive navigation.",
+      "Rotation or activity recreation preserves the original-broadcast label, chosen recording and draft playlist name."
+    ]
+  },
+  "recordingCheck": {
+    "suite": "uk.blackyt.app.RadarLookupDeviceTest",
+    "sample": 8,
+    "aligned": 4,
+    "otherVersion": 2,
+    "noMatch": 2,
+    "checkArtist": 0,
+    "scope": "Eight selected Double Embargo! credits. Metadata comparison only. This does not establish audio identity or general catalogue coverage."
+  },
+  "playlistCheck": {
+    "scope": "Temporary test-only stores on the signed release. The test playlists were removed after each test.",
+    "recordings": [
+      {
+        "title": "Sugar Daddy",
+        "artist": "Mr Eazi"
+      },
+      {
+        "title": "Aloe Vera (feat. Asake)",
+        "artist": "Skepta"
+      },
+      {
+        "title": "Come Ye",
+        "artist": "Nina Simone"
+      }
+    ],
+    "newAndExisting": true,
+    "duplicateBlocked": true,
+    "reopenedAfterRelaunch": true,
+    "globalQueryPreserved": true,
+    "noAutoplay": true,
+    "unavailable": "A credit without a close result can be bookmarked. Plausible alternate recordings require a selection."
+  },
+  "scope": "Private installation only. No publishing, audio hosting or streaming changes. Playback quality and exact audio versions were not checked."
+}

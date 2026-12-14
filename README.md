@@ -22,7 +22,7 @@ Help improve accessibility, search, design, documentation or testing. You do not
 
 ## Music Radar in this branch
 
-The Android 0.8.0-rc3 test build includes **Radar**, three radio shows, Unsigned Radio and **Saved finds**. Use **Find stations** to browse 71 BBC Sounds services or search Radio Browser. In **Find shows**, choose **BBC Radio 1Xtra** to see its UK schedule. Tap **☆** beside a show to keep its episode list in **★ Favourites**. You can also star a show you added yourself. Live and catch-up links open the provider’s own player. See the [Radar guide](android/README.md#music-radar-in-the-080-rc3-test-build) and [privacy notes](android/docs/PRIVACY.md#music-radar-in-the-080-test-build). The public rc5 download above is unchanged.
+The Android 0.8.0-rc4 test build includes **Radar**, three radio shows, Unsigned Radio and **Saved finds**. Use **Find stations** to browse 71 BBC Sounds services or search Radio Browser. In **Find shows**, choose **BBC Radio 1Xtra** to see its UK schedule. Tap **☆** beside a show to keep its episode list in **★ Favourites**. Open a BBC or NTS episode to see its published music credits. Tap **＋ Playlist**, check the recording and choose a BlackYT playlist. You can also star a show you added yourself. Live and catch-up audio stays with the broadcaster. See the [Radar guide](android/README.md#music-radar-in-the-080-rc4-test-build) and [privacy notes](android/docs/PRIVACY.md#music-radar-in-the-080-test-build). The public rc5 download above is unchanged.
 
 ## v0.7.0-rc5: continue through the list
 

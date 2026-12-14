@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
 import java.util.TimeZone;
+import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
 
 import uk.blackyt.app.RadarCatalogue.Episode;
@@ -53,6 +54,11 @@ final class RadarPage {
     private FrameLayout shell;
     private RadarFinder finder;
     private RadarSchedule schedule;
+    private RadarProgramme episodes, tracklist;
+    private RadarPlaylist picker;
+    private final Map<String,RadarPlaylist.Selection> selections = new java.util.LinkedHashMap<>();
+    private final PlaylistStore playlists;
+    private final ExecutorService searches;
     private Map<String,ShowLink> showStars = java.util.Collections.emptyMap();
     private int showLimit = PAGE;
     private Set<String> favourites;
@@ -67,7 +73,10 @@ final class RadarPage {
     private List<Find> finds;
     private List<Station> stations;
 
-    RadarPage(MainActivity activity, Consumer<String> search, RadarStore store) {
+    RadarPage(MainActivity activity, Consumer<String> search, RadarStore store,
+              PlaylistStore playlists, ExecutorService searches) {
+        this.playlists = playlists;
+        this.searches = searches;
         a = activity;
         this.search = search;
         this.store = store;
@@ -100,6 +109,7 @@ final class RadarPage {
     }
 
     void detach() {
+        selections.clear();
         dismissSchedule();
         dismissFinder();
         tools = null;
@@ -131,6 +141,12 @@ final class RadarPage {
     void openSaved() { saved = true; findScroll = 0; }
 
     boolean back() {
+        if (picker != null) {
+            if (!picker.back()) finishPicker();
+            return true;
+        }
+        if (tracklist != null) { tracklist.close(); tracklist = null; pop(); return true; }
+        if (episodes != null) { episodes.close(); episodes = null; pop(); return true; }
         if (schedule != null) { finishSchedule(); return true; }
         if (finder != null) { finishFinder(); return true; }
         if (saved) { switchSection(false); return true; }
@@ -159,6 +175,9 @@ final class RadarPage {
         state.putBoolean("starredOnly", starredOnly);
         if (finder != null) state.putBundle("finder", finder.snapshot());
         if (schedule != null) state.putBundle("schedule", schedule.snapshot());
+        if (episodes != null) state.putBundle("episodes",episodes.snapshot());
+        if (tracklist != null) state.putBundle("tracks",tracklist.snapshot());
+        if (picker != null) state.putBundle("picker",picker.snapshot());
         state.putInt("showLimit",showLimit);
         state.putBoolean("showsCollapsed",showsCollapsed);
         state.putBundle("draft", forms.snapshot());
@@ -184,6 +203,17 @@ final class RadarPage {
             BbcStation bbc = BbcStation.fromPage(listing.getString("station",""));
             if (bbc != null) openSchedule(bbc,listing);
         }
+        Bundle shows = state.getBundle("episodes"), tracks = state.getBundle("tracks");
+        if (shows != null) {
+            episodes = RadarProgramme.restore(a,this,shows);
+            push(episodes.build(shows));
+        }
+        if (tracks != null) {
+            tracklist = RadarProgramme.restore(a,this,tracks);
+            push(tracklist.build(tracks));
+        }
+        Bundle match = state.getBundle("picker");
+        if (match != null) openPicker(RadarPlaylist.restore(match),match);
         if (state.getBundle("draft") != null) forms.open(state.getBundle("draft"));
         else if (state.containsKey("share")) receive(new RadarLinks.Share(state.getString("share"), "", ""));
     }
@@ -327,12 +357,12 @@ final class RadarPage {
         info.setMinimumHeight(a.dp(57));
         info.setGravity(Gravity.CENTER_VERTICAL);
         info.addView(a.text(link.name,16,CREAM,true));
-        boolean sounds = link.key.startsWith("bbc:");
-        String target = link.episode ? "Episode only" : sounds ? "Episodes" : "Show";
-        info.addView(a.text(link.station + "  ·  " + target + " ↗",13,MUTED,false),a.lp(-1,-2,0,2,0,0));
+        String target = !RadioProgramme.series(link).isEmpty() ? "Episodes ›"
+                : RadioProgramme.fromPage(link.page) != null ? "Tracklist ›" : link.episode ? "Episode only ↗" : "Show ↗";
+        info.addView(a.text(link.station + "  ·  " + target,13,MUTED,false),a.lp(-1,-2,0,2,0,0));
         info.setContentDescription("Open " + (link.episode ? "episode " : "show ") + link.name + " · "
                 + link.station + " · " + RadarLinks.host(link.page));
-        info.setOnClickListener(v -> openPage(link.page));
+        info.setOnClickListener(v -> openShow(link));
         a.touchFeedback(info,10);
         row.addView(info,weight());
         row.addView(showStar(link,changed));
@@ -455,16 +485,81 @@ final class RadarPage {
     void openSchedule(BbcStation bbc, Bundle state) {
         dismissSchedule();
         schedule = new RadarSchedule(a,this,bbc);
-        shell.getChildAt(shell.getChildCount()-1).setVisibility(View.GONE);
-        shell.addView(schedule.build(state),new FrameLayout.LayoutParams(-1,-1));
+        push(schedule.build(state));
     }
 
     private void dismissSchedule() {
+        if (picker != null) { picker.close(); picker = null; pop(); }
+        if (tracklist != null) { tracklist.close(); tracklist = null; pop(); }
+        if (episodes != null) { episodes.close(); episodes = null; pop(); }
         if (schedule == null) return;
         schedule.close();
         schedule = null;
+        pop();
+    }
+
+    private void push(View view) {
+        shell.getChildAt(shell.getChildCount()-1).setVisibility(View.GONE);
+        shell.addView(view,new FrameLayout.LayoutParams(-1,-1));
+    }
+
+    private void pop() {
         shell.removeViewAt(shell.getChildCount()-1);
         shell.getChildAt(shell.getChildCount()-1).setVisibility(View.VISIBLE);
+    }
+
+    void openShow(ShowLink link) {
+        if (!RadioProgramme.series(link).isEmpty()) {
+            episodes = new RadarProgramme(a,this,link,null);
+            push(episodes.build(null));
+        } else {
+            RadioProgramme.Episode episode = RadioProgramme.fromPage(link.page);
+            if (episode == null) openPage(link.page);
+            else openTracklist(episode);
+        }
+    }
+
+    void openTracklist(RadioProgramme.Episode episode) {
+        tracklist = new RadarProgramme(a,this,null,episode);
+        push(tracklist.build(null));
+    }
+
+    private String creditKey(Find find) { return find.artist.length() + ":" + find.artist + find.title; }
+
+    RadarPlaylist.Selection selection(Find f) { return selections.get(creditKey(f)); }
+
+    void remember(Find f, RadarPlaylist.Selection choice) {
+        selections.put(creditKey(f),choice);
+        if (selections.size() > 40) selections.remove(selections.keySet().iterator().next());
+    }
+
+    Button playlistButton(Find f) {
+        Button add = action("＋ Playlist","Add to playlist · " + f.title + " by " + f.artist,false,
+                () -> openPicker(f,null));
+        add.setTextColor(LIME);
+        return add;
+    }
+
+    private void openPicker(Find find, Bundle state) {
+        if (tracklist != null) tracklist.hideKeyboard();
+        picker = new RadarPlaylist(a,this,playlists,searches,find);
+        push(picker.build(state));
+    }
+
+    void finishPicker() {
+        if (picker == null) return;
+        picker.close();
+        picker = null;
+        pop();
+        if (tracklist != null) tracklist.resume();
+    }
+
+    private Button catchUp(Station station, Show show, boolean primary) {
+        ShowLink link = new ShowLink(station,show);
+        String action = !BbcProgramme.series(link).isEmpty() ? "Episodes"
+                : RadioProgramme.fromPage(link.page) != null ? "Tracklist" : "";
+        return action.isEmpty() ? external("Catch-up",show.name,show.page,primary)
+                : action(action,action + " · " + show.name,primary,() -> openShow(link));
     }
 
     void finishSchedule() {
@@ -501,7 +596,7 @@ final class RadarPage {
         if (!s.live.isEmpty()) buttons.addView(external(s.unsigned() ? "Open station" : "Live", s.name, s.live, true), weight());
         BbcStation bbc = BbcStation.fromPage(s.live);
         if (bbc != null && !hasShow) buttons.addView(scheduleButton(s,bbc), weight());
-        if (hasShow) buttons.addView(external("Catch-up", s.shows.get(0).name, s.shows.get(0).page, s.live.isEmpty()), weight());
+        if (hasShow) buttons.addView(catchUp(s,s.shows.get(0),s.live.isEmpty()), weight());
         if (s.unsigned()) buttons.addView(action("Save track link", "Save track link from " + s.name, false,
                 () -> forms.track(s.name, "", "", "", false, true)), weight());
         else if (!s.live.isEmpty()) buttons.addView(action("Mark live", "Mark live on " + s.name, false,
@@ -517,7 +612,7 @@ final class RadarPage {
                 row.addView(a.text(show.name, 17, CREAM, true), weight());
                 row.addView(more("Manage show " + show.name, () -> showMenu(s, show)));
                 card.addView(row, a.lp(-1, -2, 0, 12, 0, 0));
-                card.addView(external("Catch-up", show.name, show.page, false), a.lp(-1, -2, 0, 4, 0, 0));
+                card.addView(catchUp(s,show,false), a.lp(-1, -2, 0, 4, 0, 0));
             }
             episode(card, s, show, sleeve.accent());
         }
@@ -529,6 +624,12 @@ final class RadarPage {
 
     private void episode(LinearLayout card, Station station, Show show, int accent) {
         Episode e = RadarCatalogue.example(show);
+        if (!NtsProgramme.series(show.page).isEmpty()) {
+            Button episodes = action("Browse episodes","Episodes · "+show.name,false,
+                    () -> openShow(new ShowLink(station,show)));
+            episodes.setTextColor(LIME);
+            card.addView(episodes,a.lp(-1,-2,0,7,0,0));
+        }
         if (!show.tracks.isEmpty()) card.addView(external("Tracklist", show.name, show.tracks, false),
                 a.lp(-1, -2, 0, 6, 0, 0));
         if (e == null) return;
@@ -548,24 +649,27 @@ final class RadarPage {
         if (!shown) return;
         String label = station.name + " · " + show.name + " · " + e.date;
         String copy = e.selections.length == 0 ? "No tracklist confirmed. Mark the elapsed time so you can return to this mix."
-                : "A few selections from this episode. Open the station’s page for the full list.";
+                : "A few selections from this episode. Tap Full tracklist to see more.";
         card.addView(a.text(copy, 13, MUTED, false));
         for (String[] song : e.selections) {
             Find candidate = new Find(null, label, e.url, song[0], song[1], "", "", System.currentTimeMillis(), false);
-            boolean already = false;
-            for (Find f : finds) if (candidate.sameAs(f)) { already = true; break; }
+            boolean already = isSaved(candidate);
             LinearLayout row = a.row();
             LinearLayout description = column();
             description.addView(a.text(song[1], 15, CREAM, true));
             description.addView(a.text(song[0], 13, MUTED, false));
-            row.addView(description, weight());
-            if (already) row.addView(action("✓ Saved", "View saved finds for " + song[1], false, () -> switchSection(true)));
+            card.addView(description,a.lp(-1,-2,3,10,3,0));
+            row.addView(playlistButton(candidate),weight());
+            if (already) row.addView(action("✓ Saved", "View saved finds for " + song[1], false, () -> switchSection(true)),weight());
             else row.addView(action("Save track", "Save track " + song[1] + " by " + song[0], false,
-                    () -> quickSave(new Find(null, label, e.url, song[0], song[1], "", "", System.currentTimeMillis(), false))));
+                    () -> quickSave(new Find(null, label, e.url, song[0], song[1], "", "", System.currentTimeMillis(), false))),weight());
             card.addView(row, a.lp(-1, -2, 0, 9, 0, 0));
         }
         LinearLayout actions = a.row();
-        actions.addView(external(e.selections.length == 0 ? "Episode" : "Full tracklist", show.name, e.url, false), weight());
+        RadioProgramme.Episode archive = RadioProgramme.fromPage(e.url);
+        actions.addView(archive == null
+                ? external(e.selections.length == 0 ? "Episode" : "Full tracklist",show.name,e.url,false)
+                : action("Full tracklist","Full tracklist · "+show.name,false,() -> openTracklist(archive)),weight());
         actions.addView(action("Mark time", "Mark episode time for " + show.name, false,
                 () -> forms.track(label, e.url, "", "", true, false)), weight());
         card.addView(actions, a.lp(-1, -2, 0, 10, 0, 4));
@@ -594,6 +698,8 @@ final class RadarPage {
             if (!f.note.isEmpty()) card.addView(a.text(f.note, 15, CREAM, false), a.lp(-1, -2, 0, 4, 0, 0));
             String stamp = (f.offset.isEmpty() ? "" : "At " + f.offset + " · ") + clock.format(new Date(f.time));
             card.addView(a.text(stamp, 13, MUTED, false), a.lp(-1, -2, 0, 5, 0, 0));
+            if (!f.artist.isEmpty() && !f.title.isEmpty())
+                card.addView(playlistButton(f),a.lp(-1,-2,3,8,3,0));
             if (!f.query().isEmpty()) {
                 LinearLayout lookup = a.row();
                 lookup.addView(action("Find in BlackYT", "Find in BlackYT: " + f.query(), true, () -> search.accept(f.query())), weight());
@@ -601,6 +707,9 @@ final class RadarPage {
                 card.addView(lookup, a.lp(-1, -2, 0, 10, 0, 0));
             }
             LinearLayout links = a.row();
+            RadioProgramme.Episode episode = RadioProgramme.fromPage(f.url);
+            if (episode != null) links.addView(action("Tracklist","Reopen tracklist · " + findName(f),false,
+                    () -> openTracklist(episode)),weight());
             if (!f.url.isEmpty()) links.addView(external("Source", f.label, f.url, false), weight());
             links.addView(action(f.query().isEmpty() ? "Add details" : "Edit", "Edit find " + findName(f), false, () -> forms.edit(f)), weight());
             card.addView(links, a.lp(-1, -2, 0, 7, 0, 0));
@@ -617,6 +726,8 @@ final class RadarPage {
         if (!f.artist.isEmpty()) return f.artist;
         if (f.live) return "Live moment";
         if (!f.offset.isEmpty()) return "Episode moment";
+        if (!BbcProgramme.episodeId(f.url).isEmpty()) return "BBC episode";
+        if (NtsProgramme.fromPage(f.url) != null) return "NTS episode";
         if (RadarLinks.isUnsignedTrack(f.url))
             return Uri.parse(f.url).getLastPathSegment().replace('-', ' ');
         return "Saved find";
@@ -738,6 +849,12 @@ final class RadarPage {
         if (stations == null) return;
         String host = RadarLinks.host(shared.url);
         Menu menu = new Menu("From " + host);
+        if (RadarLinks.showKey(shared.url).startsWith("bbc:"))
+            menu.add("Browse episodes",() -> openShow(new ShowLink("BBC","BBC Sounds",shared.url,false)));
+        if (!NtsProgramme.series(shared.url).isEmpty())
+            menu.add("Browse episodes",() -> openShow(new ShowLink("NTS","NTS",shared.url,false)));
+        RadioProgramme.Episode episode = RadioProgramme.fromPage(shared.url);
+        if (episode != null) menu.add("View tracklist",() -> openTracklist(episode));
         BbcStation found = BbcStation.fromPage(shared.url);
         if (found != null) {
             menu.add("Browse " + found.name + " schedule",() -> {
@@ -824,11 +941,30 @@ final class RadarPage {
         toast(result != f ? "Already in Saved finds" : edit ? "Find updated" : "Saved on this phone");
     }
 
-    private void quickSave(Find f) {
+    boolean isSaved(Find find) {
+        if (finds == null) return false;
+        boolean unsigned = RadarLinks.isUnsignedTrack(find.url);
+        for (Find other : finds) {
+            if (find.id.equals(other.id)) return true;
+            if (!unsigned && (!find.artist.equalsIgnoreCase(other.artist) || !find.title.equalsIgnoreCase(other.title))) continue;
+            if (find.sameAs(other)) return true;
+        }
+        return false;
+    }
+
+    void saveCredit(Find f) {
+        run(() -> {
+            quickSave(f);
+            if (tracklist != null && picker == null) tracklist.resume();
+        });
+    }
+
+    void quickSave(Find f) {
         Find result = store.putFind(f);
         render(scroll.getScrollY());
         toast(result != f ? "Already in Saved finds" : f.live
-                ? "Time saved for " + f.label + ". Add a clue in Saved finds." : "Track saved in Saved finds");
+                ? "Time saved for " + f.label + ". Add a clue in Saved finds." : f.query().isEmpty()
+                ? "Episode saved in Saved finds" : "Track saved in Saved finds");
     }
 
     void toast(String message) {

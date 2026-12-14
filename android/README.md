@@ -10,7 +10,7 @@ The current native release candidate is [v0.7.0-rc5](https://github.com/ezzye/Bl
 
 The old Chrome PWA home-screen app was labelled **BlackYT Phone** and belongs to the separate legacy v0.2.0 Termux setup. The native APK does not need that installation.
 
-## Music Radar in the 0.8.0-rc3 test build
+## Music Radar in the 0.8.0-rc4 test build
 
 The local Android build adds **Radar** between Search and Library. The public download above remains a separate release.
 
@@ -28,10 +28,22 @@ The local Android build adds **Radar** between Search and Library. The public do
 - If you have added **BBC Radio 1Xtra**, tap **Schedule** on its card. In compact view, tap the calendar icon or expand the station. **Add show → BBC Radio 1Xtra → Browse schedule** also works. Use **Enter show link** if you have your own page.
 - To skip adding a station, use **Radar → Find shows**, type **1Xtra** and tap the station. Browse the [1Xtra schedule](https://www.bbc.co.uk/sounds/schedules/bbc_1xtra) in UK time. Use the arrows or tap the date to choose a day up to a week either side of today.
 - Try **7 days** and type **DJ Target**. This view groups repeats into one result per show, from today through the next six days. From **Find shows**, you can also type a presenter and select a saved BBC station to search its week.
-- Tap **☆** to save the programme. Open **★ Favourites** and tap its name for the broadcaster’s episode list, such as [DJ Target](https://www.bbc.co.uk/sounds/brand/b0071ryj). If the BBC supplies only an episode, the row says **Episode only**. A filled star removes the bookmark. This leaves any manually added show intact.
-- In the day view, tap a title to open **Live**, **Episode** or **Details** in BBC Sounds or the browser. A star always saves the show when a series page exists. Some services are part-time and availability changes. If the listing fails, use **Try again** or **BBC Sounds ↗**. Opening a schedule needs internet. Your favourite links stay on the phone.
+- Tap **☆** to save the programme. Open **★ Favourites** and tap its name for the BBC episode list, such as [DJ Target](https://www.bbc.co.uk/sounds/brand/b0071ryj). If the BBC supplies only an episode, the star saves that episode. A filled star removes the bookmark. This leaves any manually added show intact.
+- In the day view, **Episodes** opens the series. Tap a **Tracklist** row to see credits for that replay. **Live** and **Details** open the broadcaster’s page. A star always saves the show when a series page exists. Some services are part-time and availability changes. If the listing fails, use **Try again** or **BBC Sounds ↗**. Opening a schedule needs internet. Your favourite links stay on the phone.
 - Use **Find shows** to star an existing show on any station. Rinse FM, NTS and Worldwide FM have links to their own web schedules. For other shows, use the optional **Search Google for shows** link, share a series page to BlackYT and choose **Favourite show**. Check the page and name, then tap **Add to favourites**. Use **Add show** if you want the show on a station card. Shared BBC daily schedule pages also offer a direct route to browse that station.
 - Favourite show links are independent bookmarks. They survive edits and removal of a station or show. Tap the filled star to remove an old link if you replace it. When the list grows beyond five shows and you have starred stations too, tap **Favourite shows** to collapse that section.
+
+### Turn a radio credit into a playlist track
+
+1. Try **Radar → Find shows → BBC Radio 1Xtra → 7 days**. Filter for **DJ Target**, then tap the show. A saved show in **★ Favourites** opens the same screen. You can also share a BBC Sounds or NTS series or episode page to BlackYT and choose **Browse episodes** or **View tracklist**.
+2. Choose an episode, such as [Double Embargo!](https://www.bbc.co.uk/programmes/m0034yss) while it is available. You can filter the current page by title or date and browse older pages. Inside the tracklist, filter by artist or song. The times are positions in the episode where supplied. **BBC Sounds ↗** opens the broadcaster’s player.
+3. Tap **＋ Playlist** beside a credit. BlackYT looks up that artist and title in YouTube Music. Check the recording title, artist or channel, duration and any warnings. Choose a version if there is a choice. A recording can differ from a broadcast edit, even when its description matches.
+4. Tap **＋ Add** beside a playlist or **＋ New playlist → Create and add**. Find the result in **Library**. The same video ID can appear only once per playlist. Each playlist holds up to 200 recordings, with 50 playlists on the phone.
+5. The bookmark saves the credit, episode and any listed time in **Saved finds**. You can come back to it if you cannot find the right mix. Tap **Tracklist** in a BBC or NTS find to reopen the episode. If a programme has no music credits, **Save episode** keeps the link. **＋ Playlist** also works on dated station picks and saved finds with an artist and title.
+
+For NTS use **Browse episodes** on the station card, open a favourite show, or try **Track picks → Full tracklist** for [Ruby Savage](https://www.nts.live/shows/ruby-savage/episodes/ruby-savage-13th-september-2026). NTS provides public credits in archive order. Open **NTS ↗** to listen and for supporter timestamps. You can also add [UK Garage Evolutions](https://www.nts.live/shows/uk-garage-evolutions) from **Suggestions & removed stations**.
+
+Some programmes have no music credits. If a BBC replay has none, Radar checks the original broadcast for that same episode. The label **Original broadcast** warns that replay timings may differ. Check the BBC programme page for omissions. Availability and listed tracks can change. Other stations retain their own catch-up and tracklist links.
 
 ### Listen and save
 

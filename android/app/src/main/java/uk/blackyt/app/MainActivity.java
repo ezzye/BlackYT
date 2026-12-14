@@ -355,7 +355,7 @@ public final class MainActivity extends android.app.Activity {
         musicMode = ui.getBoolean("music", true);
         creatorMode = ui.getBoolean("creator_mode", false);
         listening = new ListeningStore(this);
-        playlists = new PlaylistStore(this);
+        if (playlists == null) playlists = new PlaylistStore(this);
         includeFilter = ui.getString("include", "");
         excludeFilter = ui.getString("exclude", "");
         getWindow().setStatusBarColor(BG);
@@ -364,7 +364,7 @@ public final class MainActivity extends android.app.Activity {
         artworkLoader = new ArtworkLoader(this);
         readHistory();
         if (radarStore == null) radarStore = new RadarStore(this);
-        radar = new RadarPage(this, this::findRadarTrack, radarStore);
+        radar = new RadarPage(this, this::findRadarTrack, radarStore, playlists, searches);
         buildShell();
         Bundle radarState = state == null ? null : state.getBundle(RADAR_STATE);
         showTab(radarState == null ? TAB_HOME : TAB_RADAR);
@@ -1964,7 +1964,7 @@ public final class MainActivity extends android.app.Activity {
     }
 
     int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
-    private String format(long seconds) {
+    String format(long seconds) {
         seconds = Math.max(0, seconds);
         return seconds >= 3600 ? String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60)
                 : String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);

@@ -5,7 +5,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.time.DateTimeException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -24,22 +23,24 @@ import java.util.regex.Pattern;
 
 import uk.blackyt.app.RadarStore.ShowLink;
 
+import static uk.blackyt.app.RadioJson.text;
+import static uk.blackyt.app.RadioJson.moment;
+
 /** Programme listings only. The BBC broadcast, episode, playable item and series have different IDs. */
 final class BbcSchedule {
     static final ZoneId UK = ZoneId.of("Europe/London");
     private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm", Locale.UK).withZone(UK);
     private static final String BBC = "https://www.bbc.co.uk/";
-    private static final Pattern PID = Pattern.compile("[a-z0-9]{8,16}");
-    private static final Pattern EPISODE = Pattern.compile("urn:bbc:radio:episode:([a-z0-9]{8,16})");
-    private static final Pattern UNSAFE = Pattern.compile("[\\p{C}\\p{Zl}\\p{Zp}]");
-    static final int MAX_BYTES = 1024 * 1024;
+    static final Pattern PID = Pattern.compile("[a-z0-9]{8,16}");
+    static final Pattern EPISODE = Pattern.compile("urn:bbc:radio:episode:([a-z0-9]{8,16})");
+    static final int MAX_BYTES = RadioJson.MAX_BYTES;
     private BbcSchedule() {}
 
     static final class Broadcast {
         final Instant start, end;
         final ShowLink show;
         final String title, subtitle;
-        private final String live, episode;
+        private final String live, episode, version;
         private final boolean playable;
         private final Instant availableFrom, availableUntil;
 
@@ -54,6 +55,8 @@ final class BbcSchedule {
             this.episode = episode;
             playable = !episode.isEmpty() && playableItem != null &&
                     ("urn:bbc:radio:episode:" + episode).equals(playableItem.optString("urn"));
+            String id = playable ? text(playableItem,"id") : "";
+            version = PID.matcher(id).matches() ? id : "";
             JSONObject availability = playable ? playableItem.optJSONObject("availability") : null;
             availableFrom = moment(availability, "from");
             availableUntil = moment(availability, "to");
@@ -77,6 +80,12 @@ final class BbcSchedule {
             if (onAir(now)) return live;
             if (episode.isEmpty()) return show.page;
             return BBC + (canReplay(now) ? "sounds/play/" : "programmes/") + episode;
+        }
+
+        RadioProgramme.Episode replay() {
+            String name = subtitle.isEmpty() ? title : subtitle;
+            return new RadioProgramme.Episode(episode,version,show.name,name,
+                    RadioProgramme.date(start),"");
         }
 
         boolean matches(String query) {
@@ -146,18 +155,5 @@ final class BbcSchedule {
                     .thenComparing(row -> !row.end.isAfter(now)).thenComparing(row -> row.start));
         }
         return result;
-    }
-
-    private static String text(JSONObject object, String key) {
-        Object value = object == null ? null : object.opt(key);
-        if (!(value instanceof String)) return "";
-        String label = ((String)value).trim();
-        return label.length() > 160 || UNSAFE.matcher(label).find() ? "" : label;
-    }
-
-    private static Instant moment(JSONObject object, String key) {
-        if (object == null || !object.has(key)) return null;
-        try { return Instant.parse(object.optString(key,"")); }
-        catch (DateTimeException invalid) { return null; }
     }
 }
