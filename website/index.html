@@ -1,49 +1,326 @@
-<!DOCTYPE html>
-
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#101711" name="theme-color"/>
-<meta content="Find music, talks and videos to listen to on the move. BlackYT is an independent Android app for discovery, queues and playlists." name="description"/>
-<link href="https://blackyt.streamit2.me/" rel="canonical"/>
-<meta content="website" property="og:type"/><meta content="BlackYT — follow what you’re curious about" property="og:title"/><meta content="Music, talks and ideas for the spaces in between." property="og:description"/><meta content="https://blackyt.streamit2.me/assets/blackyt-mascot-v1.png" property="og:image"/>
-<link href="assets/blackyt-mascot-v1.png" rel="icon" type="image/png"/>
-<title>BlackYT — Follow what you’re curious about</title>
-<style>
-:root{--ink:#101711;--ink2:#172019;--lime:#d8f78b;--lime2:#bde56a;--cream:#f5f2e8;--muted:#a6b1a4;--line:#344039;--coral:#f5a18a;--serif:Georgia,'Times New Roman',serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 var(--sans)}a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.skip{position:absolute;left:-9999px;top:0;background:var(--lime);color:var(--ink);padding:.6rem 1rem;z-index:10}.skip:focus{left:1rem;top:1rem}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.topbar{height:76px;display:flex;align-items:center;border-bottom:1px solid #ffffff13}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.04em;font-size:1.22rem}.brand img{width:36px;height:36px;object-fit:contain}.navlinks{display:flex;align-items:center;gap:27px}.navlinks a{text-decoration:none;color:#d2d8cf;font-size:.92rem}.navlinks a.button{color:var(--ink)}.navlinks a.button:hover{color:var(--ink)}.navlinks a:hover,.textlink:hover{color:var(--lime)}.button{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:14px 19px;border-radius:999px;background:var(--lime);color:#11190e;font-weight:800;text-decoration:none;line-height:1.1;transition:background .15s ease,transform .15s ease}.button:hover{background:#e7ffb0;transform:translateY(-1px)}.button.dark{background:transparent;color:var(--cream);border:1px solid #637064}.button.dark:hover{border-color:var(--lime);color:var(--lime)}.button.small{padding:11px 15px;font-size:.9rem}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--lime)}h1,h2,h3,p{margin-top:0}h1,h2{letter-spacing:-.055em;line-height:1.03}h1{font-size:clamp(3.2rem,7.4vw,6.6rem);max-width:720px;margin:22px 0 23px}h2{font-size:clamp(2.35rem,4.8vw,4.3rem);margin-bottom:19px}h3{letter-spacing:-.025em;font-size:1.25rem}.hero{position:relative;overflow:hidden;padding:76px 0 76px;background:radial-gradient(ellipse at 74% 43%,#324128 0,transparent 38%),linear-gradient(125deg,#19221a,#111812 56%,#19231a)}.hero:after{content:"";position:absolute;width:410px;height:410px;right:-130px;top:-260px;border:1px solid #d8f78b26;border-radius:50%;box-shadow:0 0 0 55px #d8f78b0a,0 0 0 110px #d8f78b07;pointer-events:none}.heroGrid{display:grid;grid-template-columns:1.18fr .82fr;align-items:center;gap:30px;position:relative;z-index:1}.hero p.lead{font-size:1.18rem;color:#d2d8cf;max-width:520px;margin:0 0 29px}.heroActions{display:flex;flex-wrap:wrap;gap:12px}.meta{font-size:.83rem;color:var(--muted);margin-top:17px}.heroArt{min-height:430px;position:relative;display:grid;place-items:center}.heroArt .halo{position:absolute;width:min(100%,410px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 45% 38%,#d8f78b 0,#c9ed78 36%,#86ab4b 63%,#657b4120 70%,transparent 71%);filter:drop-shadow(0 25px 50px #0008)}.heroArt img{z-index:1;width:min(92%,435px);height:auto;filter:drop-shadow(0 25px 22px #10171145)}.orbit{position:absolute;border:1px solid #d8f78b40;width:470px;height:470px;border-radius:50%}.note{z-index:2;position:absolute;right:2%;bottom:6%;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 15px;font-size:.84rem;font-weight:700;box-shadow:0 8px 26px #0005}.ticker{border-top:1px solid #ffffff16;border-bottom:1px solid #ffffff16;padding:15px 0;color:#c3cbbf;font-size:.87rem}.ticker .wrap{display:flex;justify-content:center;gap:clamp(15px,4vw,52px);flex-wrap:wrap}.ticker b{color:var(--lime);font-weight:650}.section{padding:104px 0}.sectionIntro{max-width:640px}.sectionIntro p{font-size:1.08rem;color:#bec8ba}.story{display:grid;grid-template-columns:.86fr 1.14fr;gap:70px;align-items:center}.story.reverse{grid-template-columns:1.08fr .92fr}.story.reverse .storyCopy{order:2}.story.reverse .storyImage{order:1}.storyCopy p{color:#bec8ba;font-size:1.06rem}.storyImage{position:relative}.storyImage img{display:block;width:100%;border:1px solid #68736855;border-radius:30px;box-shadow:0 25px 75px #0006}.caption{font-size:.78rem!important;color:#929e92!important;margin:11px 4px 0}.quote{font:italic 1.15rem/1.45 var(--serif);color:var(--lime);border-left:2px solid var(--lime);padding-left:17px;margin:24px 0}.kicker{font-weight:800;color:var(--lime);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}.featureline{display:flex;gap:16px;margin:23px 0}.featureline .dot{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--lime);font-weight:900}.featureline p{margin:0;color:#c6d0c3}.showcase{background:var(--cream);color:var(--ink);padding:100px 0}.showcase .eyebrow{color:#5c7739}.showcase .sectionIntro p{color:#536052}.showcaseGrid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.queueFrame{padding:26px 26px 16px;background:#e6edda;border-radius:34px;transform:rotate(1.5deg)}.queueFrame img{width:100%;display:block;border-radius:24px;box-shadow:0 20px 40px #1b2a1830}.tag{display:inline-block;border-radius:999px;background:#d8e8bc;padding:7px 11px;font-size:.78rem;font-weight:700;color:#344527;margin-bottom:12px}.featureList{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:29px}.featureList strong{display:block;margin-bottom:5px}.featureList span{color:#606b5d;font-size:.9rem}.film{padding:96px 0}.filmGrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}.filmPanel{background:#1c281e;border-radius:28px;padding:14px;border:1px solid #394638}.film video{display:block;width:100%;border-radius:18px;background:#090d0a;aspect-ratio:9/16;max-height:640px;object-fit:contain}.filmCaption{font-size:.8rem;color:#a8b1a4;margin:10px 6px 0}.guideGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 42px;margin-top:36px}.guideStep{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:25px 0;border-top:1px solid #344039}.stepNo{font-weight:850;color:var(--lime);font-size:.83rem;padding-top:5px}.guideStep h3{margin:0 0 12px}.guideStep p,.guideStep li{color:#bac5b8}.guideStep ol{padding-left:1.25rem;margin:0}.guideStep li{padding:0 0 8px}.guideHint{font-size:.9rem;color:#9fab9d!important;margin:8px 0 0}.guideFoot{border-top:1px solid #344039;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#bec8ba}.privacy{background:#18221a;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;padding:84px 0}.privacyGrid{display:grid;grid-template-columns:.65fr 1.35fr;gap:60px}.privacyText{color:#bdc8bb}.privacyText strong{color:var(--cream)}.privacyText a{color:var(--lime)}.privacyPills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.privacyPills span{border:1px solid #657266;border-radius:999px;padding:8px 12px;color:#d2dbc9;font-size:.81rem}.install{background:var(--lime);color:var(--ink);padding:92px 0}.install .eyebrow{color:#405b24}.install h2{max-width:700px}.installGrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.steps{counter-reset:step;list-style:none;padding:0;margin:0}.steps li{counter-increment:step;border-top:1px solid #617d3d;padding:17px 0 17px 49px;position:relative}.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:17px;font-weight:850;font-size:.9rem}.steps a{color:#1b3b10}.safeBox{padding:23px;border-radius:20px;background:#c6ea7a}.safeBox strong{display:block;font-size:1.1rem;margin-bottom:7px}.safeBox p{margin:0}.help{padding:96px 0}.helpGrid{display:grid;grid-template-columns:.55fr 1.45fr;gap:65px}.faq details{border-top:1px solid #3b463d;padding:17px 0}.faq details:last-child{border-bottom:1px solid #3b463d}.faq summary{cursor:pointer;list-style:none;font-weight:750;position:relative;padding-right:30px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';position:absolute;right:5px;color:var(--lime);font-size:1.3rem;top:-4px}.faq details[open] summary:after{content:'−'}.faq details p,.faq details li{color:#bac5b8}.faq details p{margin:12px 0 0}.faq details a{color:var(--lime)}.faq details ul{margin:.6rem 0 0;padding-left:1.2rem}.footer{padding:38px 0 82px;border-top:1px solid #ffffff17;color:#aab5a8;font-size:.86rem}.footerGrid{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}.footerLinks{display:flex;gap:18px;flex-wrap:wrap}.footerLinks a{color:#d4dbd0;text-decoration:none}.footerLinks a:hover{color:var(--lime)}.footerAction{background:none;border:0;padding:0;color:#d4dbd0;font:inherit;font-size:.86rem;cursor:pointer}.footerAction:hover{color:var(--lime)}.legal{max-width:760px;color:#859187;font-size:.78rem;margin:23px 0 0}.mobileCta{display:none}.mobileHelp{display:none}.install a.textlink{color:var(--ink)}.downloadRow{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}.textlink{color:var(--lime)}@media(max-width:780px){.wrap{width:min(var(--max),calc(100% - 34px))}.navlinks{gap:15px}.navlinks>a:not(.button){display:none}.navlinks a.mobileHelp{display:inline}.hero{padding:52px 0 40px}.heroGrid{grid-template-columns:1fr;gap:8px}.heroArt{min-height:320px;grid-row:1}.heroArt img{width:min(80%,340px)}.heroArt .halo{width:min(80vw,310px)}.orbit{width:min(92vw,360px);height:min(92vw,360px)}.note{right:1%;bottom:0}.heroCopy{padding-bottom:17px}.section,.showcase,.film,.privacy,.install,.help{padding:72px 0}.story,.story.reverse,.showcaseGrid,.filmGrid,.privacyGrid,.installGrid,.helpGrid{grid-template-columns:1fr;gap:34px}.guideGrid{grid-template-columns:1fr;gap:0}.story.reverse .storyCopy,.story.reverse .storyImage{order:initial}.storyImage{max-width:570px}.queueFrame{max-width:510px;margin:auto}.filmPanel{max-width:520px}.film video{max-height:610px}.helpGrid{gap:18px}.footer{padding-bottom:94px}.mobileCta{display:flex;position:fixed;z-index:4;bottom:0;left:0;right:0;padding:10px 15px calc(10px + env(safe-area-inset-bottom));background:#101711eb;backdrop-filter:blur(14px);border-top:1px solid #ffffff1c;justify-content:center}.mobileCta .button{width:min(100%,440px)}}@media(max-width:420px){.topbar{height:66px}.nav .button{font-size:.78rem;padding:10px 12px}.heroArt{min-height:285px}.heroArt img{width:78%}h1{font-size:3.35rem}.heroActions .button{width:100%}.ticker .wrap{justify-content:flex-start}.featureList{grid-template-columns:1fr;gap:14px}.section{padding:64px 0}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1713">
+  <title>BlackYT for Android | Music Radar, radio shows and playlists</title>
+  <meta name="description" content="Discover radio shows, see BBC and NTS tracklists, and save the tracks you like to a BlackYT playlist. Download the free Android app from GitHub.">
+  <link rel="canonical" href="https://blackyt.streamit2.me/">
+  <meta property="og:url" content="https://blackyt.streamit2.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BlackYT Music Radar | From radio to your playlist">
+  <meta property="og:description" content="Follow radio shows and save tracks to playlists. See the Android app in action and get the latest release from GitHub.">
+  <meta property="og:image" content="https://blackyt.streamit2.me/assets/blackyt-mascot-v1.png">
+  <meta property="og:image:alt" content="The BlackYT songbird wearing headphones">
+  <link rel="icon" href="assets/radar/guide-mascot.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar"><div class="wrap nav"><a aria-label="BlackYT home" class="brand" href="#top"><img alt="" src="assets/blackyt-mascot-v1.png"/><span>BlackYT</span></a><nav aria-label="Main navigation" class="navlinks"><a href="#listen">How it works</a><a href="#install">Install</a><a href="#watch">Watch</a><a class="mobileHelp" href="#install">Guide</a><a href="#use">Using the app</a><a href="#privacy">Privacy</a><a href="#help">Help</a><a class="button small" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk">Get BlackYT <span aria-hidden="true">↗</span></a><a href="#underground">Going underground</a></nav></div></header>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="BlackYT home"><img src="assets/radar/guide-mascot.png" alt="" width="52" height="52">BlackYT</a>
+    <a class="mobile-install" href="#install">Install</a>
+    <button type="button" class="menu" aria-controls="links" aria-expanded="false" aria-label="Open menu" hidden><span></span><span></span></button>
+    <nav id="links" aria-label="Main">
+      <a href="#radar">Music Radar</a>
+      <a href="#install">How to install</a>
+      <a href="#use">Using BlackYT</a>
+      <a href="#watch">Watch</a>
+      <a href="#help">Help</a>
+    </nav>
+    <a class="github" href="https://github.com/ezzye/BlackYT" aria-label="BlackYT on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.57.1.78-.25.78-.55v-2.15c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.74-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.16c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg> GitHub</a>
+  </div>
+</header>
 <main id="main">
-<section class="hero" id="top"><div class="wrap heroGrid"><div class="heroCopy"><div class="eyebrow">A little more room to listen</div><h1>Follow what you’re curious about.</h1><p class="lead">Find music, talks and videos to listen to on the move — with your screen off. Keep a queue for the moment, or save a playlist for next time.</p><div class="heroActions"><a class="button" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk">Download for Android <span aria-hidden="true">↓</span></a><a class="button dark" href="#watch">Watch the 60-second film</a></div><p class="meta">Android only · Android 8.0+ · 7.26 MB · Free · Independent project</p></div><div aria-label="BlackYT songbird mascot" class="heroArt"><div class="orbit"></div><div class="halo"></div><img alt="BlackYT’s joyful songbird mascot, listening with open wings" src="assets/blackyt-mascot-v1.png"/><div class="note">Pick a thread. See where it goes.</div></div></div></section>
-<div class="ticker"><div class="wrap"><span><b>Find</b> music and voices</span><span><b>Queue</b> your next listen</span><span><b>Save</b> playlists on your phone</span><span><b>Listen</b> screen-off playback when your phone allows</span></div></div>
-<section class="section" id="listen"><div class="wrap story"><div class="storyCopy"><div class="eyebrow">01 · Find your next listen</div><h2>One search. A lot of directions.</h2><p>Search songs in Music, or switch to All videos for talks, interviews and other spoken videos. Find a creator and browse what they have shared.</p><p>Got a supported YT link from a friend? Share it to BlackYT or paste it in Search. You’ll see a preview before you choose to play.</p><div class="quote">A video search and listening companion. Not a podcast directory or subscription service.</div></div><figure class="storyImage"><img alt="BlackYT search screen with music results and artwork" loading="lazy" src="assets/search-v0.5.0.png"/><figcaption class="caption">Interface preview; this screen is from v0.5.0.</figcaption></figure></div></section>
-<section class="section" style="padding-top:10px"><div class="wrap story reverse"><div class="storyCopy"><div class="eyebrow">02 · Listen your way</div><h2>Stay with the idea.</h2><p>Play a result, add it to the end of your queue, and settle in. Use the player for pause, seek and track controls. Background playback depends on Android and your phone.</p><p>Save a video to your Library and come back to its place later. Your saved items and listening progress stay on this phone.</p><div class="featureline"><span class="dot">↗</span><p>Stream over the internet, with temporary saved audio for short signal gaps.</p></div><div class="featureline"><span class="dot">♫</span><p>Journey buffer can prepare the current item and the next two queued items.</p></div></div><figure class="storyImage"><img alt="BlackYT Now Playing screen with artwork and playback controls" loading="lazy" src="assets/player-v0.5.0.png"/><figcaption class="caption">Interface preview; this screen is from v0.5.0.</figcaption></figure></div></section>
-<section class="showcase" id="playlists"><div class="wrap showcaseGrid"><div><span class="tag">Your listening, your order</span><div class="eyebrow">03 · Make it yours</div><h2>Collect the good bits.</h2><p class="sectionIntro">Make a named playlist from selected search results. Play it to start fresh, or add everything to the end of the queue while your current listen keeps going.</p><div class="featureList"><div><strong>Playlists live here</strong><span>Your Library is saved on your phone. No account or cloud sync.</span></div><div><strong>Find more like these</strong><span>Optional suggestions. Nothing gets added automatically.</span></div><div><strong>Keep your place</strong><span>Saved episodes can resume from their recent progress.</span></div><div><strong>Make Explore yours</strong><span>Edit the topics you want to search again.</span></div></div></div><figure class="queueFrame"><img alt="BlackYT queue and playlist interface preview" loading="lazy" src="assets/playlist-queue-v0.6.png"/><figcaption class="caption">Queue and playlist preview from the v0.6.0 phone check.</figcaption></figure></div></section>
-<section class="film" id="watch"><div class="wrap filmGrid"><div><div class="eyebrow">See it in motion</div><h2>Follow the flow.</h2><p class="sectionIntro">A short look at finding creators, saving an episode, shaping Explore and keeping a queue close.</p><p>BlackYT is for Android phones and tablets running Android 8.0 or newer. iPhone and iPad are not supported yet.</p><p class="caption">Film: “Stay in the Flow.” Voice narration is synthetic; music is original. Song credit: “Addicted To You” by Ezzy Elliott. ElevenLabs synthetic voice.</p></div><div class="filmPanel"><video controls="" playsinline="" poster="assets/flow-poster.jpg" preload="none"><source src="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4" type="video/mp4"/><track default="" kind="captions" label="English" src="assets/flow-captions.vtt" srclang="en"/>Your browser cannot play this video. Use the download link below.</video><p class="filmCaption">Captions are available in the player. <a class="textlink" download="" href="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4">Download the film</a></p></div></div></section>
-<section class="section" id="use"><div class="wrap"><div class="sectionIntro"><div class="eyebrow">A practical guide · Android</div><h2>Find something. Make it yours.</h2><p>BlackYT streams music and videos from YT. These steps cover search, queues, playlists and the phone’s Library.</p></div><div class="guideGrid"><article class="guideStep"><span class="stepNo">01</span><div><h3>Play now or add it next</h3><ol><li>Open <b>Search</b> and choose <b>Music</b> for songs or <b>All videos</b> for talks, interviews and other spoken videos.</li><li>Search for a song, artist, show, guest or topic, then tap a result to play it now.</li><li>To keep listening to the current item, choose <b>Add</b> on a result. It goes to the end of your queue. Use the mini player or <b>Now Playing</b> for pause, seek, next, previous and queue controls.</li></ol><p class="guideHint">For a channel, choose <b>Creators</b>, find it, then browse its Videos. BlackYT does not automatically identify podcasts.</p></div></article><article class="guideStep"><span class="stepNo">02</span><div><h3>Build and play a playlist</h3><ol><li>In Search, select one or more results and choose <b>Create playlist</b>. Give it a name. Or choose <b>Add to playlist</b> to use one you have already made.</li><li>Open <b>Library</b> to find your saved playlists.</li><li><b>Play playlist</b> replaces the current queue and starts the playlist. <b>Add all</b> places its items after the current queue and keeps current playback going.</li></ol></div></article><article class="guideStep"><span class="stepNo">03</span><div><h3>Return to an episode or creator</h3><ol><li>Save an episode or creator to <b>Library</b>. A saved episode keeps its listening progress; opening a saved creator fetches its current videos.</li><li>Tap a saved episode to resume. Saved creators are under <b>Library → Saved creators</b>.</li><li>Share a supported YT video link from another app to BlackYT, or paste it into Search. Check the preview, then tap the result to play. A supported short link can retain its starting time.</li></ol><p class="guideHint">Saved details and progress stay on this phone. They do not sync to an account or cloud.</p></div></article><article class="guideStep"><span class="stepNo">04</span><div><h3>Shape Explore around your interests</h3><ol><li>Open <b>Home → Explore</b>, then choose <b>Edit</b>.</li><li>Add a topic and the search phrase you want it to use. You can edit, move or remove topics later.</li><li>For talks and episodes, leave <b>Music results only</b> off. Choose <b>All videos</b> when searching spoken content.</li></ol></div></article><article class="guideStep"><span class="stepNo">05</span><div><h3>Ask for optional suggestions</h3><p>Choose <b>Find more like these</b> from a playlist when you want ideas for similar videos. It checks up to two creator pages and two searches, and can return up to 12 suggestions.</p><p class="guideHint">Suggestions are never added automatically. “New to this playlist” does not verify when a video was uploaded.</p></div></article></div><div class="guideFoot"><span>Need offline instructions to install?</span><a class="textlink" href="BlackYT-Android-Guide.html">Save the offline installation guide ↓</a></div></div></section>
-<section class="section" id="underground"><div class="wrap"><div class="sectionIntro"><div class="eyebrow">A little preparation</div><h2>Continue listening</h2><p><strong>Playlist autoplay:</strong> Tap any song to keep listening through the playlist. Search results and episode lists continue in the same way. Offline, BlackYT skips to the next fully cached item in your queue. Pause and Stop stay in your control.</p><h2>Before going underground</h2><p>Get ready on Wi-Fi while you still have a connection. Journey buffer can help through short gaps in signal.</p></div><ol><li>Connect to Wi-Fi and open <b>Library</b>, then choose your playlist.</li><li>Tap <b>Play playlist</b> to start it. Leave BlackYT playing and give the audio time to arrive.</li><li>Look for a small green <b>✓</b> beside each item you want ready. Then lock your screen as usual.</li></ol><p><b>✓ Ready offline</b> means the whole audio file is saved and has not expired. <b>◐ Part saved</b> means only some is saved; <b>○ Needs connection</b> means saved playable audio cannot currently be established; <b>… Checking</b> means the app is checking. Long-press an icon for the full explanation and, when known, the percentage saved. Screen readers also announce when a ready item expires. Icons refresh about every two seconds while visible and when you return to the app.</p><p>The full player shows the written saved-audio status and the seconds buffered ahead separately. Buffered seconds alone do not mean the whole item is ready.</p><p>Preparation covers the current item and up to the next two in the queue. The next items can each save up to about 20 minutes, capped at 24 MiB each; the total temporary cache is 256 MiB. Audio expires six hours after it is first saved; listening again does not extend that time. Android can clear it sooner. This helps with short outages. It does not automatically save an entire playlist or library; unprepared audio still needs a connection.</p><p>Use the top-right menu → <b>Journey buffer</b> to check settings. Preparation defaults to unmetered connections; choosing Wi-Fi and mobile data may use your data allowance. <b>Clear saved audio</b> and <b>Off</b> remove saved audio without deleting playlist details.</p><p><a class="textlink" href="BlackYT-Android-Guide.html#underground">Read the full guide</a></p></div></section><section class="privacy" id="privacy"><div class="wrap privacyGrid"><div><div class="eyebrow">Plain about privacy</div><h2>Your Library stays on your phone.</h2></div><div class="privacyText"><p><strong>No BlackYT account is needed, and there is no BlackYT cloud sync.</strong> Playlists, saved videos and creators, listening progress, recent searches and preferences are stored on your phone. Clearing app storage or uninstalling can remove them.</p><p>Search, artwork and audio requests go directly to YT/Google. They can receive your device’s IP address, your searches, requested video or channel details, and request information. BlackYT is not an anonymity service.</p><p>The inspected app build has no in-app ad player or analytics SDK. Creator sponsorships may remain, and upstream services can change. An ad-free experience is not guaranteed.</p><p>On this website, no advertising or analytics script is added. The web host still receives ordinary connection information, and GitHub receives download requests. The promo plays from this site without a third-party embedded player.</p><div class="privacyPills"><span>No BlackYT account</span><span>No cloud library</span><span>Direct YT/Google requests</span><span>Connection needed to search and prepare</span></div></div></div></section>
-<section class="install" id="install"><div class="wrap installGrid"><div><div class="eyebrow">Ready when you are</div><h2>Install in a few taps.</h2><p>Download the Android app on your phone, then open it from Downloads. No computer or developer setup needed.</p><p><a href="#use">How to use BlackYT</a> · <a href="#help">FAQ &amp; troubleshooting</a></p><p><b>New in Music Radar.</b> Find stations, star shows and pick a track from a BBC or NTS episode to add to your playlist. <a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">See the GitHub install guide</a>.</p><div class="downloadRow"><a class="button" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk">Download the 7.26 MB app <span aria-hidden="true">↓</span></a><a class="textlink" download="" href="BlackYT-Android-Guide.html">Offline installation guide ↓</a> <a class="textlink" href="https://github.com/ezzye/BlackYT/releases/latest">GitHub release and checksums</a></div><p class="meta" style="color:#526345">Version 0.8.0 · Android 8.0 or newer · No iOS release date yet</p></div><div><ol class="steps"><li>Tap Download and wait for the APK to finish.</li><li>Open <b>BlackYT.apk</b> from your browser’s Downloads or the Files app.</li><li>If asked, allow just the app you used to open the file. Check the source before granting permission.</li><li>Choose <b>Install</b> or <b>Update</b>, then <b>Open</b>. Turn off the permission if you enabled it. Leave your existing copy installed to keep your library.</li></ol><div class="safeBox"><strong>See a Play Protect or device warning?</strong><p>Stop and ask the project maintainer or your device administrator. Keep protection on; don’t try to bypass a warning.</p></div></div></div></section>
-<section class="help" id="help"><div class="wrap helpGrid"><div><div class="eyebrow">FAQ &amp; troubleshooting</div><h2>Answers for the small snags.</h2><p class="sectionIntro">Keep instructions on your phone with the <a class="textlink" download="" href="BlackYT-Android-Guide.html">Offline installation guide ↓</a> <a class="textlink" href="https://github.com/ezzye/BlackYT/releases/latest">GitHub release and checksums</a>.</p><p><a class="textlink" href="mailto:blackyt@streamit2.me">Email the project</a></p></div><div class="faq">
-<details><summary>Which phones can use BlackYT?</summary><p>Android phones and tablets running Android 8.0 or newer. BlackYT is not currently available for iPhone or iPad. An iOS app is planned for later, with no release date.</p></details>
-<details><summary>Do I need Developer options, USB debugging or Termux?</summary><p>No. Normal installation uses the APK on your Android device. You do not need a computer, Developer options, USB debugging, Termux, a Mac or a custom certificate.</p></details>
-<details><summary>Android says my browser can’t install apps from this source.</summary><p>Allow installation for only the app that opened the APK, then return to Downloads and open the APK again. On Pixel, the route is <b>Settings → Apps → Special app access → Install unknown apps</b>; choose Chrome or Files, whichever opened the APK. You can revoke the permission after installation. Menu names vary by phone.</p></details>
-<details><summary>I see a Play Protect, work or school warning.</summary><p>Stop the installation. Do not turn off Play Protect or bypass the warning. Contact <a href="mailto:blackyt@streamit2.me">blackyt@streamit2.me</a> or your device administrator.</p></details>
-<details><summary>The app will not install or says there is a signature conflict.</summary><p>Check that your phone runs Android 8.0 or newer and that the download finished. Avoid uninstalling the current app or clearing its storage to experiment. Send the exact error and phone model to <a href="mailto:blackyt@streamit2.me">blackyt@streamit2.me</a>.</p></details>
-<details><summary>A playlist stops at the start, even though it says Ready offline.</summary><p>Update to the latest release first: download the Android app, open the APK and choose <b>Update</b> over your existing app. Do not uninstall, so your saved playlists stay in place. The update can refresh a conflicting temporary buffer automatically once. If it still stops, open track options and choose <b>Retry current song</b>, then check your connection. As a last resort, Journey buffer → <b>Clear saved audio</b> clears the temporary six-hour cache, not your saved playlists. Ready offline describes the temporary saved audio; it cannot guarantee indefinite service availability.</p></details><details><summary>A song starts but Bluetooth is silent.</summary><p>Check the connected audio output and media volume on both your phone and Bluetooth device. Try play/pause or another song. The buffer-format issue fixed in rc4 has not been proven to be caused by Bluetooth.</p></details><details><summary>Search is empty or a result will not play.</summary><p>Check your connection and try a shorter search or All videos. Some videos may be unavailable or restricted, and YT can change its service. If playback stops with an error, use Retry current song or try another result.</p></details>
-<details><summary>How do I find spoken videos?</summary><p>Choose Search → All videos, or search in Creators and open a channel’s Videos. Try a show, guest, speaker or topic name. BlackYT does not automatically label videos as podcasts.</p></details>
-<details><summary>Will music keep playing with my screen locked?</summary><p>Background playback depends on Android and your phone manufacturer. Reopen BlackYT and resume if playback stops. If available, check BlackYT’s app-specific battery setting. On Pixel, open <b>Settings → Apps → BlackYT → App battery usage</b> and check <b>Allow background usage</b>. Menu labels can vary. General battery protections do not need to be switched off.</p></details>
-<details><summary>Can I listen offline? Does BlackYT guarantee no ads?</summary><p>Audio marked with the green check is currently ready to play from the temporary cache. Prepare on Wi-Fi before you lose signal. The buffer is limited and expires; it is not a permanent download library. Creator sponsorships can remain and an ad-free experience is not guaranteed.</p></details>
-<details><summary>Where are playlists and saved episodes kept?</summary><p>On this phone. There is no BlackYT account or cloud sync. Uninstalling or clearing app storage may remove saved playlists, videos, creators and progress.</p></details>
-</div></div></section>
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="label hero-label"><svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="2.4" fill="currentColor"/><path d="M22 10a8.5 8.5 0 0 1 0 12M10 10a8.5 8.5 0 0 0 0 12M25 5a14 14 0 0 1 0 22M7 5a14 14 0 0 0 0 22"/></svg> Music Radar <span class="version">v0.8.0</span></p>
+        <h1 id="headline">From radio to<br><em>your playlist.</em></h1>
+        <p class="lead">Find a radio show, browse the tracklist and save the songs you love. BlackYT looks up each recording for you.</p>
+        <div class="actions">
+          <a class="button primary" data-apk href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk"><svg aria-hidden="true" viewBox="0 0 28 23" width="25" height="21" fill="currentColor"><path d="M1.5 20.2a12.5 12.5 0 0 1 6.4-10.8L5.7 5.5a.8.8 0 1 1 1.4-.8l2.3 4.1a13.6 13.6 0 0 1 9.2 0l2.3-4.1a.8.8 0 0 1 1.4.8l-2.2 3.9a12.5 12.5 0 0 1 6.4 10.8H1.5Z"/><g fill="var(--ink)"><circle cx="8.4" cy="14.8" r="1.35"/><circle cx="19.6" cy="14.8" r="1.35"/></g></svg>Download for Android</a>
+          <a class="button secondary" href="#radar">See how it works</a>
+        </div>
+        <p class="download-note">Free on <a href="https://github.com/ezzye/BlackYT/releases/latest">GitHub</a> <span>·</span> Android 8.0+ <span>·</span> <a href="#install">Install help</a></p>
+      </div>
+      <div class="hero-art">
+        <img class="dial" width="760" height="760" src="assets/radar/dial.svg" alt="">
+        <div class="device hero-phone">
+          <img width="1080" height="2404" fetchpriority="high" src="assets/radar/home.png" alt="BlackYT Music Radar on Android, showing Rinse FM, NTS and Worldwide FM with live and catch-up links">
+        </div>
+        <img class="bird" src="assets/radar/guide-mascot.png" width="400" height="400" alt="">
+      </div>
+    </div>
+    <div class="wrap stations">
+      <p class="station-label">Included<br> stations</p>
+      <ul>
+        <li><img width="48" height="48" src="assets/radar/rinse.svg" alt=""><div><strong>Rinse FM</strong><span>Interplanetary Criminal</span></div></li>
+        <li><img width="48" height="48" src="assets/radar/nts.svg" alt=""><div><strong>NTS</strong><span>Ruby Savage</span></div></li>
+        <li><img width="48" height="48" src="assets/radar/worldwide.svg" alt=""><div><strong>Worldwide FM</strong><span>Gilles Peterson</span></div></li>
+        <li><img width="48" height="48" src="assets/radar/unsigned.svg" alt=""><div><strong>Unsigned Radio</strong><span>Streamit2.me</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="radar" class="tour light" aria-labelledby="tour-title">
+    <div class="wrap tour-grid">
+      <div class="tour-intro">
+        <p class="label">Inside Music Radar</p>
+        <h2 id="tour-title">Try a show on <em>1Xtra.</em></h2>
+        <p>Follow a track from DJ Target’s show to a BlackYT playlist. Choose a step to see the Android screen.</p>
+      </div>
+      <div class="tour-controls" role="group" aria-label="Explore the steps" hidden>
+        <button type="button" data-step="0" aria-pressed="true" aria-controls="example-0" aria-label="Station, Find 1Xtra"><span>Station</span></button>
+        <button type="button" data-step="1" aria-pressed="false" aria-controls="example-1" aria-label="Show, Star DJ Target"><span>Show</span></button>
+        <button type="button" data-step="2" aria-pressed="false" aria-controls="example-2" aria-label="Episode, Choose an episode"><span>Episode</span></button>
+        <button type="button" data-step="3" aria-pressed="false" aria-controls="example-3" aria-label="Track, Pick a track"><span>Track</span></button>
+        <button type="button" data-step="4" aria-pressed="false" aria-controls="example-4" aria-label="Playlist, Choose the recording"><span>Playlist</span></button>
+      </div>
+      <div class="tour-body" id="example" aria-live="polite" aria-atomic="true">
+        <div class="tour-panel" id="example-0">
+          <div class="tour-explain"><h3>Find 1Xtra</h3><p>Tap <b>Radar</b>, then <b>Find shows</b>. Search for <b>1Xtra</b> and choose <b>BBC Radio 1Xtra</b>. There’s no need to copy a link.</p></div>
+          <figure class="tour-visual">
+            <div class="device"><img src="assets/radar/find-shows.png" alt="The Find shows screen lists BBC Radio 1Xtra and other stations." width="1080" height="2404" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="tour-panel" id="example-1">
+          <div class="tour-explain"><h3>Star DJ Target</h3><p>Tap <b>7 days</b> and search for <b>DJ Target</b>. Tap the star to keep the show in <b>Favourites</b>. Schedules use UK time.</p></div>
+          <figure class="tour-visual">
+            <div class="device"><img src="assets/radar/radar-xtra-starred.png" alt="DJ Target starred in a week of BBC Radio 1Xtra listings." width="1080" height="2404" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="tour-panel" id="example-2">
+          <div class="tour-explain"><h3>Choose an episode</h3><p>Tap the show name and open an episode with credits. We chose <b>Double Embargo!</b> from 10 December 2026. The list changes as new shows air.</p></div>
+          <figure class="tour-visual">
+            <div class="device"><img src="assets/radar/episodes.png" alt="DJ Target’s episode list with Double Embargo! at the top." width="1080" height="2404" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="tour-panel" id="example-3">
+          <div class="tour-explain"><h3>Pick a track</h3><p>In this episode, we picked <b>Aloe Vera (feat. Asake)</b> by Skepta. Tap <b>＋ Playlist</b> and BlackYT searches YouTube Music for that artist and title.</p></div>
+          <figure class="tour-visual">
+            <div class="device"><img src="assets/radar/radar-tracklist.png" alt="Aloe Vera by Skepta is the third of 27 tracks, with a Playlist button." width="1080" height="2404" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="tour-panel" id="example-4">
+          <div class="tour-explain"><h3>Choose the recording</h3><p>Check the artist, version and duration. Tap <b>＋ Add</b> next to a playlist or make a new one. You’ll find the recording in <b>Library</b>.</p></div>
+          <figure class="tour-visual">
+            <div class="device"><img src="assets/radar/radar-picker.png" alt="The matching Skepta recording with Add beside a playlist called 1Xtra finds." width="1080" height="2404" loading="lazy"></div>
+          </figure>
+        </div>
+      </div>
+      <div class="tour-nav" hidden>
+        <button type="button" class="button compact" id="advance">See the show</button>
+        <button type="button" class="text-button" id="enlarge" aria-haspopup="dialog">Enlarge screen</button>
+      </div>
+      <p class="tour-note">These are examples from the Android app. The BBC and NTS supply credits for some episodes. If the right mix is missing, bookmark the track in <b>Saved finds</b> for later.</p>
+    </div>
+    <dialog id="zoom" aria-labelledby="zoom-title">
+      <div class="zoom-bar"><strong id="zoom-title">Music Radar</strong><form method="dialog"><button class="text-button">Close</button></form></div>
+      <img id="zoom-image" alt="" width="1080" height="2404">
+    </dialog>
+  </section>
+
+  <section class="more light" aria-labelledby="stations-title">
+    <div class="wrap more-inner">
+      <div><p class="label">Your stations</p><h2 id="stations-title">Make it <em>yours.</em></h2></div>
+      <div class="more-text">
+        <p>Open <b>Find stations</b> to browse 71 BBC services or search online by name or genre. Try “UK garage”. Use <b>＋ Add</b> to enter your own station or show, and star the ones you come back to.</p>
+        <p><b>Live</b> and <b>Catch-up</b> open the broadcaster’s player. If there’s no tracklist, you can mark a moment in the show and come back to it later.</p>
+        <a href="https://github.com/ezzye/BlackYT/blob/main/android/README.md#music-radar">Read the Music Radar guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="install" aria-labelledby="install-title">
+    <div class="wrap install-grid">
+      <div class="get-app">
+        <p class="label">BlackYT for Android</p>
+        <h2 id="install-title">Get the <em>app.</em></h2>
+        <p class="intro">Download the latest signed APK directly from GitHub. You only need an Android phone or tablet and an internet connection.</p>
+        <a class="button primary" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk" data-apk><svg aria-hidden="true" viewBox="0 0 28 23" width="25" height="21" fill="currentColor"><path d="M1.5 20.2a12.5 12.5 0 0 1 6.4-10.8L5.7 5.5a.8.8 0 1 1 1.4-.8l2.3 4.1a13.6 13.6 0 0 1 9.2 0l2.3-4.1a.8.8 0 0 1 1.4.8l-2.2 3.9a12.5 12.5 0 0 1 6.4 10.8H1.5Z"/><g fill="var(--ink)"><circle cx="8.4" cy="14.8" r="1.35"/><circle cx="19.6" cy="14.8" r="1.35"/></g></svg>Download BlackYT.apk</a>
+        <p class="download-note">Android 8.0 or newer <span>·</span> No GitHub account needed</p>
+        <div class="qr">
+          <a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md" aria-label="Open the GitHub installation guide"><img loading="lazy" src="assets/radar/install-qr.png" width="588" height="588" alt="QR code to open the BlackYT installation guide on GitHub"></a>
+          <div><strong>On a computer?</strong><p>Scan with your phone’s camera to open the <a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">installation guide</a> on GitHub.</p></div>
+        </div>
+        <p class="release-info"><a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">Illustrated guide</a> <span>·</span> <a href="https://github.com/ezzye/BlackYT/releases/latest">Release notes</a> <span>·</span> <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/RELEASE.md#check-the-apk">Verify APK</a></p>
+      </div>
+      <div class="how">
+        <h3>Install on your phone</h3>
+        <ol class="install-steps">
+          <li><h4>Open the download</h4><p>Wait for <b>BlackYT.apk</b> to finish downloading. Tap <b>Open</b>, or find it in your browser’s Downloads or the Files app. On GitHub, the APK is under <b>Assets</b>. The ZIP and tar.gz files are source code.</p></li>
+          <li><h4>Check the source</h4><p>If prompted, tap <b>Settings</b> and check which app opened the file. It might be Chrome, Files or Download Manager. Only if you recognise it and trust the file, switch on <b>Allow from this source</b> for that app.</p></li>
+          <li><h4>Choose Install or Update</h4><p>Check the name says <b>BlackYT</b>. For a first copy, tap <b>Install</b>. Already have BlackYT? Choose <b>Update</b> and keep the existing app installed to preserve your library. Open BlackYT and tap <b>Radar</b>.</p></li>
+          <li><h4>Turn the permission back off</h4><p>If you switched it on, search Settings for <b>Install unknown apps</b>. Choose the same source and turn the permission off again.</p></li>
+        </ol>
+        <details class="android-pics">
+          <summary>See the Android prompts</summary>
+          <div class="pair">
+            <figure><img width="1080" height="2400" loading="lazy" src="assets/radar/android-source-settings.png" alt="Android 16 showing Download Manager with Allow from this source off"><figcaption>Check the name of the app that opened the file.</figcaption></figure>
+            <figure><img width="1080" height="2400" loading="lazy" src="assets/radar/android-update-dialog.png" alt="Android offering to update an existing copy of BlackYT"><figcaption>Here Android offers Update. A new installation shows Install.</figcaption></figure>
+          </div>
+        </details>
+        <p class="safety"><strong>Keep Play Protect on.</strong> If a scan is offered, <a href="https://support.google.com/googleplay/answer/2812853">check what it sends to Google</a>. Accept the scan if you agree, or cancel. Stop if the app is flagged or installation is blocked. <a href="#help">Get help</a></p>
+      </div>
+      <div class="file-guide">
+        <div><h3>Take the guide with you</h3><p>BlackYT v0.8.0 has a 7.26 MB installer. This illustrated guide covers installation, Music Radar and playback. It works offline.</p></div>
+        <div class="file-buttons"><a class="button secondary compact" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT-Android-Guide.html" download="BlackYT-Android-Guide.html">Save HTML guide</a><button type="button" class="text-button" id="shareGuide" hidden>Share file</button></div>
+        <p class="status" id="share-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="watch" class="watch light" aria-labelledby="watch-title">
+    <div class="wrap film-layout">
+      <div id="listen">
+        <p class="label">Watch the film · 60 seconds</p>
+        <h2 id="watch-title">Beyond <em>radio.</em></h2>
+        <p class="intro">BlackYT also plays music, interviews and talks from YouTube. Find a creator, save an episode and build a queue for your journey.</p>
+        <p>See how search, your Library and screen-off listening work in <cite>Stay in the Flow</cite>. The film shows an earlier version of BlackYT.</p>
+        <a class="line-link" href="#use">Explore the listening guide</a>
+        <p class="credits">“Addicted To You” by <a href="https://soundcloud.com/ezzye-1/addicted-to-you">Ezzy Elliott</a>. Original music with synthetic narration by ElevenLabs.</p>
+      </div>
+      <figure class="film-player">
+        <video controls playsinline preload="none" width="1080" height="1920" poster="assets/flow-poster.jpg" aria-label="Stay in the Flow, a minute with BlackYT">
+          <source src="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4" type="video/mp4">
+          <track src="assets/flow-captions.vtt" kind="captions" srclang="en" label="English" default>
+          Use the link below to download the film.
+        </video>
+        <figcaption>English captions <span>·</span> <a download href="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4">Download the film</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="light info" id="use" aria-labelledby="use-title">
+    <div class="wrap info-grid">
+      <div><p class="label">Using BlackYT</p><h2 id="use-title">Listen on <em>the go.</em></h2>
+        <p>Start with Music or All videos in Search. Save a playlist or queue up what comes next.</p>
+        <a href="#underground" class="line-link">Before going underground</a>
+      </div>
+      <div class="disclosures">
+        <details>
+          <summary>Find a station or save a radio show</summary>
+          <p>Open <b>Radar</b>. Try Rinse FM for UK garage, NTS for Ruby Savage, Worldwide FM for Gilles Peterson or <a href="https://streamit2.me/">Unsigned Radio</a> for independent artists. Choose <b>Find stations</b> for BBC Sounds and online searches, or <b>＋ Add</b> for a station or show you already know.</p>
+          <p>Tap the star beside a station or show to keep it in <b>Favourites</b>. You can also share a public broadcaster page from your browser to BlackYT. Review the address before saving.</p>
+        </details>
+        <details>
+          <summary>Keep a track or mark a moment</summary>
+          <p>Open a BBC or NTS episode and tap <b>＋ Playlist</b> beside a listed track. Check the recording before adding it. If you prefer to decide later, tap the bookmark to keep the credit in <b>Saved finds</b>.</p>
+          <p>For live radio use <b>Mark live</b>. For a replay choose <b>Mark time</b> and enter the position shown by the broadcaster’s player. You can add notes later. BlackYT doesn’t use your microphone to identify songs.</p>
+        </details>
+        <details>
+          <summary>Search, play and queue</summary>
+          <p>Search <b>Music</b> for songs or <b>All videos</b> for talks, interviews and spoken videos. Choose <b>Creators</b> for a channel and open its Videos page. BlackYT uses video search and does not offer podcast subscriptions.</p>
+          <p>Tap a result to play from that point in the displayed list. Tap <b>Add</b> to put an item at the end of the queue without interrupting playback. The mini player opens Now Playing with pause, seek, previous and next controls. The queue can close when the app stops.</p>
+          <div class="pair examples">
+            <figure><img loading="lazy" src="assets/search-v0.5.0.png" alt="BlackYT search results"><figcaption>Music search in v0.5.0</figcaption></figure>
+            <figure><img loading="lazy" src="assets/player-v0.5.0.png" alt="BlackYT Now Playing"><figcaption>Now Playing in v0.5.0</figcaption></figure>
+          </div>
+        </details>
+        <details id="playlists">
+          <summary>Build and play playlists</summary>
+          <p>In Search, select one or more songs and choose <b>Create playlist</b> or <b>Add selected</b>. Open <b>Library</b> and choose <b>Play playlist</b> to start a new queue, or <b>Add all</b> to keep listening and add the songs after your current choices.</p>
+          <p><b>Find more like these</b> suggests up to 12 results from a small number of searches and creator pages. You choose which songs to add.</p>
+          <figure class="single-example"><img loading="lazy" src="assets/playlist-queue-v0.6.png" alt="The BlackYT queue with a saved playlist"><figcaption>Playlist and queue in v0.6.0</figcaption></figure>
+        </details>
+        <details>
+          <summary>Return to an episode or creator</summary>
+          <p>Use the bookmark to save a video or creator in your <b>Library</b>. A saved video remembers your position. A saved creator opens their latest videos when you’re online.</p>
+          <p>Share a supported YouTube link to BlackYT, or paste it in Search. Check the preview, then tap the result to play. A supported link can retain its start time.</p>
+        </details>
+        <details>
+          <summary>Choose your Explore topics</summary>
+          <p>Under <b>Explore</b> on Home, tap <b>Edit</b>. Add a topic and a search phrase. Leave <b>Music results only</b> off for talks and interviews. You can change the order, rename topics or remove them later.</p>
+        </details>
+        <details id="underground">
+          <summary>Prepare for gaps in reception</summary>
+          <p>On Wi-Fi, open <b>Library</b> and play your playlist. Give the audio time to arrive. A green check means the whole item is ready offline until it expires. A half circle means part is saved, a hollow circle means a connection is needed and dots mean BlackYT is checking. Long-press an icon for details.</p>
+          <p><b>Journey buffer</b> can prepare the current item and the next two, up to about 20 minutes or 24 MiB for each upcoming item. The total cache holds 256 MiB. It expires six hours after audio is first saved. Android can clear it sooner. This doesn’t save an entire library. When offline, playback can skip to the next fully cached, unexpired item in your queue.</p>
+          <p>Open the top-right menu and choose <b>Journey buffer</b>. Preparation uses unmetered connections by default. Enabling mobile data can use your allowance. <b>Clear saved audio</b> removes temporary files while keeping playlists. <a href="BlackYT-Android-Guide.html#underground">Open the full guide</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap info-grid">
+      <div>
+        <p class="label">Privacy</p>
+        <h2 id="privacy-title">Your library stays <em>on your phone.</em></h2>
+      </div>
+      <div>
+        <p>BlackYT has no accounts or cloud library. Playlists, favourites, saved links, notes and listening progress stay in the app on this device. Clearing app storage or uninstalling can remove them.</p>
+        <p>External services receive requests when you use them. Radio Browser handles online station searches. The BBC and NTS provide listings and credits. <b>＋ Playlist</b> sends the artist and title to YouTube Music. Search, artwork and audio requests go to YouTube or Google. These services may see your IP address and request details.</p>
+        <p>Opening a station takes you to its player, which may need a sign-in. BlackYT doesn’t rebroadcast the programme. The Spotify option opens a search and doesn’t change your Spotify account.</p>
+        <p>This website has no advertising or analytics scripts. The host receives normal connection information. Downloads from GitHub go directly to GitHub.</p>
+        <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/PRIVACY.md">Read the app privacy notes</a>
+      </div>
+    </div>
+  </section>
+  <section id="help" class="light info" aria-labelledby="help-title">
+    <div class="wrap info-grid">
+      <div>
+        <p class="label">Help &amp; troubleshooting</p>
+        <h2 id="help-title">Need a <em>hand?</em></h2>
+        <p>Tell us the phone model, Android version and exact message. Keep private links and personal details out of your report.</p>
+        <p><a href="mailto:blackyt@streamit2.me">blackyt@streamit2.me</a></p>
+        <p><a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">GitHub installation guide</a><br><a href="https://github.com/ezzye/BlackYT/blob/main/docs/TROUBLESHOOTING.md">More troubleshooting</a></p>
+      </div>
+      <div class="disclosures">
+        <details>
+          <summary>Which phones can use BlackYT?</summary>
+          <p>Android 8.0 or newer is required. There’s no version for iPhone or iPad yet. You don’t need a GitHub account, root access, a computer, Termux, USB debugging or developer settings to install the signed Android app.</p>
+        </details>
+        <details>
+          <summary>Which file do I download from GitHub?</summary>
+          <p>Choose <a href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk" data-apk>BlackYT.apk</a>. If the link doesn’t work in another app, open this page in your phone’s browser. You can also open the <a href="https://github.com/ezzye/BlackYT/releases/latest">latest release</a> and expand <b>Assets</b>. The HTML file is the guide and the ZIP and tar.gz downloads contain source code.</p>
+        </details>
+        <details>
+          <summary>Why is Android asking about unknown apps?</summary>
+          <p>This permission applies to the app opening the APK. On a Pixel, go to <b>Settings</b>, <b>Apps</b>, <b>Special app access</b>, then <b>Install unknown apps</b>. Only allow the source you recognise for this installation. Afterwards turn it off again. <a href="https://support.google.com/pixelphone/answer/7391672">Google’s Pixel instructions</a>.</p>
+        </details>
+        <details>
+          <summary>What if Android blocks the installation?</summary>
+          <p>Leave Play Protect on. If you see a harmful-app warning, verification failure, work or school restriction, stop. Contact the project or your device administrator. A recommended scan is optional. Read <a href="https://support.google.com/googleplay/answer/2812853">Google’s guidance</a> before deciding whether to share the file for scanning.</p>
+        </details>
+        <details>
+          <summary>How do I update without losing playlists?</summary>
+          <p>Updates are manual. Finish listening, <a href="#install">download the latest APK</a> and choose <b>Update</b>. Do not uninstall or clear your data. If installation fails, check the download is complete. If Android reports a signature conflict, stop and check the <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/RELEASE.md">signing certificate</a> or contact us. A differently signed build cannot replace your copy in place.</p>
+        </details>
+        <details>
+          <summary>Why is a show or track missing?</summary>
+          <p>Schedules change. Try a different day, <b>7 days</b> or <b>Try again</b>. Check the broadcaster’s page for omissions. Some episodes have no credits. A replay may use the original broadcast tracklist and timings can differ. If there’s no matching recording, save the credit or the episode for later.</p>
+        </details>
+        <details>
+          <summary>What if search or playback stops working?</summary>
+          <p>Check your connection. Try a shorter search, <b>All videos</b> or another result. Some videos may be restricted. Tap <b>Retry current song</b> for a fresh link. If a playlist still stalls on a saved item after updating, use <b>Journey buffer</b> to clear saved audio. That keeps your playlists.</p>
+          <p>If a song is playing silently, check the selected Bluetooth output and volume on both phone and device. Screen-off playback depends on Android and your phone’s battery settings. Check that background activity is allowed for BlackYT.</p>
+        </details>
+        <details>
+          <summary>Can I listen offline or without adverts?</summary>
+          <p>For brief gaps in coverage, use <a href="#underground">Journey buffer</a> and check the green tick. Streaming, searches and broadcaster pages need internet access. BlackYT has no built-in ad player, but creator promotions and ads on external services can still appear.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footerGrid"><a class="brand" href="#top"><img alt="" src="assets/blackyt-mascot-v1.png"/><span>BlackYT</span></a><div class="footerLinks"><a href="#install">Get the app</a><a href="#privacy">Privacy</a><a href="#help">Help</a><a href="https://github.com/ezzye/BlackYT">GitHub</a><a href="https://soundcloud.com/ezzye-1/addicted-to-you">SoundCloud</a><a href="mailto:blackyt@streamit2.me">Contact</a><a download="" href="BlackYT-Android-Guide.html">Save offline guide</a><button class="footerAction" id="shareGuide" type="button">Share guide file</button></div><span>Unsigned Media Ltd</span></div><p class="legal">BlackYT is an independent, unofficial educational project by Unsigned Media Ltd and is not affiliated with YT or its providers. Respect copyright, creators’ rights, applicable platform terms and access restrictions. Educational use does not itself grant permission to reuse content or avoid restrictions. Availability, playback and an ad-free experience are not guaranteed.</p><p class="legal">App component licensed under GPL-3.0-or-later. <a class="textlink" href="https://github.com/ezzye/BlackYT">View the source on GitHub</a>.</p></div></footer>
-<div class="mobileCta"><a class="button" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk">Get BlackYT for Android · v0.8.0</a></div>
-<script>
-(()=>{const guide='BlackYT-Android-Guide.html';document.getElementById('shareGuide').addEventListener('click',async()=>{try{const response=await fetch(guide);if(!response.ok)throw new Error('Guide unavailable');const file=new File([await response.blob()],'BlackYT-Android-Guide.html',{type:'text/html'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'BlackYT offline installation guide'});}else{const a=document.createElement('a');a.href=guide;a.download='BlackYT-Android-Guide.html';a.click();}}catch(e){if(e.name!=='AbortError')window.location.href=guide;}});})();
-</script>
-</body></html>
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="#top"><img src="assets/radar/guide-mascot.png" width="52" height="52" alt="">BlackYT</a>
+      <nav aria-label="Footer">
+        <a href="#radar">Music Radar</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#help">Help</a>
+        <a href="https://github.com/ezzye/BlackYT">Source on GitHub</a><a href="mailto:blackyt@streamit2.me">Contact</a>
+      </nav>
+    </div>
+    <p>BlackYT is an independent, unofficial educational project by Unsigned Media Ltd. It is unaffiliated with YouTube or the broadcasters. Respect copyright, creators’ rights, platform terms and access restrictions. Availability and playback can change.</p>
+    <p>Android app and station artwork licensed under <a href="https://github.com/ezzye/BlackYT/blob/main/android/LICENSE">GPL-3.0-or-later</a>. <a href="https://github.com/ezzye/BlackYT/blob/main/DISCLAIMER.md">Full disclaimer</a> · <a href="https://github.com/ezzye/BlackYT/blob/main/CONTRIBUTING.md">Contribute</a></p>
+  </div>
+</footer>
+</body>
+</html>

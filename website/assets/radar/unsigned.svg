@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#13201c">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Adapted from BlackYT RadarArtwork.java. -->
+<rect x="0" y="0" width="120" height="120" rx="15" fill="#f6d372"/>
+<rect x="12" y="46" width="6" height="28" rx="3"/><rect x="22" y="34" width="6" height="52" rx="3"/><rect x="32" y="23" width="6" height="74" rx="3"/><rect x="42" y="35" width="6" height="50" rx="3"/><rect x="52" y="15" width="6" height="90" rx="3"/><rect x="62" y="23" width="6" height="74" rx="3"/><rect x="72" y="40" width="6" height="40" rx="3"/><rect x="82" y="28" width="6" height="64" rx="3"/><rect x="92" y="41" width="6" height="38" rx="3"/><rect x="102" y="49" width="6" height="22" rx="3"/>
+<circle cx="60" cy="60" r="16"/><circle cx="60" cy="60" r="8" fill="#f6d372"/><circle cx="60" cy="60" r="2.5"/>
+</svg>

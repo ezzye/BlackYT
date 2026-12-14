@@ -1,19 +1,37 @@
-# BlackYT product website
+# BlackYT for Android · product website
 
-Public product site: https://blackyt.streamit2.me/
+[Live website](https://blackyt.streamit2.me/) · [Music Radar tour](https://blackyt.streamit2.me/#radar) · [Install on Android](https://blackyt.streamit2.me/#install)
 
-Buildless static site. `index.html` contains the page, styling and small guide-sharing enhancement. It works without a JavaScript framework. Assets are local so the promo does not load a third-party video player; it is fetched only when the visitor starts it.
+Follow DJ Target on BBC Radio 1Xtra from the station finder to a BlackYT playlist. The five steps use Android screens from v0.8.0. Schedules, available episodes and recordings change. Music Radar opens the broadcaster’s player and can look up a credited song on YouTube Music.
 
-## Edit and preview
+[![BlackYT, with the Android download and Music Radar on a phone](../docs/images/blackyt-website.png)](https://blackyt.streamit2.me/)
 
-From the repository root, edit `website/index.html`, then run `python3 -m http.server 8000 --directory website` and open http://localhost:8000/. Keep the Android-only statement, accurate current release filename and version, install instructions, GPL/source links, lawful-use disclaimer and privacy qualifications.
+[See the phone walkthrough](../docs/images/blackyt-website-track.png) · [See installation on a phone](../docs/images/blackyt-website-install.png)
 
-The promo is the approved `BlackYT-Stay-in-the-Flow-FIXED-v3.mp4`. Preserve its credits. Captions are in `assets/flow-captions.vtt`. Screenshot captions identify earlier-version previews. The offline installation guide is a complete local HTML file downloaded from the signed app release; refresh it with the [guide generator](../android/docs/RELEASE.md#update-the-offline-guide).
+## Preview a change
 
-## Publish
+Run this command from the repository root, then open [the local preview](http://127.0.0.1:8000/). No build tools or package installation are needed.
 
-The managed Sites checkout uses `dist/` and retains its identity in `.openai/hosting.json`; this public folder mirrors the contents of that `dist/` directory. Copy edits back into the existing managed checkout before publishing. Use the installed Sites skill and source-workflow helper to commit/push, package and save the exact source state before deploying a version. Never create a replacement Site or change the project ID for normal updates. Custom-domain DNS is managed in the existing streamit2.me Route53 hosted zone; preserve unrelated records and mail settings.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory website
+```
 
-In this source version the download buttons use the [signed GitHub APK](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) and [release notes](https://github.com/ezzye/BlackYT/releases/latest). There is no need to put a new APK in Git. The v0.8.0 installer is 7,262,045 bytes (code 79). Check the [hashes and signing certificate](../android/docs/RELEASE.md). Confirm the deployed site separately before identifying its download as current.
+- Edit `website/index.html` for the text, screenshots and links. The full tour, help, downloads and instructions work with JavaScript disabled.
+- `assets/site.css` handles responsive layouts. `assets/site.js` adds the mobile menu, step controls, screen enlargement, section links and offline guide sharing.
+- `assets/radar/` contains the station artwork, BlackYT bird, Android screenshots and installation QR. The station SVGs are based on the GPL-3.0-or-later Android artwork in `RadarArtwork.java`. Keep the attribution and [licence](../android/LICENSE).
+- Keep the approved film `BlackYT-Stay-in-the-Flow-FIXED-v3.mp4`, credits and `flow-captions.vtt` together. Play only on request. Retain the earlier-version labels on older screenshots.
 
-No browser analytics, advertising script, external font, signup or cloud library is added by this static page. Hosting providers still process ordinary network requests.
+## Update a release
+
+1. Use the [latest signed APK](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) and [release notes](https://github.com/ezzye/BlackYT/releases/latest). Keep the filename `BlackYT.apk` on GitHub. Existing historical download paths are preserved for old bookmarks. Do not add another APK to the website.
+2. Check the [file hash and signer](../android/docs/RELEASE.md#check-the-apk). Update the version label, size, Android requirement, screenshots, walkthrough and sitemap date as appropriate. The v0.8.0 APK is 7,262,045 bytes, version code 79.
+3. Regenerate the [offline guide](../android/docs/RELEASE.md#update-the-offline-guide). The copy in `BlackYT-Android-Guide.html` should equal the [downloadable release asset](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT-Android-Guide.html). The Save button requests the original file from GitHub because web hosts can modify served HTML.
+4. For native file sharing, update the GitHub tag and SHA-256 in `assets/site.js` together. The Share button fetches the tagged guide only on request, checks its digest and offers the file to the device. Unsupported or failed sharing falls back to the GitHub download. Cancelling the share sheet leaves the file alone.
+5. Keep the QR linked to the [illustrated GitHub instructions](../docs/INSTALL.md). Scan the rendered QR at desktop width. Confirm the latest APK link is visible at phone width.
+
+## Check and publish
+
+- Try a narrow phone and a desktop. Check keyboard and touch navigation through all five steps, Escape in the enlarged view, the Android prompts, help links, captions and guide download. Check the guide with the network off. Keep Play Protect on.
+- Open the page signed out. Verify the APK and guide against `SHA256SUMS.txt` on the [latest release](https://github.com/ezzye/BlackYT/releases/latest). Check that loading the site alone starts no player or APK download.
+- The [public website source](https://github.com/ezzye/BlackYT/tree/main/website) tracks the live page and its assets. The managed site uses `dist/` and may retain additional historical files. A GitHub commit alone does not deploy it. Synchronise changes to the existing site, preserve its hosting configuration and domain, then use the Sites workflow to save and publish that revision. Check the live page and both GitHub downloads again.
+- Preserve the privacy explanation, source links, credit, disclaimer and Android-only wording. The page adds no analytics, third-party player, signup or advertising script. Hosts process normal network requests.
