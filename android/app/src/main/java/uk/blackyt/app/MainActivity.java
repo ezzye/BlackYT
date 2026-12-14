@@ -505,10 +505,16 @@ public final class MainActivity extends android.app.Activity {
         ImageView mascot = new ImageView(this);
         mascot.setImageResource(R.drawable.blackyt_avatar);
         mascot.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        mascot.setContentDescription("BlackYT blackbird");
+        mascot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         brand.addView(mascot, lp(dp(48), dp(48), 0, 0, 10, 0));
-        TextView wordmark = text("BlackYT", 20, CREAM, true);
-        brand.addView(wordmark, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout titleGroup = new LinearLayout(this);
+        titleGroup.setOrientation(LinearLayout.VERTICAL);
+        TextView initials = text(getString(R.string.app_initials), 13, LIME, true);
+        initials.setLetterSpacing(.14f);
+        titleGroup.addView(initials);
+        TextView wordmark = text(getString(R.string.app_name), 19, CREAM, true);
+        titleGroup.addView(wordmark);
+        brand.addView(titleGroup, new LinearLayout.LayoutParams(0, -2, 1));
         ImageButton about = iconButton(R.drawable.ic_more, "More options", MUTED);
         about.setOnClickListener(v -> showMoreMenu(about));
         brand.addView(about, lp(dp(48), dp(48), 4, 0, 0, 0));
@@ -604,7 +610,7 @@ public final class MainActivity extends android.app.Activity {
         LinearLayout root = pageColumn(scroll);
         LinearLayout heading = row();
         heading.addView(text("Search", 26, CREAM, true), new LinearLayout.LayoutParams(0, dp(48), 1));
-        ImageButton about = iconButton(R.drawable.ic_more, "About BlackYT", MUTED);
+        ImageButton about = iconButton(R.drawable.ic_more, getString(R.string.about_name), MUTED);
         about.setOnClickListener(v -> showAbout());
         heading.addView(about, lp(dp(48), dp(48), 0, 0, 0, 0));
         root.addView(heading, lp(-1, dp(48), 0, 0, 0, 10));
@@ -1009,7 +1015,7 @@ public final class MainActivity extends android.app.Activity {
             return true;
         });
         menu.getMenu().add("Journey buffer").setOnMenuItemClickListener(item -> { showPreparationSettings(); return true; });
-        menu.getMenu().add("About BlackYT").setOnMenuItemClickListener(item -> { showAbout(); return true; });
+        menu.getMenu().add(getString(R.string.about_name)).setOnMenuItemClickListener(item -> { showAbout(); return true; });
         menu.show();
     }
 
@@ -1072,7 +1078,7 @@ public final class MainActivity extends android.app.Activity {
             startingTrackTitle = null;
             safeLog("player_error_" + error.errorCode);
             String message = ConnectionRetryPolicy.isTransient(error)
-                    ? "Connection interrupted. BlackYT will try again when the connection returns. You can pause to cancel."
+                    ? "Connection interrupted. BRC will try again when the connection returns. You can pause to cancel."
                     : "Could not play this song. Check your connection or retry.";
             setStatus(message);
             android.widget.Toast.makeText(MainActivity.this, message, android.widget.Toast.LENGTH_LONG).show();
@@ -1706,7 +1712,7 @@ public final class MainActivity extends android.app.Activity {
                 })
                 .setNeutralButton("How it works", (dialog, which) -> new android.app.AlertDialog.Builder(this)
                         .setTitle("Before going underground")
-                        .setMessage("Build your queue while connected, then let it prepare. The player can buffer up to 10 minutes ahead. Once current playback has a useful reserve, the next two queued items can save up to about 20 minutes each, capped at 24 MB per item; visible search results only get a small opening buffer. Preparation is unmetered-only by default; choosing mobile data can use more of your allowance. Played audio is also kept without a second download. The saved cache expires after 6 hours and is limited to 256 MB. Expired files are removed while BlackYT is active or on its next start; Android may clear them earlier. It only covers audio already received: long outages, uncached seeks and new searches still need a connection. After a stall the player waits for a stronger reserve, rather than repeatedly playing tiny bursts. Off stops disk caching and clears saved audio. Clearing audio does not remove playlists. Audio continues to come directly from YT; no Mac or Termux is needed.")
+                        .setMessage("Build your queue while connected, then let it prepare. The player can buffer up to 10 minutes ahead. Once current playback has a useful reserve, the next two queued items can save up to about 20 minutes each, capped at 24 MB per item; visible search results only get a small opening buffer. Preparation is unmetered-only by default; choosing mobile data can use more of your allowance. Played audio is also kept without a second download. The saved cache expires after 6 hours and is limited to 256 MB. Expired files are removed while the app is open or on its next start; Android may clear them earlier. It only covers audio already received: long outages, uncached seeks and new searches still need a connection. After a stall the player waits for a stronger reserve, rather than repeatedly playing tiny bursts. Off stops disk caching and clears saved audio. Clearing audio does not remove playlists. Audio continues to come directly from YT; no Mac or Termux is needed.")
                         .setPositiveButton("Got it", null).show())
                 .setNegativeButton("Close", null).create();
         options.show();
@@ -1733,8 +1739,16 @@ public final class MainActivity extends android.app.Activity {
 
     private void showAbout() {
         new android.app.AlertDialog.Builder(this)
-                .setTitle("About BlackYT")
-                .setMessage("BlackYT is an educational listening prototype. This app contains no in-app advertising or analytics SDKs. Search, artwork and audio requests go directly to YT/Google services, which receive your IP address and request information. Creator-recorded sponsorships can remain in content. Saved episodes, history, progress and Music Radar finds stay on this device. Radar opens station pages and Spotify searches in the destination app or browser. Use content only where you have permission, and respect copyright, licences and the law.")
+                .setTitle(R.string.about_name)
+                .setMessage(getString(R.string.about_copy, BuildConfig.VERSION_NAME))
+                .setNeutralButton("Privacy & source", (d, which) -> {
+                    Intent info = new Intent(Intent.ACTION_VIEW, Uri.parse(
+                            "https://apps.streamit2.me/blackbird-radio-club/#privacy"));
+                    try { startActivity(info); }
+                    catch (android.content.ActivityNotFoundException e) {
+                        Toast.makeText(this, "Open apps.streamit2.me in a browser.", Toast.LENGTH_LONG).show();
+                    }
+                })
                 .setPositiveButton("Got it", null)
                 .show();
     }
@@ -1969,7 +1983,7 @@ public final class MainActivity extends android.app.Activity {
         return seconds >= 3600 ? String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60)
                 : String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);
     }
-    private void safeLog(String event) { android.util.Log.i("BlackYT", event); }
+    private void safeLog(String event) { android.util.Log.i("BRC", event); }
 
     private void maybePlayProbe() {
         if (pendingProbeId == null || controller == null) return;

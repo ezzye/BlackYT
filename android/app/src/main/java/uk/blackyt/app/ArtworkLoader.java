@@ -41,7 +41,7 @@ final class ArtworkLoader {
         appContext = context.getApplicationContext();
         executor = new ThreadPoolExecutor(2, 2, 30, TimeUnit.SECONDS,
                 new ArrayBlockingQueue<>(256), runnable -> {
-                    Thread thread = new Thread(runnable, "BlackYT-artwork");
+                    Thread thread = new Thread(runnable, "BRC-artwork");
                     thread.setDaemon(true);
                     return thread;
                 }, new ThreadPoolExecutor.AbortPolicy());

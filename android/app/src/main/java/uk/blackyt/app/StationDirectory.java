@@ -88,7 +88,7 @@ final class StationDirectory {
     void search(String query, boolean genre, boolean ukOnly, Listener listener) {
         cancel();
         Request request = new Request.Builder().url(requestUrl(query,genre,ukOnly))
-                .header("User-Agent","BlackYT/" + BuildConfig.VERSION_NAME)
+                .header("User-Agent","BlackbirdRadioClub/" + BuildConfig.VERSION_NAME)
                 .header("Accept","application/json").build();
         active = calls.newCall(request);
         active.enqueue(new Callback() {
