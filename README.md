@@ -1,18 +1,48 @@
-# BlackYT
+# BlackYT for Android
 
-**Android only (Android 8.0 or newer). An iOS app for iPhone and iPad is planned for later; no release date yet.**
+Play music and spoken videos, discover radio shows and turn the tracks you hear into your own playlists.
 
-BlackYT is an Android app for finding and playing music and spoken videos available through YT. It extracts a stream URL on the phone and plays it through Android's media player.
+## [Download BlackYT for Android ↓](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk)
 
-<img src="assets/blackyt-mascot-v1.png" alt="BlackYT’s joyful songbird mascot, enjoying music with open wings" width="170">
+**Android 8.0 or newer · BlackYT.apk · 7.26 MB · [v0.8.0 with Music Radar](https://github.com/ezzye/BlackYT/releases/tag/v0.8.0)**
 
-## Website and help
+1. Tap the download above on your phone. Open **BlackYT.apk** from **Downloads**.
+2. If asked, allow only the app you used to open it, such as Chrome, Files or Download Manager. Choose **Install** for a first copy or **Update** to keep your library. **Leave the existing app installed.**
+3. Turn that permission back off if you enabled it. Open **BlackYT → Radar**.
 
-Visit [blackyt.streamit2.me](https://blackyt.streamit2.me/) for the Android download, captioned promo, installation steps, everyday-use guide, FAQ and troubleshooting. The [website source](website/) is included in this repository.
+Keep Play Protect on. If Android flags the file or blocks installation, stop and [check the message](docs/TROUBLESHOOTING.md#download-and-installation).
 
-## Install the native Android app
+[Step-by-step instructions](docs/INSTALL.md) · [Check the APK](android/docs/RELEASE.md#check-the-apk) · [Save the offline guide](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT-Android-Guide.html)
 
-The main website download is [v0.7.0-rc5](https://blackyt.streamit2.me/), with **BlackYT-Android-v0.7.0-rc5.apk** (versionCode 74), also available from the [GitHub release](https://github.com/ezzye/BlackYT/releases/tag/v0.7.0-rc5). The release-candidate version name is retained. Start with the detailed [Android installation guide](docs/INSTALL.md), or use the downloadable [offline HTML guide](https://blackyt.streamit2.me/BlackYT-Android-Guide.html). No GitHub sign-in, developer settings, USB debugging, Termux, or Mac is needed for normal installation. Android 8 or newer is required. See [FAQ](docs/FAQ.md), [troubleshooting](docs/TROUBLESHOOTING.md), and [android/README.md](android/README.md) for source builds and signing. The Android component is GPL-3.0-or-later; see [android/LICENSE](android/LICENSE) and [android/NOTICE](android/NOTICE).
+**Reading on a computer?** Scan this code with your phone to open the [installation guide on GitHub](https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md). You can download without signing in. The green **Code** button and **Source code** archives are for developers.
+
+<a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md"><img src="docs/images/install-qr.png" width="158" height="158" alt="Open the BlackYT installation guide on GitHub"></a>
+
+## Try Music Radar
+
+Start with Rinse FM, NTS, Worldwide FM or Streamit2.me’s Unsigned Radio. Use **Find stations** to browse 71 BBC services and search the internet. Add your own station or show with **＋ Add**. Star favourites to keep them easy to reach.
+
+1. In **Radar → Find shows**, search for **1Xtra** and choose **BBC Radio 1Xtra**.
+2. Tap **7 days** and search for **DJ Target**. Star the show to keep it in **★ Favourites**.
+3. Tap the show and pick an episode. Beside a listed track, tap **＋ Playlist**. BlackYT searches by artist and title. Check the version, then choose a playlist or create one.
+
+<p>
+  <img src="docs/images/radar-xtra-starred.png" width="200" alt="DJ Target starred on BBC Radio 1Xtra">
+  <img src="docs/images/radar-tracklist.png" width="200" alt="The Double Embargo! episode with tracks and Playlist buttons">
+  <img src="docs/images/radar-picker.png" width="200" alt="A matching recording ready to add to a BlackYT playlist">
+</p>
+
+BBC and NTS credits depend on the episode. If the right mix is missing, bookmark the credit in **Saved finds**. Live and catch-up listening opens at the broadcaster. BlackYT does not rebroadcast radio.
+
+[Music Radar guide](android/README.md#music-radar) · [Privacy](android/docs/PRIVACY.md#music-radar) · [What we tested](android/docs/verification-v0.8.0.json)
+
+## Documentation and source
+
+- [Installation and updates](docs/INSTALL.md) · [FAQ](docs/FAQ.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Use BlackYT and build the Android app](android/README.md) · [Release checks](android/docs/RELEASE.md) · [Source for v0.8.0](https://github.com/ezzye/BlackYT/tree/v0.8.0/android)
+- [Product website](https://blackyt.streamit2.me/) · [Website source](website/) · [Android licence](android/LICENSE) · [Notices](android/NOTICE)
+
+The Android app uses NewPipe Extractor on the phone and AndroidX Media3 for playback. The Android component is GPL-3.0-or-later. An iPhone and iPad version is planned. There is no release date yet.
 
 ## Contribute to BlackYT
 
@@ -20,9 +50,8 @@ Help improve accessibility, search, design, documentation or testing. You do not
 
 **Educational use only: this project should not be used to break the law.** Respect copyright, creators' rights, applicable platform terms and access restrictions. Read the [full disclaimer](DISCLAIMER.md).
 
-## Music Radar in this branch
-
-The Android 0.8.0-rc4 test build includes **Radar**, three radio shows, Unsigned Radio and **Saved finds**. Use **Find stations** to browse 71 BBC Sounds services or search Radio Browser. In **Find shows**, choose **BBC Radio 1Xtra** to see its UK schedule. Tap **☆** beside a show to keep its episode list in **★ Favourites**. Open a BBC or NTS episode to see its published music credits. Tap **＋ Playlist**, check the recording and choose a BlackYT playlist. You can also star a show you added yourself. Live and catch-up audio stays with the broadcaster. See the [Radar guide](android/README.md#music-radar-in-the-080-rc4-test-build) and [privacy notes](android/docs/PRIVACY.md#music-radar-in-the-080-test-build). The public rc5 download above is unchanged.
+<details>
+<summary>Earlier releases and playback checks</summary>
 
 ## v0.7.0-rc5: continue through the list
 
@@ -54,6 +83,8 @@ BlackYT has no in-app advertising or app analytics SDKs in the inspected build. 
 
 Videos with several language tracks now prefer the creator’s original audio when identified by YT. This fixes the Wes Roth episode selecting an Arabic dub instead of its English original. See the [audio comparison and explanation](android/docs/audio-comparison-v0.5.1.html) and [focused verification](android/docs/verification-v0.5.1.json). Direct streaming, background playback and the queue remain in place.
 
+</details>
+
 ## Quick start: find spoken episodes
 
 1. On **Home**, tap **Find a creator**. Enter a name such as **Wes Roth** and search in **Creators** mode. Open the creator to browse their actual Videos page; **Load more episodes** continues the list.
@@ -66,7 +97,7 @@ Library entries are links, metadata and listening progress, not offline audio. I
 
 ## Daily use
 
-The public rc5 build has **Home**, **Search**, **Library**, and **Queue** tabs. The test build adds **Radar**. Home includes **Jump back in** and editable Explore topics. Search offers **Music**, **All videos**, and **Creators**. All videos can find spoken episodes, talks, and interviews; creator pages show videos and support paging. You can share a supported YT link to BlackYT or open it from another app. BlackYT previews it without autoplay and preserves a supplied start time, including `youtu.be` share links. Save episodes and creators to the on-device Library; saved episodes retain listening progress, and saved creators fetch their latest videos when opened. Episodes with 30 seconds or less remaining resume from the beginning. This is YT video discovery, not a podcast directory: there is no RSS reader, subscription system, or automatic podcast classification. Library metadata and Explore edits stay on the phone; audio normally streams, with temporary cached audio available while unexpired. Recent-play history stores public track metadata and original artwork references locally; clear it using **Home → More (⋮) → Clear listening history**.
+The bottom tabs are **Home**, **Search**, **Radar**, **Library** and **Queue**. Home includes **Jump back in** and editable Explore topics. Search offers **Music**, **All videos**, and **Creators**. All videos can find spoken episodes, talks, and interviews; creator pages show videos and support paging. You can share a supported YT link to BlackYT or open it from another app. BlackYT previews it without autoplay and preserves a supplied start time, including `youtu.be` share links. Save episodes and creators to the on-device Library; saved episodes retain listening progress, and saved creators fetch their latest videos when opened. Episodes with 30 seconds or less remaining resume from the beginning. This is YT video discovery, not a podcast directory: there is no RSS reader, subscription system, or automatic podcast classification. Library metadata and Explore edits stay on the phone; audio normally streams, with temporary cached audio available while unexpired. Recent-play history stores public track metadata and original artwork references locally; clear it using **Home → More (⋮) → Clear listening history**.
 
 Use the compact Search field and its action or keyboard Search/Enter key. Choose **Music** or **All videos** and open **Filters** for optional include-any and exclude-any terms. The last eight search phrases are stored locally and can be cleared. Use **Load more** for further results, up to 200 matches. Tapping a result starts it; **Add** appends it to the FIFO queue. Song thumbnails appear in results and playback surfaces when available.
 
@@ -88,9 +119,11 @@ The phone journey passed for Android Share with a `youtu.be` link and `t=205s`: 
 
 ## Legacy alternative: Termux + Chrome PWA (v0.2.0)
 
-The earlier [v0.2.0 PWA release](https://github.com/ezzye/BlackYT/releases/tag/v0.2.0) is a separate two-part install: a Termux helper and a Chrome home-screen app labelled **BlackYT Phone**. It is not the native APK. Its setup and evidence are documented in the [legacy installation guide](docs/INSTALL.md). Choose it only if you need that older route; native Android is the primary install.
+The earlier [v0.2.0 PWA release](https://github.com/ezzye/BlackYT/releases/tag/v0.2.0) is a separate two-part install: a Termux helper and a Chrome home-screen app labelled **BlackYT Phone**. It is not the native APK. Its setup and evidence are documented in the [legacy installation guide](docs/LEGACY-PHONE.md). Choose it only if you need that older route; native Android is the primary install.
 
 ## Development
+
+For the native Android app, follow the [Android build instructions](android/README.md#build-from-source).
 
 The Python web app remains available for local development. With Python 3:
 

@@ -29,11 +29,11 @@ The signed v0.6.0 versionCode 60 APK was installed and checked on a USB-connecte
 Contact: blackyt@streamit2.me · Unsigned Media Ltd.
 
 
-## v0.7.0-rc1 temporary journey cache
+## Temporary journey cache
 
-The test update replaces the opening-only cache with a 256 MiB private on-device cache and absolute six-hour per-stream lifetime. Expired ranges are not served; cleanup occurs while the app is active or on its next start. Played bytes are saved; optional preparation covers up to two queued items (about20minutes/24MiB each) and one visible prefix. Upcoming preparation stays unmetered-only by default; mobile data is opt-in. Descriptors bind video/rules/audio identity without retaining signed URLs. Off or Clear saved audio removes saved bytes, not playlists. Physical Pixel validation is pending; see ../../docs/JOURNEY-BUFFER.md.
+BlackYT uses a 256 MiB private on-device cache and absolute six-hour per-stream lifetime. Expired ranges are not served; cleanup occurs while the app is active or on its next start. Played bytes are saved; optional preparation covers up to two queued items (about 20 minutes / 24 MiB each) and one visible prefix. Upcoming preparation stays unmetered-only by default; mobile data is opt-in. Descriptors bind video/rules/audio identity without retaining signed URLs. Off or Clear saved audio removes saved bytes, not playlists. Physical Pixel validation is pending; see ../../docs/JOURNEY-BUFFER.md.
 
-## Music Radar in the 0.8.0 test build
+## Music Radar
 
 Music Radar keeps stations, favourite station IDs, favourite show names and links, layout preferences, show pages, tracklist links, saved finds, timestamps and notes in app-private preferences. Programme picks, the BBC station index and artwork ship with the app. Searches within these and the personal collection run locally. Pasting or sharing a station page or a selected artist and title presents a draft locally. BlackYT does not access the microphone, record radio or rebroadcast it. A live mark is the time of the tap. A catch-up offset can come from a BBC music credit or be entered by the listener.
 

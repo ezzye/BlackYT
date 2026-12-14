@@ -6,13 +6,15 @@ BlackYT is an Android-only app for finding and playing music and spoken videos a
 
 ## Public release
 
-The current native release candidate is [v0.7.0-rc5](https://github.com/ezzye/BlackYT/releases/tag/v0.7.0-rc5), with **BlackYT-Android-v0.7.0-rc5.apk** (versionCode 74). For beginner installation steps, questions, and recovery help, see the [Android install guide](../docs/INSTALL.md), [FAQ](../docs/FAQ.md), and [troubleshooting guide](../docs/TROUBLESHOOTING.md). The [standalone HTML guide](https://github.com/ezzye/BlackYT/releases/download/v0.7.0-rc5/BlackYT-Android-Guide.html) is convenient for offline reading and sharing.
+[Download BlackYT.apk](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) · [Public v0.8.0 release](https://github.com/ezzye/BlackYT/releases/tag/v0.8.0) · [Install or update](../docs/INSTALL.md) · [Offline guide](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT-Android-Guide.html)
+
+The signed Android release uses package `uk.blackyt.app`, version `0.8.0-native` (code 79). See [release checks and build notes](docs/RELEASE.md) for its checksum, signing certificate and source. [FAQ](../docs/FAQ.md) and [troubleshooting](../docs/TROUBLESHOOTING.md) cover installation and playback.
 
 The old Chrome PWA home-screen app was labelled **BlackYT Phone** and belongs to the separate legacy v0.2.0 Termux setup. The native APK does not need that installation.
 
-## Music Radar in the 0.8.0-rc4 test build
+## Music Radar
 
-The local Android build adds **Radar** between Search and Library. The public download above remains a separate release.
+Find **Radar** between Search and Library. Live and catch-up links open the broadcaster. See [which requests leave your phone](docs/PRIVACY.md#music-radar).
 
 ### Find and organise stations
 
@@ -56,7 +58,7 @@ Some programmes have no music credits. If a BBC replay has none, Radar checks th
 
 ## Home, search, and listen
 
-1. Bottom navigation switches between **Home**, **Search**, **Radar** (0.8.0 test build), **Library**, and **Queue**. Home has **Jump back in** and editable Explore topics. Search offers **Music**, **All videos**, and **Creators**. All videos includes spoken videos; creator pages show and page through available videos. Share or open supported YT links in BlackYT to preview before playback; shared timestamps are retained.
+1. Bottom navigation switches between **Home**, **Search**, **Radar**, **Library**, and **Queue**. Home has **Jump back in** and editable Explore topics. Search offers **Music**, **All videos**, and **Creators**. All videos includes spoken videos; creator pages show and page through available videos. Share or open supported YT links in BlackYT to preview before playback; shared timestamps are retained.
 2. Recent-play history stores public track metadata and original artwork references locally; **Home → More (⋮) → Clear listening history** removes it. The last eight search phrases are stored locally and can also be cleared. Version 0.6.0 adds named playlists and optional suggestions; suggestions are never added automatically.
 3. Search with the compact search field, its action button, or the keyboard Search/Enter action. Paste a YT link or enter a phrase. Choose **Music**, **All videos**, or **Creators**; open **Filters** for optional include-any and exclude-any terms in video search. Music classification depends on YT metadata and is not guaranteed. BlackYT does not automatically classify videos as podcasts and does not provide RSS or subscription features.
 4. Use **Load more** for further pages, up to 200 matches. Tap a result to play it immediately. **Add** appends it to the FIFO queue. Queue items can be removed.
@@ -84,7 +86,11 @@ The signed v0.6.0 versionCode 60 APK was installed and checked on a USB-connecte
 - **App cannot update over an installed copy:** updates must be signed with the same release key. A differently signed APK cannot replace the existing installation in place. Do not uninstall if you need app state before you have checked your backup plan.
 - **Release link shows 404:** check the release URL and try again later if publication is still pending. The source repository is public; no GitHub sign-in is required for published release assets.
 
-## Current validation
+## Release verification
+
+See the [v0.8.0 checks and limits](docs/verification-v0.8.0.json). For problems with a station, send the public station or episode URL and the action you tried. Keep your playlist, account and device details private.
+
+### Earlier v0.5.0 validation
 
 Twenty debug unit tests passed. The v0.5.0 phone journey passed Share preview without autoplay, 205-second timestamp playback, Library resume after activity recreation, creator search/video paging/save/reopen, Explore add/edit and All videos launch, and 35 seconds of muted playback with the activity finished and screen locked/off. See [verification details](docs/verification-v0.5.0.json) for final automated results. Release-unit and lint results are recorded there when final checks complete; this paragraph does not infer those results. Other devices and audible acceptance are not established by these checks.
 
@@ -92,7 +98,14 @@ Twenty debug unit tests passed. The v0.5.0 phone journey passed Share preview wi
 
 Source is licensed under GPL-3.0-or-later; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The Android package includes the GPL-3.0 text at `app/src/main/assets/LICENSE-GPL-3.0.txt`. Upstream references: [NewPipe Extractor v0.26.5](https://github.com/TeamNewPipe/NewPipeExtractor/releases/tag/v0.26.5) and [Media3 background playback](https://developer.android.com/media/media3/session/background-playback).
 
-Requirements: Java 17, Android SDK Platform 36, Android Build Tools 35, Android Gradle Plugin 8.13.2, and Gradle 8.13 through the included wrapper. From this directory:
+Use Java 17, Android SDK Platform 36 and Android Build Tools 35.0.0. Set `ANDROID_HOME` to your SDK directory. The wrapper supplies Gradle 8.13 and the project pins Android Gradle Plugin 8.13.2. The first build needs internet. For the released sources, start with a fresh checkout.
+
+```sh
+git clone --depth 1 --branch v0.8.0 https://github.com/ezzye/BlackYT.git
+cd BlackYT/android
+```
+
+From the `android` directory run the following commands. On Windows use `gradlew.bat` in place of `./gradlew`.
 
 ```sh
 ./gradlew assembleDebug
@@ -100,7 +113,9 @@ Requirements: Java 17, Android SDK Platform 36, Android Build Tools 35, Android 
 ./gradlew lintRelease
 ```
 
-For local signing, the build reads `../.local/android-signing.properties`:
+The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. Use a separate test device or emulator. A locally signed build with the same package name cannot replace the official app signed by a different key. Keep your existing installation and data.
+
+For local signing, the build reads a private file at `../.local/android-signing.properties`. Its format is shown below.
 
 ```properties
 storeFile=/absolute/path/to/keystore.jks
@@ -128,6 +143,6 @@ For a screen-off check, lock the phone normally before running the playback test
 Final v0.5.0 checks: **20 release unit tests and 14 phone instrumentation tests passed**; release lint had zero errors and 19 warnings. A complete 208.564-second song advanced naturally to the next queued track on mobile data. The full two-minute sample stayed locked/display asleep, and both conditions held at the next track. USB remained connected; playback was app-muted. See the versioned verification JSON for evidence and limits.
 
 
-## Journey-buffer test update
+## Journey buffer
 
-The v0.7.0-rc1 test build adds a six-hour bounded audio cache and stronger rebuffering. See the [journey-buffer guide](../docs/JOURNEY-BUFFER.md) for installation, network/data controls, limits and the pending Pixel test.
+BlackYT includes a six-hour bounded audio cache and stronger rebuffering. See the [journey-buffer guide](../docs/JOURNEY-BUFFER.md) for installation, network/data controls, limits and the pending Pixel test.

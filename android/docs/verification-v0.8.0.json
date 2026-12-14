@@ -1,0 +1,93 @@
+{
+  "versionName": "0.8.0-native",
+  "versionCode": 79,
+  "tag": "v0.8.0",
+  "applicationId": "uk.blackyt.app",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "checked": "2026-12-14",
+  "file": "BlackYT.apk",
+  "bytes": 7262045,
+  "sha256": "9a2026a1c3ed0d44998be3bb152571e01f5801b813ce00c4d5d92e47ac16d9a4",
+  "signerSha256": "6a475af54a417cdcf425f38bd599227d29b6cd8d4e31ddc1346fe00d475bacf8",
+  "signatureChecks": {
+    "apksignerVerified": true,
+    "signers": 1,
+    "scheme": "APK Signature Scheme v2",
+    "previousPublicRelease": "v0.7.0-rc5",
+    "previousPackage": "uk.blackyt.app",
+    "previousVersionCode": 74,
+    "previousApkSha256": "33263fb06653ada7b92f017270a9b336b0aa372253294fa8867cebaefbe0718e",
+    "previousSignerMatches": true
+  },
+  "sourceCheck": {
+    "build": "Fresh export of tracked Android build inputs without owner signing configuration, using the same SDK and cached dependencies on the same machine",
+    "debugApkBuilt": true,
+    "unsignedReleaseBuilt": true,
+    "comparison": "SHA-256 of the uncompressed content of every ZIP member in the unsigned and signed APKs. Does not compare signing blocks or ZIP metadata. Does not establish independent reproducibility.",
+    "unsignedMembers": 189,
+    "signedMembers": 189,
+    "differingMembers": 0
+  },
+  "unitTestVariants": {
+    "debug": {
+      "tests": 145,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 81
+    },
+    "release": {
+      "tests": 145,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 81
+    }
+  },
+  "lintErrors": 0,
+  "lintWarnings": 19,
+  "lintWarningsInRadarFiles": 0,
+  "device": "Pixel 10 Pro XL, Android 17 (API 37)",
+  "baseVersion": "0.8.0-rc4-native",
+  "signedReleaseInstalled": true,
+  "installedApkMatchesArtifact": true,
+  "installMethod": "In-place upgrade using adb install -r. This check does not exercise browser prompts or a fresh handset installation.",
+  "upgradeChecks": {
+    "probe": "RadarUpgradeDeviceTest",
+    "sameSigningIdentity": true,
+    "existingPlaylistsMatch": true,
+    "existingListeningDataMatch": true,
+    "preparationPreferencesMatch": true,
+    "searchPreferencesMatch": true,
+    "personalRadarDataMatch": true,
+    "testPackageRestored": true
+  },
+  "deviceTestSuite": "uk.blackyt.app.RadarDeviceTest",
+  "signedDeviceTests": 27,
+  "deviceRuns": [
+    "26/27 on first run. The BBC 1Xtra seven-day view reported an incomplete listing.",
+    "All seven public date endpoints returned listings on a separate check. The same DJ Target test passed on its own, including relaunch.",
+    "27/27 on the full rerun of the unchanged signed APK."
+  ],
+  "recordingLookup": {
+    "suite": "RadarLookupDeviceTest",
+    "sampleSize": 8,
+    "alignedMetadata": 4,
+    "otherVersion": 2,
+    "noCloseRecording": 2,
+    "scope": "Public example credits. Titles, artists and versions only. No comparison of audio."
+  },
+  "limits": [
+    "Credits, station directories, schedules, online searches and provider access may change. The app offers a retry for incomplete schedules.",
+    "Automated checks do not establish audible quality, exact recordings, Android-wide compatibility or owner acceptance.",
+    "See earlier release-candidate records for episode samples and the development upgrade sequence."
+  ],
+  "emulator": {
+    "device": "Android 16 (API 36), temporary test device",
+    "previousVersion": "0.7.0-rc5-native",
+    "previousSignedApkInstalled": true,
+    "flow": "Open signed BlackYT.apk in Downloads. Confirm the Download Manager permission screen and Android's Update prompt. Cancel at the optional Play Protect scan. Restore the permission.",
+    "result": "Cancelled before completion. No browser or Files installation success is claimed."
+  }
+}
