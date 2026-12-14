@@ -22,6 +22,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
 import java.util.TimeZone;
@@ -30,6 +31,7 @@ import java.util.function.Consumer;
 import uk.blackyt.app.RadarCatalogue.Episode;
 import uk.blackyt.app.RadarStore.Find;
 import uk.blackyt.app.RadarStore.Show;
+import uk.blackyt.app.RadarStore.ShowLink;
 import uk.blackyt.app.RadarStore.Station;
 
 import static uk.blackyt.app.MainActivity.CREAM;
@@ -50,8 +52,11 @@ final class RadarPage {
     private LinearLayout root, tabs, tools, layout;
     private FrameLayout shell;
     private RadarFinder finder;
+    private RadarSchedule schedule;
+    private Map<String,ShowLink> showStars = java.util.Collections.emptyMap();
+    private int showLimit = PAGE;
     private Set<String> favourites;
-    private boolean starredOnly, compact;
+    private boolean starredOnly, compact, showsCollapsed;
     private String openStation = "";
     private AlertDialog choice;
     private boolean saved;
@@ -95,6 +100,7 @@ final class RadarPage {
     }
 
     void detach() {
+        dismissSchedule();
         dismissFinder();
         tools = null;
         layout = null;
@@ -109,6 +115,7 @@ final class RadarPage {
     }
 
     void closeEditors() {
+        dismissSchedule();
         dismissFinder();
         forms.close();
         if (choice != null) choice.dismiss();
@@ -124,6 +131,7 @@ final class RadarPage {
     void openSaved() { saved = true; findScroll = 0; }
 
     boolean back() {
+        if (schedule != null) { finishSchedule(); return true; }
         if (finder != null) { finishFinder(); return true; }
         if (saved) { switchSection(false); return true; }
         if (!expanded.isEmpty()) {
@@ -150,6 +158,9 @@ final class RadarPage {
         state.putString("openStation", openStation);
         state.putBoolean("starredOnly", starredOnly);
         if (finder != null) state.putBundle("finder", finder.snapshot());
+        if (schedule != null) state.putBundle("schedule", schedule.snapshot());
+        state.putInt("showLimit",showLimit);
+        state.putBoolean("showsCollapsed",showsCollapsed);
         state.putBundle("draft", forms.snapshot());
         if (pendingShare != null) state.putString("share", pendingShare.url);
         return state;
@@ -164,8 +175,15 @@ final class RadarPage {
         expanded = state.getString("expanded", "");
         openStation = state.getString("openStation", "");
         starredOnly = state.getBoolean("starredOnly");
+        showLimit = state.getInt("showLimit",PAGE);
+        showsCollapsed = state.getBoolean("showsCollapsed");
         render(saved ? findScroll : stationScroll);
         if (state.getBundle("finder") != null) openFinder(state.getBundle("finder"));
+        Bundle listing = state.getBundle("schedule");
+        if (listing != null) {
+            BbcStation bbc = BbcStation.fromPage(listing.getString("station",""));
+            if (bbc != null) openSchedule(bbc,listing);
+        }
         if (state.getBundle("draft") != null) forms.open(state.getBundle("draft"));
         else if (state.containsKey("share")) receive(new RadarLinks.Share(state.getString("share"), "", ""));
     }
@@ -184,13 +202,27 @@ final class RadarPage {
             finds = store.finds();
             favourites = store.favourites();
             compact = store.compact(stations.size());
-            if (favourites.isEmpty()) starredOnly = false;
+            showStars = store.favouriteShows();
         } catch (IllegalStateException error) {
             root.addView(a.text(error.getMessage(), 15, CREAM, false));
             return;
         }
         tabs.removeAllViews();
-        tabs.addView(section("Stations · " + stations.size(), !saved, () -> switchSection(false)), weight());
+        TextView browse = section("Stations · " + stations.size(), !saved && !starredOnly, () -> {
+            if (starredOnly) {
+                starredOnly = false;
+                openStation = "";
+                expanded = "";
+                stationScroll = 0;
+                saved = false;
+                render(0);
+            } else switchSection(false);
+        });
+        if (starredOnly) browse.setContentDescription("Show all stations");
+        tabs.addView(browse,weight());
+        TextView stars = section("★ Favourites",!saved && starredOnly,this::showFavourites);
+        stars.setContentDescription("Show favourites, " + showStars.size() + " shows, " + favourites.size() + " stations");
+        tabs.addView(stars,weight());
         tabs.addView(section("Saved finds · " + finds.size(), saved, () -> switchSection(true)), weight());
         tools.removeAllViews();
         tools.setVisibility(saved ? View.GONE : View.VISIBLE);
@@ -202,7 +234,8 @@ final class RadarPage {
 
     private void drawStations() {
         drawStationTools();
-        if (stations.isEmpty()) {
+        if (starredOnly) drawFavouriteShows();
+        if (!starredOnly && stations.isEmpty()) {
             root.addView(a.text("Add a station or a favourite show to get started.", 17, CREAM, true),
                     a.lp(-1, -2, 0, 18, 0, 12));
         }
@@ -212,10 +245,7 @@ final class RadarPage {
             root.addView(row ? compactRow(station) : stationCard(station),
                     a.lp(-1, -2, 0, row ? 4 : 7, 0, row ? 2 : 4));
         }
-        if (starredOnly) {
-            root.addView(section("Show all stations", false, () -> { starredOnly = false; render(0); }));
-            return;
-        }
+        if (starredOnly) return;
         LinearLayout add = a.row();
         add.addView(action("Add station", "Add station", false, () -> forms.station(null, "", false)), weight());
         add.addView(action("Add show", "Add show", false, () -> chooseStation("")), weight());
@@ -223,31 +253,97 @@ final class RadarPage {
         root.addView(section("Suggestions & removed stations", false, this::suggestions));
     }
 
-    private void drawStationTools() {
-        Button find = action("Find stations", "Find stations and shows", false, () -> openFinder(null));
-        find.setBackground(a.background(PANEL, 13));
-        find.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_nav_search, 0, 0, 0);
-        find.setCompoundDrawableTintList(android.content.res.ColorStateList.valueOf(LIME));
-        find.setPadding(a.dp(12), a.dp(3), a.dp(9), a.dp(3));
-        find.setCompoundDrawablePadding(a.dp(5));
-        find.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-        tools.addView(find, weight());
+    void showFavourites() {
+        dismissSchedule();
+        dismissFinder();
+        saved = false;
+        starredOnly = true;
+        openStation = "";
+        expanded = "";
+        showLimit = PAGE;
+        showsCollapsed = false;
+        render(0);
+    }
 
-        Button filter = action(starredOnly ? "★  All" : "★  " + favourites.size(),
-                starredOnly ? "Show all stations" : "Show favourites, " + favourites.size(), starredOnly, () -> {
-            if (favourites.isEmpty()) { toast("Tap the star beside a station to add a favourite."); return; }
-            starredOnly = !starredOnly;
-            openStation = "";
-            expanded = "";
-            render(0);
-        });
-        filter.setTextSize(15);
-        filter.setSelected(starredOnly);
-        if (!starredOnly) {
-            filter.setBackground(a.background(PANEL,13));
-            filter.setTextColor(favourites.isEmpty() ? MUTED : LIME);
+    private void drawFavouriteShows() {
+        if (showStars.isEmpty() && favourites.isEmpty()) {
+            root.addView(a.text("Keep your favourites here",21,CREAM,true),a.lp(-1,-2,2,20,2,8));
+            root.addView(a.text("Tap ☆ beside a station or a show. Try Find shows to browse BBC schedules.",
+                    15,MUTED,false),a.lp(-1,-2,2,0,2,12));
         }
-        tools.addView(filter, a.lp(a.dp(68),-2,4,0,5,0));
+        boolean canFold = !favourites.isEmpty() && showStars.size()>5;
+        if (!canFold) showsCollapsed = false;
+        if (!showStars.isEmpty()) {
+            String label = "Favourite shows · " + showStars.size();
+            TextView heading = a.text(label + (canFold ? showsCollapsed ? "  ▾" : "  ▴" : ""),16,LIME,true);
+            if (canFold) {
+                heading.setMinHeight(a.dp(48));
+                heading.setGravity(Gravity.CENTER_VERTICAL);
+                heading.setContentDescription((showsCollapsed ? "Expand" : "Collapse") + " favourite shows");
+                heading.setOnClickListener(v -> { showsCollapsed = !showsCollapsed; render(0); });
+                a.touchFeedback(heading,10);
+            }
+            root.addView(heading,a.lp(-1,-2,3,8,3,4));
+        }
+        if (!showsCollapsed) {
+            int i = 0;
+            for (ShowLink link : showStars.values()) {
+                if (i++ >= showLimit) break;
+                root.addView(showRow(link,() -> render(scroll.getScrollY())),a.lp(-1,-2,0,5,0,1));
+            }
+            if (showStars.size() > showLimit) root.addView(action("More shows","More favourite shows",false,() -> {
+                showLimit += PAGE;
+                render(scroll.getScrollY());
+            }));
+        }
+        if (!favourites.isEmpty()) root.addView(a.text("Favourite stations · " + favourites.size(),16,LIME,true),
+                a.lp(-1,-2,3,12,3,4));
+    }
+
+    Map<String,ShowLink> favouriteShows() { return java.util.Collections.unmodifiableMap(showStars); }
+
+    private void toggleShow(ShowLink link, Runnable changed) {
+        boolean on = store.toggleShow(link);
+        showStars = store.favouriteShows();
+        changed.run();
+        toast((on ? "Added to favourites · " : "Removed from favourites · ") + link.name);
+    }
+
+    ImageButton showStar(ShowLink link, Runnable changed) {
+        boolean pinned = showStars.containsKey(link.key);
+        String type = link.episode ? "episode " : "show ";
+        ImageButton button = a.iconButton(pinned ? R.drawable.ic_radar_starred : R.drawable.ic_radar_star,
+                (pinned ? "Unfavourite " : "Favourite ") + type + link.name,pinned ? LIME : MUTED);
+        button.setSelected(pinned);
+        button.setOnClickListener(v -> run(() -> toggleShow(link,changed)));
+        return button;
+    }
+
+    View showRow(ShowLink link, Runnable changed) {
+        LinearLayout row = a.row();
+        row.setPadding(a.dp(10),a.dp(6),a.dp(6),a.dp(6));
+        row.setBackground(a.background(PANEL,14));
+        LinearLayout info = column();
+        info.setMinimumHeight(a.dp(57));
+        info.setGravity(Gravity.CENTER_VERTICAL);
+        info.addView(a.text(link.name,16,CREAM,true));
+        boolean sounds = link.key.startsWith("bbc:");
+        String target = link.episode ? "Episode only" : sounds ? "Episodes" : "Show";
+        info.addView(a.text(link.station + "  ·  " + target + " ↗",13,MUTED,false),a.lp(-1,-2,0,2,0,0));
+        info.setContentDescription("Open " + (link.episode ? "episode " : "show ") + link.name + " · "
+                + link.station + " · " + RadarLinks.host(link.page));
+        info.setOnClickListener(v -> openPage(link.page));
+        a.touchFeedback(info,10);
+        row.addView(info,weight());
+        row.addView(showStar(link,changed));
+        return row;
+    }
+
+    private void drawStationTools() {
+        tools.addView(findButton("Find stations","Find stations and shows",R.drawable.ic_nav_search,
+                () -> openFinder(null)),weight());
+        tools.addView(findButton("Find shows","Find shows",R.drawable.ic_radar_schedule,
+                () -> openFinder(RadarFinder.shows())),weight());
         ImageButton mode = a.iconButton(compact ? R.drawable.ic_radar_cards : R.drawable.ic_radar_rows,
                 compact ? "Show station cards" : "Use compact station list", CREAM);
         mode.setBackground(a.background(PANEL,13));
@@ -258,6 +354,18 @@ final class RadarPage {
             render(0);
         });
         tools.addView(mode);
+    }
+
+    private Button findButton(String label, String description, int icon, Runnable click) {
+        Button find = action(label,description,false,click);
+        find.setBackground(a.background(PANEL,13));
+        if (a.getResources().getConfiguration().screenWidthDp >= 360) {
+            find.setCompoundDrawablesWithIntrinsicBounds(icon,0,0,0);
+            find.setCompoundDrawableTintList(android.content.res.ColorStateList.valueOf(LIME));
+            find.setCompoundDrawablePadding(a.dp(4));
+            find.setPadding(a.dp(9),a.dp(3),a.dp(6),a.dp(3));
+        }
+        return find;
     }
 
     private ImageButton star(Station s) {
@@ -304,6 +412,12 @@ final class RadarPage {
         Button launch = external(title,s.name,s.live.isEmpty() ? s.shows.get(0).page : s.live,false);
         launch.setTextColor(LIME);
         launch.setPadding(a.dp(12),0,a.dp(12),0);
+        BbcStation bbc = BbcStation.fromPage(s.live);
+        if (bbc != null && a.getResources().getConfiguration().screenWidthDp >= 360) {
+            ImageButton calendar = a.iconButton(R.drawable.ic_radar_schedule,"Schedule · " + s.name,CREAM);
+            calendar.setOnClickListener(v -> openSchedule(bbc,null));
+            row.addView(calendar);
+        }
         row.addView(launch);
         row.addView(more("Manage " + s.name,() -> stationMenu(s)));
         return row;
@@ -311,6 +425,7 @@ final class RadarPage {
 
     private void openFinder(Bundle state) {
         if (stations == null) { toast("The station list could not be read."); return; }
+        dismissSchedule();
         dismissFinder();
         finder = new RadarFinder(a,this,store,forms);
         shell.addView(finder.build(state), new FrameLayout.LayoutParams(-1,-1));
@@ -330,6 +445,36 @@ final class RadarPage {
         String last = finder.lastAdded();
         dismissFinder();
         if (!last.isEmpty()) reveal(last,null);
+        else render(scroll.getScrollY());
+    }
+
+    private Button scheduleButton(Station s, BbcStation bbc) {
+        return action("Schedule","Schedule · " + s.name,false,() -> openSchedule(bbc,null));
+    }
+
+    void openSchedule(BbcStation bbc, Bundle state) {
+        dismissSchedule();
+        schedule = new RadarSchedule(a,this,bbc);
+        shell.getChildAt(shell.getChildCount()-1).setVisibility(View.GONE);
+        shell.addView(schedule.build(state),new FrameLayout.LayoutParams(-1,-1));
+    }
+
+    private void dismissSchedule() {
+        if (schedule == null) return;
+        schedule.close();
+        schedule = null;
+        shell.removeViewAt(shell.getChildCount()-1);
+        shell.getChildAt(shell.getChildCount()-1).setVisibility(View.VISIBLE);
+    }
+
+    void finishSchedule() {
+        dismissSchedule();
+        if (finder != null) finder.resume();
+        else render(scroll.getScrollY());
+    }
+
+    void updateScheduleTime() {
+        if (schedule != null) schedule.updateTime();
     }
 
     private View stationCard(Station s) {
@@ -355,14 +500,14 @@ final class RadarPage {
         LinearLayout buttons = a.row();
         if (!s.live.isEmpty()) buttons.addView(external(s.unsigned() ? "Open station" : "Live", s.name, s.live, true), weight());
         BbcStation bbc = BbcStation.fromPage(s.live);
-        if (bbc != null && !hasShow) buttons.addView(external("Schedule", s.name, bbc.schedule, false), weight());
+        if (bbc != null && !hasShow) buttons.addView(scheduleButton(s,bbc), weight());
         if (hasShow) buttons.addView(external("Catch-up", s.shows.get(0).name, s.shows.get(0).page, s.live.isEmpty()), weight());
         if (s.unsigned()) buttons.addView(action("Save track link", "Save track link from " + s.name, false,
                 () -> forms.track(s.name, "", "", "", false, true)), weight());
         else if (!s.live.isEmpty()) buttons.addView(action("Mark live", "Mark live on " + s.name, false,
                 () -> quickSave(Find.mark(s, System.currentTimeMillis()))), weight());
         card.addView(buttons, a.lp(-1, -2, 0, 10, 0, 0));
-        if (bbc != null && hasShow) card.addView(external("Schedule", s.name, bbc.schedule, false), a.lp(-1,-2,0,7,0,0));
+        if (bbc != null && hasShow) card.addView(scheduleButton(s,bbc), a.lp(-1,-2,0,7,0,0));
         if (!s.tracks.isEmpty()) card.addView(external("Station playlist", s.name, s.tracks, false), a.lp(-1, -2, 0, 7, 0, 0));
         for (int j=0; j<s.shows.size(); j++) {
             Show show = s.shows.get(j);
@@ -480,6 +625,7 @@ final class RadarPage {
     private void addMenu() {
         new Menu("Add to Music Radar")
                 .add("Find stations", () -> openFinder(null))
+                .add("Find shows", () -> openFinder(RadarFinder.shows()))
                 .add("BBC Sounds", () -> openFinder(RadarFinder.bbc()))
                 .add("Add station", () -> forms.station(null, "", false))
                 .add("Add show", () -> chooseStation(""))
@@ -490,8 +636,16 @@ final class RadarPage {
     private void chooseStation(String url) {
         if (stations.size() > 6) { openFinder(RadarFinder.forShow(url)); return; }
         Menu menu = new Menu("Which station carries this show?");
-        for (Station s : stations) menu.add(s.name, () -> forms.show(s, null, url));
+        for (Station s : stations) menu.add(s.name, () -> addShow(s,url));
         menu.add("＋ New station and show", () -> forms.station(null, url, true)).show();
+    }
+
+    void addShow(Station station, String url) {
+        BbcStation bbc = BbcStation.fromPage(station.live);
+        if (bbc == null || !url.isEmpty()) { forms.show(station,null,url); return; }
+        new Menu("Add a show on " + station.name)
+                .add("Browse schedule",() -> openSchedule(bbc,null))
+                .add("Enter show link",() -> forms.show(station,null,"")).show();
     }
 
     private void suggestions() {
@@ -524,7 +678,11 @@ final class RadarPage {
 
     private void stationMenu(Station s) {
         Menu menu = new Menu(s.name);
-        menu.add("Add show", () -> forms.show(s, null, ""));
+        BbcStation bbc = BbcStation.fromPage(s.live);
+        String webpage = RadarCatalogue.schedulePage(s.live);
+        if (bbc != null) menu.add("Schedule",() -> openSchedule(bbc,null));
+        else if (!webpage.isEmpty()) menu.add("Schedule ↗",() -> openPage(webpage));
+        menu.add("Add show", () -> addShow(s,""));
         menu.add("Save a track or note", () -> forms.track(s.name, s.live, "", "", false, false));
         if (!s.shows.isEmpty()) showOptions(menu, s, s.shows.get(0));
         menu.add("Edit station", () -> forms.station(s, "", false));
@@ -532,7 +690,7 @@ final class RadarPage {
             store.changeStation(s.id, true); stationSaved(s.id, "Moved to top");
         });
         menu.add("Remove station", () -> confirm("Remove " + s.name + " and its shows?",
-                "Your saved finds will stay in the Library.", () -> {
+                "Your saved finds and favourite show links will stay on this phone.", () -> {
                     store.changeStation(s.id, false); render(scroll.getScrollY());
                 }));
         menu.show();
@@ -545,6 +703,9 @@ final class RadarPage {
     }
 
     private void showOptions(Menu menu, Station s, Show show) {
+        ShowLink link = new ShowLink(s,show);
+        menu.add((showStars.containsKey(link.key) ? "Unfavourite show · " : "Favourite show · ") + show.name,
+                () -> toggleShow(link,() -> render(scroll.getScrollY())));
         menu.add("Mark episode time", () -> forms.track(s.name + " · " + show.name, show.page, "", "", true, false));
         if (!s.shows.get(0).id.equals(show.id)) menu.add("Make first show", () -> {
             store.preferShow(s.id, show.id);
@@ -552,7 +713,7 @@ final class RadarPage {
         });
         menu.add("Edit show · " + show.name, () -> forms.show(s, show, ""));
         menu.add("Remove show · " + show.name, () -> confirm("Remove " + show.name + "?",
-                "Your saved finds will stay in the Library.", () -> {
+                "Your saved finds and favourite show links will stay on this phone.", () -> {
                     store.removeShow(s.id, show.id); render(scroll.getScrollY());
                 }));
     }
@@ -579,6 +740,12 @@ final class RadarPage {
         Menu menu = new Menu("From " + host);
         BbcStation found = BbcStation.fromPage(shared.url);
         if (found != null) {
+            menu.add("Browse " + found.name + " schedule",() -> {
+                java.time.LocalDate date = BbcStation.pageDate(shared.url);
+                Bundle listing = new Bundle();
+                if (date != null) listing.putLong("day",date.toEpochDay());
+                openSchedule(found,listing);
+            });
             Station existing = StationSearch.byPage(stations).get(found.live);
             if (existing != null) menu.add("View " + existing.name, () -> reveal(existing.id, null));
             else menu.add("Add " + found.name, () -> {
@@ -591,11 +758,35 @@ final class RadarPage {
             if (!s.live.isEmpty() && RadarLinks.host(s.live).equals(host))
                 menu.add("Add show on " + s.name, () -> forms.show(s, null, shared.url));
         }
+        if (found == null) menu.add("Favourite show",() -> favouritePage(shared.url));
         menu.add("Add station", () -> forms.station(null, shared.url, false));
         menu.add("Add show", () -> chooseStation(shared.url));
         menu.add("Save track or episode", () -> forms.sharedPage(host, shared.url));
         pendingShare = shared;
         menu.show();
+    }
+
+    private void favouritePage(String url) {
+        String key = RadarLinks.showKey(url);
+        if (showStars.containsKey(key)) {
+            showFavourites();
+            toast("Already in favourites");
+            return;
+        }
+        for (Station s : stations) for (Show show : s.shows) {
+            if (RadarLinks.showKey(show.page).equals(key)) {
+                forms.favouriteShow(show.page,show.name,s.name);
+                return;
+            }
+        }
+        String host = RadarLinks.host(url);
+        String name = "";
+        for (Station s : stations) if (!s.live.isEmpty() && RadarLinks.host(s.live).equals(host)) {
+            if (!name.isEmpty()) { name = ""; break; }
+            name = s.name;
+        }
+        if (key.startsWith("bbc:")) name = "BBC Sounds";
+        forms.favouriteShow(url,"",name);
     }
 
     void stationSaved(String id, String message) {

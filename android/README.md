@@ -10,7 +10,7 @@ The current native release candidate is [v0.7.0-rc5](https://github.com/ezzye/Bl
 
 The old Chrome PWA home-screen app was labelled **BlackYT Phone** and belongs to the separate legacy v0.2.0 Termux setup. The native APK does not need that installation.
 
-## Music Radar in the 0.8.0-rc2 test build
+## Music Radar in the 0.8.0-rc3 test build
 
 The local Android build adds **Radar** between Search and Library. The public download above remains a separate release.
 
@@ -21,7 +21,17 @@ The local Android build adds **Radar** between Search and Library. The public do
 - Type a station, show, place or genre under **All** to filter your own entries and the bundled BBC stations. Select a match to open its card or scroll directly to the matching show. The same filter helps when attaching a new show to a long station list.
 - Choose **Internet** and **Name** or **Genre**. For example, choose **Genre**, switch on **UK only**, enter **UK garage** and tap **Search online**. Under **All**, you can also tap **By station name** or **By genre** after typing. [Radio Browser](https://api.radio-browser.info/) supplies community listings. BlackYT keeps HTTPS homepage candidates with a passing directory check and skips direct stream addresses. Check the domain and tap the name to try the page. **＋ Add** opens an editable preview. The directory cannot guarantee the website or player works.
 - If a station is missing, use **Search Google instead** and share its website back to BlackYT, or enter the web address yourself.
-- Tap a station’s **☆** to favourite it. The star count beside **Find stations** filters the list. Tap **Show all stations** to return. Radar switches to a compact list at seven stations unless you chose a layout manually. Tap a station name to expand it, or use the layout button next to the star count to switch back to cards. Your stars and manual view choice survive a restart.
+- Tap a station’s **☆** to favourite it. Open **★ Favourites** to see your shows and stations, and **Stations** to return. Radar switches to a compact list at seven stations unless you chose a layout manually. Tap a station name to expand it, or use the layout button next to **Find shows** to switch back to cards. Your stars and manual view choice survive a restart.
+
+### Browse schedules and favourite individual shows
+
+- If you have added **BBC Radio 1Xtra**, tap **Schedule** on its card. In compact view, tap the calendar icon or expand the station. **Add show → BBC Radio 1Xtra → Browse schedule** also works. Use **Enter show link** if you have your own page.
+- To skip adding a station, use **Radar → Find shows**, type **1Xtra** and tap the station. Browse the [1Xtra schedule](https://www.bbc.co.uk/sounds/schedules/bbc_1xtra) in UK time. Use the arrows or tap the date to choose a day up to a week either side of today.
+- Try **7 days** and type **DJ Target**. This view groups repeats into one result per show, from today through the next six days. From **Find shows**, you can also type a presenter and select a saved BBC station to search its week.
+- Tap **☆** to save the programme. Open **★ Favourites** and tap its name for the broadcaster’s episode list, such as [DJ Target](https://www.bbc.co.uk/sounds/brand/b0071ryj). If the BBC supplies only an episode, the row says **Episode only**. A filled star removes the bookmark. This leaves any manually added show intact.
+- In the day view, tap a title to open **Live**, **Episode** or **Details** in BBC Sounds or the browser. A star always saves the show when a series page exists. Some services are part-time and availability changes. If the listing fails, use **Try again** or **BBC Sounds ↗**. Opening a schedule needs internet. Your favourite links stay on the phone.
+- Use **Find shows** to star an existing show on any station. Rinse FM, NTS and Worldwide FM have links to their own web schedules. For other shows, use the optional **Search Google for shows** link, share a series page to BlackYT and choose **Favourite show**. Check the page and name, then tap **Add to favourites**. Use **Add show** if you want the show on a station card. Shared BBC daily schedule pages also offer a direct route to browse that station.
+- Favourite show links are independent bookmarks. They survive edits and removal of a station or show. Tap the filled star to remove an old link if you replace it. When the list grows beyond five shows and you have starred stations too, tap **Favourite shows** to collapse that section.
 
 ### Listen and save
 
@@ -30,7 +40,7 @@ The local Android build adds **Radar** between Search and Library. The public do
 - Use **⋮** on a card to add another show, edit names and links, move the station to the top or remove it. Use **Make first show** on another show to feature it on the card. Removing a station keeps your finds. **Suggestions & removed stations** offers starter choices, Mi-Soul and the NTS archive show UK Garage Evolutions.
 - Tap a dated **Track picks** row, then **Save track**. These are small editorial selections from named episodes. Use **Full tracklist** for the provider’s list. Where you can select text, share one **Artist – Title** pair (or two lines) to BlackYT. Check the order in the editable preview and confirm to save. For live radio use **Mark live**, then **Saved finds → Add details** to enter a channel, song title or clue. For catch-up choose **Mark time** and enter the position in the external player. No microphone or audio recognition is used.
 - On Unsigned Radio, share an individual song to BlackYT or paste its track link. Keep the original link in **Saved finds**. **Find in BlackYT** starts a search. **Spotify** opens a Spotify search. Check the version before adding a result to a playlist. BlackYT never writes to a Spotify account.
-- Open **Library → Music Radar · Saved finds** to return later. Station pages and searches need connectivity. Saved links and notes remain available offline. Up to 100 stations, 50 shows per station and 500 finds are stored locally.
+- Open **Library → Music Radar · Saved finds** to return later. Station pages and searches need connectivity. Saved links and notes remain available offline. Up to 100 stations, 50 manual shows per station, 500 favourite shows and 500 finds are stored locally.
 
 ## Home, search, and listen
 

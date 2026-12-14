@@ -69,6 +69,16 @@ final class RadarLinks {
         return bbc == null ? key(url) : bbc.live;
     }
 
+    /** A shared BBC series link may carry a partner query or use the brand alias. */
+    static String showKey(String url) {
+        HttpUrl p = HttpUrl.get(url);
+        if (p.isHttps() && p.port() == 443 && host(url).equals("bbc.co.uk")
+                && p.encodedPath().matches("/sounds/(?:brand|series)/[a-z0-9]{8,16}/?")) {
+            return "bbc:" + p.pathSegments().get(2);
+        }
+        return key(url);
+    }
+
     static String offset(String input) {
         String value = input == null ? "" : input.trim();
         if (!value.isEmpty() && !OFFSET.matcher(value).matches())

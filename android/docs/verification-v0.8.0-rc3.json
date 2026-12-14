@@ -1,0 +1,76 @@
+{
+  "versionName": "0.8.0-rc3-native",
+  "versionCode": 77,
+  "checked": "2026-12-14",
+  "baseVersion": "0.8.0-rc2-native",
+  "signedReleaseInstalled": true,
+  "installedApkMatchesArtifact": true,
+  "sha256": "c4657fe578ec137bae866eddeecec7e62622b4dacd8914f44f876defe7a79fa2",
+  "tests": 116,
+  "unitFailures": 0,
+  "unitTestVariants": {
+    "debug": {
+      "tests": 116,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 52
+    },
+    "release": {
+      "tests": 116,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "radar": 52
+    }
+  },
+  "lintErrors": 0,
+  "lintWarnings": 19,
+  "lintWarningsInRadarFiles": 0,
+  "signedDeviceTests": 19,
+  "device": "Pixel 10 Pro XL, Android 17 (API 37)",
+  "deviceTestSuite": "uk.blackyt.app.RadarDeviceTest",
+  "upgradeTestSuite": "uk.blackyt.app.RadarUpgradeDeviceTest",
+  "upgradeChecks": {
+    "sameSigningIdentity": true,
+    "existingPlaylistsMatch": true,
+    "existingListeningDataMatch": true,
+    "preparationPreferencesMatch": true,
+    "searchPreferencesMatch": true,
+    "personalRadarDataMatch": true,
+    "testPackageRestored": true
+  },
+  "shows": {
+    "source": "https://www.bbc.co.uk/sounds/schedules/bbc_1xtra",
+    "sourceDay": "2026-12-14",
+    "coverageCheck": "One day of BBC listing metadata checked from the Mac for each bundled service. The 1Xtra day and week were tested on the phone.",
+    "servicesWithListings": 71,
+    "ukDayBroadcasts": 948,
+    "broadcastsWithProgrammeId": 916,
+    "verifiedEpisodeLists": [
+      "https://www.bbc.co.uk/sounds/brand/b0071ryj",
+      "https://www.bbc.co.uk/sounds/brand/b0071rql",
+      "https://www.bbc.co.uk/sounds/brand/m00055dk"
+    ],
+    "testedFavourite": "DJ Target",
+    "openedInBbcSounds": "https://www.bbc.co.uk/sounds/brand/b0071ryj",
+    "matchingPublicEpisodeTitlesOnPhone": 2,
+    "firstBackReturnedToBlackYT": false,
+    "returnedToFilteredWeek": true,
+    "repeatedShow": "Both 1Xtra Dancehall slots for Seani B shared one favourite and one weekly result.",
+    "additionalPaths": [
+      "A shared NTS page created a draft that survived recreation and required confirmation.",
+      "Schedule navigation, station selection, manual link entry, local show stars and a dated BBC share."
+    ],
+    "longLists": "A 500-show collection could be folded, searched and unstarred. A 100-station list could reveal the 50th show on station 100.",
+    "testData": "Signed app tests used temporary per-test stores. No favourites or stations were added to the personal collection."
+  },
+  "limits": [
+    "BBC listings and episode availability can change. Station websites and the BBC control playback.",
+    "Non-BBC schedules use website links where available. A series page can be shared to BlackYT.",
+    "The app was tested for handoffs and silent browsing. Listening quality and a live listening session were not tested.",
+    "BBC Sounds kept the first Back action. Returning to BlackYT restored the filtered schedule."
+  ],
+  "ownerListening": "Pending",
+  "publicRelease": false
+}

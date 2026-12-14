@@ -19,6 +19,7 @@ import java.util.Map;
 
 import uk.blackyt.app.RadarStore.Find;
 import uk.blackyt.app.RadarStore.Show;
+import uk.blackyt.app.RadarStore.ShowLink;
 import uk.blackyt.app.RadarStore.Station;
 
 /** Editors use explicit confirmation, including for shares. Keep unsaved fields across recreation. */
@@ -72,6 +73,15 @@ final class RadarForms {
             b.putString("page", edit.page);
             b.putString("tracks", edit.tracks);
         } else b.putString("page", link);
+        open(b);
+    }
+
+    void favouriteShow(String link, String name, String station) {
+        Bundle b = new Bundle();
+        b.putString("form","favourite");
+        b.putString("showName",name);
+        b.putString("name",station);
+        b.putString("page",link);
         open(b);
     }
 
@@ -156,6 +166,14 @@ final class RadarForms {
                 }
                 field(form, "note", "Genre or note (optional)", 180);
                 field(form, "tracks", include ? "Show tracklist (optional)" : "Station playlist (optional)", RadarLinks.MAX_URL);
+                break;
+            case "favourite":
+                title = "Favourite show";
+                help = "Check the page before saving. A series page lets you return for new episodes.";
+                action = "Add to favourites";
+                field(form,"showName","Show name",160);
+                field(form,"name","Station name (optional)",90);
+                field(form,"page","Show or catch-up page",RadarLinks.MAX_URL);
                 break;
             case "show":
                 title = b.containsKey("show") ? "Edit show" : "Add show";
@@ -256,6 +274,15 @@ final class RadarForms {
                         value("note"), include ? "" : value("tracks"), shows);
                 store.putStation(station);
                 page.stationSaved(station.id, edit ? "Station updated" : "Station added");
+                break;
+            case "favourite":
+                String url = RadarLinks.url(value("page"));
+                if (url.isEmpty() || value("showName").isEmpty())
+                    throw new IllegalArgumentException("Enter a show name and its page.");
+                String broadcaster = value("name").isEmpty() ? RadarLinks.host(url) : value("name");
+                boolean added = store.saveFavouriteShow(new ShowLink(broadcaster,value("showName"),url,false));
+                page.showFavourites();
+                page.toast(added ? "Added to favourites" : "Already in favourites");
                 break;
             case "show":
                 Station parent = selected(b);

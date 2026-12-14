@@ -307,7 +307,12 @@ public final class MainActivity extends android.app.Activity {
     }
     private final Runnable ticker = new Runnable() {
         @Override public void run() {
-            if (!destroyed) { updatePlayer(); refreshOfflineBadges(); main.postDelayed(this, 1000); }
+            if (!destroyed) {
+                updatePlayer();
+                refreshOfflineBadges();
+                if (radar != null) radar.updateScheduleTime();
+                main.postDelayed(this, 1000);
+            }
         }
     };
 

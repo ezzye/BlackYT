@@ -14,6 +14,7 @@ import java.util.List;
 
 import uk.blackyt.app.RadarStore.Station;
 import uk.blackyt.app.RadarStore.Show;
+import uk.blackyt.app.RadarStore.ShowLink;
 import uk.blackyt.app.RadarStore.Find;
 import static org.junit.Assert.*;
 
@@ -193,6 +194,58 @@ public class RadarStoreTest {
         store.putStation(new Station(old.id,old.name,old.live.replace("live:","live/"),"","",old.shows));
         assertEquals(5,store.stations().size());
         assertEquals("https://www.bbc.co.uk/sounds/play/live/bbc_radio_one",store.stations().get(4).live);
+    }
+
+    @Test public void programmeFavouritesAreIndependentOfCardsStationStarsAndFinds() {
+        Station xtra = BbcScheduleTest.XTRA.station();
+        store.putStation(xtra);
+        assertTrue(store.toggleFavourite(xtra.id));
+        ShowLink link = new ShowLink(xtra.name,"DJ Target","https://www.bbc.co.uk/sounds/brand/b0071ryj",false);
+        assertTrue(store.toggleShow(link));
+        RadarStore reopened = new RadarStore(context);
+        assertEquals(1,reopened.favouriteShows().size());
+        assertEquals("DJ Target",reopened.favouriteShows().get(link.key).name);
+        assertEquals(1,reopened.favourites().size());
+        assertTrue(reopened.stations().get(4).shows.isEmpty());
+        assertTrue(reopened.finds().isEmpty());
+        reopened.changeStation(xtra.id,false);
+        assertTrue(store.favourites().isEmpty());
+        assertEquals(link.page,store.favouriteShows().get(link.key).page);
+        assertFalse(store.toggleShow(new ShowLink("A simulcast","Another title",
+                "https://bbc.co.uk/sounds/series/b0071ryj/?partner=android#episodes",false)));
+        assertTrue(reopened.favouriteShows().isEmpty());
+    }
+
+    @Test public void unstarringAManualShowKeepsItsPageAndTracklist() {
+        Station station = RadarCatalogue.miSoul();
+        store.putStation(station);
+        Show custom = new Show(null,"Night","https://example.org/night","https://example.org/tracks");
+        store.putShow(station.id,custom);
+        ShowLink link = new ShowLink(station,custom);
+        assertTrue(store.toggleShow(link));
+        ShowLink single = new ShowLink("Test","Night","https://www.bbc.co.uk/programmes/m00369m5",true);
+        assertTrue(store.toggleShow(single));
+        assertTrue(new RadarStore(context).favouriteShows().values().iterator().next().episode);
+        assertEquals(2,store.favouriteShows().size());
+        assertFalse(store.toggleShow(link));
+        assertEquals(custom.tracks,store.stations().get(4).shows.get(0).tracks);
+        assertTrue(store.favouriteShows().containsKey(single.key));
+        assertThrows(IllegalArgumentException.class,() -> new ShowLink("Test","Name","http://example.org/",false));
+    }
+
+    @Test public void confirmingASharedPageTwiceKeepsTheOriginalAndDoesNotToggleItOff() {
+        ShowLink show = new ShowLink("Station","My favourite","https://example.org/series",false);
+        assertTrue(store.saveFavouriteShow(show));
+        assertFalse(store.saveFavouriteShow(new ShowLink("Test","Other name",show.page+"/?utm_source=ref",false)));
+        assertEquals(1,store.favouriteShows().size());
+        assertEquals("My favourite",store.favouriteShows().get(show.key).name);
+    }
+
+    @Test public void damagedFavouritesCannotBeSilentlyReplaced() {
+        context.getSharedPreferences(RadarStore.FILE,0).edit().putString("favourite_shows_v1","oops").commit();
+        Station station = store.stations().get(0);
+        assertThrows(IllegalStateException.class,() -> store.toggleShow(new ShowLink(station,station.shows.get(0))));
+        assertEquals("oops",context.getSharedPreferences(RadarStore.FILE,0).getString("favourite_shows_v1",""));
     }
 
     @Test public void corruptedStoreIsNotSilentlyOverwrittenWithDefaults() {

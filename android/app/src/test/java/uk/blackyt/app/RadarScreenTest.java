@@ -84,6 +84,27 @@ public class RadarScreenTest {
         assertTrue(new RadarStore(activity).finds().isEmpty());
     }
 
+    @Test public void favouriteShowAndStationHaveSeparateActionsAndCatchUpSurvivesRecreation() {
+        RadarStore store = new RadarStore(org.robolectric.RuntimeEnvironment.getApplication());
+        RadarStore.Station station = store.stations().get(1);
+        store.toggleShow(new RadarStore.ShowLink(station,station.shows.get(0)));
+        store.toggleFavourite("rinse");
+        start(new Intent());
+        click("Radar tab");
+        click("Show favourites");
+        Bundle saved = new Bundle();
+        controller.saveInstanceState(saved).destroy();
+        controller = Robolectric.buildActivity(MainActivity.class).create(saved);
+        activity = controller.get();
+        assertNull(shadowOf(activity).getNextStartedActivity());
+        expectWeb("Open show Radiant Life","https://www.nts.live/shows/ruby-savage");
+        click("Unfavourite show Radiant Life");
+        assertTrue(store.favouriteShows().isEmpty());
+        assertTrue(store.favourites().contains("rinse"));
+        click("Show all stations");
+        expectWeb("Catch-up · Radiant","https://www.nts.live/shows/ruby-savage");
+    }
+
     @Test public void savesARealPickOnceAndKeepsTheSourceAndEscapedSpotifyQuery() {
         start(new Intent());
         click("Radar tab"); click("Show Track picks · 13 Sep");

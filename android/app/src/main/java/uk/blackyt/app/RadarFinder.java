@@ -1,20 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package uk.blackyt.app;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.InputFilter;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -26,9 +16,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 
+import okhttp3.HttpUrl;
 import uk.blackyt.app.RadarStore.Station;
+import uk.blackyt.app.RadarStore.Show;
+import uk.blackyt.app.RadarStore.ShowLink;
 import static uk.blackyt.app.MainActivity.CREAM;
 import static uk.blackyt.app.MainActivity.LIME;
 import static uk.blackyt.app.MainActivity.MUTED;
@@ -37,23 +29,22 @@ import static uk.blackyt.app.MainActivity.PANEL;
 /** One station chooser for saved stations, BBC Sounds, web discovery and picking a show's parent. */
 @androidx.media3.common.util.UnstableApi
 final class RadarFinder {
-    private static final int ALL = 0, BBC = 1, NET = 2;
+    private static final int ALL = 0, BBC = 1, NET = 2, SHOWS = 3;
     private final MainActivity a;
     private final RadarPage page;
     private final RadarStore store;
     private final RadarForms forms;
     private final StationDirectory directory = new StationDirectory();
-    private final Rows rows = new Rows();
+    private RadarResults rows;
     private List<Station> stations, online = Collections.emptyList();
     private Map<String,Station> saved;
     private EditText input;
-    private ImageButton clear;
     private ListView list;
     private LinearLayout tabs, filters;
     private int mode;
     private BbcStation.Region region;
     private String forShow, lastAdded = "", message = "";
-    private boolean genre, uk, busy, closed;
+    private boolean genre, uk, busy, closed, allSchedules;
 
     RadarFinder(MainActivity a, RadarPage page, RadarStore store, RadarForms forms) {
         this.a = a;
@@ -65,6 +56,12 @@ final class RadarFinder {
     static Bundle bbc() {
         Bundle b = new Bundle();
         b.putInt("mode",BBC);
+        return b;
+    }
+
+    static Bundle shows() {
+        Bundle b = new Bundle();
+        b.putInt("mode",SHOWS);
         return b;
     }
 
@@ -83,6 +80,7 @@ final class RadarFinder {
         if (region != null) b.putString("region",region.name());
         if (forShow != null) b.putString("forShow",forShow);
         b.putString("lastAdded",lastAdded);
+        b.putBoolean("allSchedules",allSchedules);
         b.putBoolean("genre",genre);
         b.putBoolean("uk",uk);
         b.putInt("first",list.getFirstVisiblePosition());
@@ -96,6 +94,7 @@ final class RadarFinder {
         if (b.containsKey("region")) region = BbcStation.Region.valueOf(b.getString("region"));
         forShow = b.getString("forShow");
         lastAdded = b.getString("lastAdded","");
+        allSchedules = b.getBoolean("allSchedules");
         genre = b.getBoolean("genre");
         uk = b.getBoolean("uk");
 
@@ -105,61 +104,28 @@ final class RadarFinder {
         ImageButton back = a.iconButton(R.drawable.ic_back,"Back to Music Radar",CREAM);
         back.setOnClickListener(v -> page.finishFinder());
         top.addView(back);
-        top.addView(a.text(forShow == null ? "Find stations" : "Choose a station",23,CREAM,true),page.weight());
+        top.addView(a.text(mode == SHOWS ? "Find shows" : forShow == null ? "Find stations" : "Choose a station",23,CREAM,true),page.weight());
         Button done = page.action("Done","Finish finding stations",false,page::finishFinder);
         done.setTextColor(LIME);
         done.setPadding(a.dp(12),0,a.dp(12),0);
-        if (forShow == null) top.addView(done);
+        if (mode == SHOWS) {
+            Button stars = page.action("★ Favourites","View show favourites",false,page::showFavourites);
+            stars.setTextColor(LIME);
+            top.addView(stars);
+        } else if (forShow == null) top.addView(done);
         body.addView(top);
 
-        LinearLayout field = a.row();
-        field.setBackground(a.background(PANEL,15));
-        input = new EditText(a);
-        input.setSingleLine(true);
-        input.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
-        input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        input.setTextSize(16);
-        input.setContentDescription("Station search");
-        input.setHintTextColor(MUTED);
-        input.setTextColor(CREAM);
-        input.setPadding(a.dp(13),a.dp(7),0,a.dp(7));
-        input.setMinHeight(a.dp(50));
-        input.setBackground(null);
-        input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(80)});
-        input.setText(b.getString("input",""));
-        input.setSelection(input.length());
-        field.addView(input,page.weight());
-        clear = a.iconButton(R.drawable.ic_close,"Clear station search",MUTED);
-        clear.setOnClickListener(v -> { input.setText(""); input.requestFocus(); });
-        field.addView(clear);
-        body.addView(field,a.lp(-1,-2,0,7,0,8));
+        rows = new RadarResults(a,page,mode == SHOWS ? "Show search" : "Station search",b.getString("input",""),
+                () -> { resetInternet(); render(false); },
+                () -> { if (mode == NET) queryInternet(); else hideKeyboard(); });
+        input = rows.input;
+        list = rows.list;
+        body.addView(rows.field,a.lp(-1,-2,0,7,0,8));
         tabs = a.row();
         filters = a.row();
         body.addView(tabs,a.lp(-1,-2,0,0,0,7));
         body.addView(filters,a.lp(-1,-2,0,0,0,6));
-        list = new ListView(a);
-        list.setDivider(new ColorDrawable(Color.TRANSPARENT));
-        list.setDividerHeight(a.dp(6));
-        list.setSelector(new ColorDrawable(Color.TRANSPARENT));
-        list.setItemsCanFocus(true);
-        list.setAdapter(rows);
-        list.setPadding(0,0,0,a.dp(18));
-        list.setClipToPadding(false);
         body.addView(list,new LinearLayout.LayoutParams(-1,0,1));
-
-        input.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
-            @Override public void onTextChanged(CharSequence s,int start,int before,int count) {
-                resetInternet();
-                render(false);
-            }
-            @Override public void afterTextChanged(Editable s) {}
-        });
-        input.setOnEditorActionListener((v,action,key) -> {
-            if (action != EditorInfo.IME_ACTION_SEARCH) return false;
-            if (mode == NET) queryInternet(); else hideKeyboard();
-            return true;
-        });
         controls();
         render(false);
         if (mode != NET && b.getInt("first",0)>0) list.setSelection(b.getInt("first"));
@@ -172,11 +138,9 @@ final class RadarFinder {
         hideKeyboard();
     }
 
-    private void hideKeyboard() {
-        InputMethodManager keyboard = (InputMethodManager)a.getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (keyboard != null) keyboard.hideSoftInputFromWindow(input.getWindowToken(),0);
-        input.clearFocus();
-    }
+    private void hideKeyboard() { rows.hideKeyboard(); }
+
+    void resume() { render(true); }
 
     private void refresh() {
         stations = store.stations();
@@ -204,6 +168,12 @@ final class RadarFinder {
     private void controls() {
         tabs.removeAllViews();
         filters.removeAllViews();
+        if (mode == SHOWS) {
+            input.setHint("Show or station, e.g. 1Xtra");
+            tabs.setVisibility(View.GONE);
+            filters.setVisibility(View.GONE);
+            return;
+        }
         tabs.setVisibility(forShow == null ? View.VISIBLE : View.GONE);
         filters.setVisibility(mode == ALL ? View.GONE : View.VISIBLE);
         input.setHint(mode == NET ? (genre ? "Genre, e.g. UK garage" : "Station name, e.g. Jazz FM")
@@ -249,19 +219,19 @@ final class RadarFinder {
     private void render(boolean keepPosition) {
         if (closed) return;
         int first = keepPosition ? list.getFirstVisiblePosition() : 0;
-        int top = keepPosition && list.getChildCount()>0 ? list.getChildAt(0).getTop() : 0;
-        clear.setVisibility(input.length() == 0 ? View.INVISIBLE : View.VISIBLE);
+        int top = keepPosition ? rows.topOffset() : 0;
         String query = text();
         rows.items.clear();
-        if (mode == NET) internetRows(query);
+        if (mode == SHOWS) showRows(query);
+        else if (mode == NET) internetRows(query);
         else if (mode == BBC) bbcRows(query,true);
         else localRows(query);
-        rows.notifyDataSetChanged();
-        list.setSelectionFromTop(first,top);
+        rows.display(first,top);
     }
 
     private void localRows(String query) {
         List<StationSearch.Match> mine = StationSearch.mine(stations,query);
+        if (forShow == null && !query.isEmpty()) favouriteRows(query);
         if (forShow != null) {
             rows.items.add(() -> page.action("＋ New station and show","New station and show",false,
                     () -> forms.station(null,forShow,true)));
@@ -283,7 +253,7 @@ final class RadarFinder {
                     station.shows.get(0).name : !station.note.isEmpty() ? station.note : RadarLinks.host(station.live);
             rows.items.add(() -> row(station.name,detail,"View "+station.name+" · "+detail,
                     () -> {
-                        if (forShow != null) { hideKeyboard(); forms.show(station,null,forShow); }
+                        if (forShow != null) { hideKeyboard(); page.addShow(station,forShow); }
                         else page.reveal(station.id,match.show);
                     },null));
         }
@@ -294,6 +264,89 @@ final class RadarFinder {
             rows.items.add(() -> row("BBC Sounds",BbcStation.ALL.size()+" stations · UK, nations and local",
                     "Browse BBC Sounds",()->switchMode(BBC),null));
         }
+    }
+
+    private void favouriteRows(String query) {
+        boolean heading = false;
+        for (ShowLink link : page.favouriteShows().values()) {
+            if (!StationSearch.matchesText(link.name + " " + link.station,query)) continue;
+            if (!heading) { label("Favourite shows"); heading = true; }
+            rows.items.add(() -> page.showRow(link,this::resume));
+        }
+    }
+
+    private void showRows(String query) {
+        if (!query.isEmpty()) favouriteRows(query);
+        List<BbcStation> bbc = StationSearch.bbc(query,null);
+        // Saved services come first. A programme can also be starred without adding its station.
+        bbc.sort(java.util.Comparator.comparingInt(item -> saved.containsKey(item.live) ? 0 :
+                query.isEmpty() && (item.code.equals("bbc_1xtra") || item.code.equals("bbc_6music")) ? 1 : 2));
+        if (!bbc.isEmpty()) {
+            label("BBC schedules");
+            int preview = query.isEmpty() ? 3 : 5;
+            int count = allSchedules ? bbc.size() : Math.min(bbc.size(),preview);
+            for (int i=0; i<count; i++) {
+                BbcStation item = bbc.get(i);
+                rows.items.add(() -> row(item.name,saved.containsKey(item.live) ? "On Radar · Browse shows" :
+                        item.region.title + " · Browse shows","Browse schedule · " + item.name, () -> {
+                    hideKeyboard();
+                    page.openSchedule(item,null);
+                },null));
+            }
+            if (bbc.size() > preview) rows.items.add(() -> page.action(
+                    allSchedules ? "Show fewer" : "All " + bbc.size() + " BBC schedules",
+                    allSchedules ? "Show fewer schedules" : "Show all BBC schedules",false,() -> {
+                allSchedules = !allSchedules;
+                hideKeyboard();
+                render(false);
+            }));
+        }
+        if (query.isEmpty()) favouriteRows(query);
+        else if (bbc.isEmpty() && !query.contains("://")) {
+            List<BbcStation> options = new ArrayList<>();
+            for (BbcStation station : BbcStation.ALL)
+                if (saved.containsKey(station.live)) options.add(station);
+            if (!options.isEmpty()) {
+                label("Search 7 days on a station");
+                int count = allSchedules ? options.size() : Math.min(options.size(),3);
+                for (int i=0; i<count; i++) {
+                    BbcStation station = options.get(i);
+                    rows.items.add(() -> row(station.name,"Search for “" + query + "”",
+                            "Search 7 days · " + station.name,() -> {
+                        hideKeyboard();
+                        Bundle search = new Bundle();
+                        search.putBoolean("week",true);
+                        search.putString("query",query);
+                        page.openSchedule(station,search);
+                    },null));
+                }
+                if (options.size() > 3) rows.items.add(() -> page.action(allSchedules ? "Show fewer" : "More stations",
+                        "Choose more stations",false,() -> { allSchedules = !allSchedules; render(false); }));
+            }
+        }
+        boolean heading = false;
+        Map<String,ShowLink> favourites = page.favouriteShows();
+        for (Station station : stations) for (Show show : station.shows) {
+            if (!StationSearch.matchesText(show.name + " " + station.name,query)
+                    || (!favourites.isEmpty() && favourites.containsKey(RadarLinks.showKey(show.page)))) continue;
+            if (!heading) { label("Shows on Radar"); heading = true; }
+            rows.items.add(() -> page.showRow(new ShowLink(station,show),this::resume));
+        }
+        boolean sites = false;
+        for (Station station : stations) {
+            String url = RadarCatalogue.schedulePage(station.live);
+            if (url.isEmpty() || !StationSearch.matchesText(station.name,query)) continue;
+            if (!sites) { label("Station websites"); sites = true; }
+            rows.items.add(() -> row(station.name,"Schedule ↗","Open schedule · " + station.name,
+                    () -> open(url),null));
+        }
+        if (rows.items.isEmpty()) hint("No match on Radar. Search for the station, then browse its schedule.");
+        if (query.length() >= 2 && !query.contains("://")) {
+            String url = new HttpUrl.Builder().scheme("https").host("www.google.com").addPathSegment("search")
+                    .addQueryParameter("q",query + " radio show catch up official site").build().toString();
+            rows.items.add(() -> page.external("Search Google for shows",query,url,false));
+        }
+        hint("Open a BBC schedule to search by presenter. On another website, share a show page to BlackYT and choose Favourite show.");
     }
 
     private void bbcRows(String query, boolean full) {
@@ -452,16 +505,5 @@ final class RadarFinder {
             t.setPadding(a.dp(5),a.dp(6),a.dp(5),a.dp(6));
             return t;
         });
-    }
-
-    /** Only visible search results need views, even with a long personal list. */
-    private static final class Rows extends BaseAdapter {
-        final List<Supplier<View>> items = new ArrayList<>();
-        @Override public int getCount() { return items.size(); }
-        @Override public Object getItem(int position) { return items.get(position); }
-        @Override public long getItemId(int position) { return position; }
-        @Override public View getView(int position, View convertView, ViewGroup parent) {
-            return items.get(position).get();
-        }
     }
 }

@@ -37,6 +37,10 @@ final class StationSearch {
         return words.replace("1 xtra", "1xtra").replace("1 extra", "1xtra");
     }
 
+    static boolean matchesText(String text, String query) {
+        return query.trim().isEmpty() || matches(fold(text),fold(query).split(" "));
+    }
+
     private static boolean matches(String haystack, String[] terms) {
         for (String word : terms) if (!haystack.contains(word)) return false;
         return true;

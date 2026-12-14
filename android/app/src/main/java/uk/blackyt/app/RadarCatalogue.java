@@ -34,6 +34,16 @@ final class RadarCatalogue {
         ));
     }
 
+    /** Public schedules where the station publishes its own web listing. Match by site, not user label. */
+    static String schedulePage(String live) {
+        switch (RadarLinks.key(live)) {
+            case "https://www.nts.live/": return "https://www.nts.live/schedule";
+            case "https://www.rinse.fm/channels/uk": return "https://www.rinse.fm/schedule";
+            case "https://www.worldwidefm.net/": return "https://www.worldwidefm.net/schedule";
+            default: return "";
+        }
+    }
+
     static Station miSoul() {
         return new Station("misoul", "Mi-Soul Radio", "https://mi-soul.com/",
                 "Soul · R&B", "https://mi-soul.com/playlist/", Collections.emptyList());

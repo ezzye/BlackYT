@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package uk.blackyt.app;
 
+import java.time.DateTimeException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -24,6 +26,7 @@ final class BbcStation {
     static final String DIRECTORY = "https://www.bbc.co.uk/sounds/stations";
     private static final String ROOT = "https://www.bbc.co.uk/sounds/";
     private static final Pattern PAGE = Pattern.compile("/sounds/(?:play/live[:/]|schedules/)([a-z0-9_]+)/?");
+    private static final Pattern DATED = Pattern.compile("/sounds/schedules/([a-z0-9_]+)/([0-9]{4}-[0-9]{2}-[0-9]{2})/?");
     private static final Map<String, BbcStation> BY_CODE = new LinkedHashMap<>();
     static final List<BbcStation> ALL;
     final String code, name, live, schedule;
@@ -47,7 +50,20 @@ final class BbcStation {
         if (u == null || !u.isHttps() || u.port() != 443 || !u.username().isEmpty() || !u.password().isEmpty()
                 || !(u.host().equals("www.bbc.co.uk") || u.host().equals("bbc.co.uk"))) return null;
         Matcher m = PAGE.matcher(u.encodedPath());
-        return m.matches() ? BY_CODE.get(m.group(1)) : null;
+        if (m.matches()) return BY_CODE.get(m.group(1));
+        Matcher dated = DATED.matcher(u.encodedPath());
+        return dated.matches() && parseDate(dated.group(2)) != null ? BY_CODE.get(dated.group(1)) : null;
+    }
+
+    static LocalDate pageDate(String link) {
+        if (fromPage(link) == null) return null;
+        Matcher dated = DATED.matcher(HttpUrl.get(link).encodedPath());
+        return dated.matches() ? parseDate(dated.group(2)) : null;
+    }
+
+    private static LocalDate parseDate(String value) {
+        try { return LocalDate.parse(value); }
+        catch (DateTimeException invalid) { return null; }
     }
 
     private static void add(String code, String name, Region region) {

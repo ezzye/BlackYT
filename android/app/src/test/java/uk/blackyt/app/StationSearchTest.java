@@ -37,6 +37,19 @@ public class StationSearchTest {
             assertNull(bad,BbcStation.fromPage(bad));
     }
 
+    @Test public void aSharedDayOpensTheMatchingScheduleAndCannotDuplicateTheStation() {
+        String schedule = "https://www.bbc.co.uk/sounds/schedules/bbc_1xtra";
+        String link = schedule + "/2026-12-14?partner=android";
+        assertEquals("bbc_1xtra", BbcStation.fromPage(link).code);
+        assertEquals(java.time.LocalDate.parse("2026-12-14"),BbcStation.pageDate(link));
+        assertEquals(RadarLinks.stationKey(schedule),RadarLinks.stationKey(link));
+        assertNull(BbcStation.fromPage(schedule+"/2026-02-30"));
+        assertNull(BbcStation.fromPage(link.replace(".co.uk/",".co.uk.example/")));
+        assertNull(BbcStation.fromPage(schedule+"/2026-12-14/live"));
+        assertNull(BbcStation.fromPage(link.replace("schedules/","play/live/")));
+        assertNull(BbcStation.pageDate(schedule));
+    }
+
     @Test public void recognisesCommonStationSpellingsAndLocalRadio() {
         for (String term : new String[]{"6music","6 music","BBC Six Music","bbc RADIO 6 music","6 Music BBC"})
             assertEquals(term,"bbc_6music",StationSearch.bbc(term,null).get(0).code);

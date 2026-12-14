@@ -11,6 +11,8 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -20,6 +22,7 @@ final class RadarStore {
     static final String FILE = "blackyt_music_radar";
     private static final String STATIONS = "stations_v1", FINDS = "finds_v1";
     private static final String STARS = "favourites_v1", COMPACT = "compact_v1";
+    private static final String SHOW_STARS = "favourite_shows_v1";
     private static final Object LOCK = new Object();
     private final SharedPreferences prefs;
 
@@ -57,6 +60,34 @@ final class RadarStore {
         static Show from(JSONObject value) throws JSONException {
             return new Show(value.getString("id"), value.getString("name"), value.getString("page"),
                     value.optString("tracks"));
+        }
+    }
+
+    /** A show favourite is an independent bookmark, even when its parent isn't on Radar. */
+    static final class ShowLink {
+        final String station, name, page, key;
+        final boolean episode;
+
+        ShowLink(String station, String name, String page, boolean episode) {
+            this.station = clean(station, 90);
+            this.name = clean(name, 160);
+            this.page = RadarLinks.url(page);
+            if (this.station.isEmpty() || this.name.isEmpty() || this.page.isEmpty())
+                throw new IllegalArgumentException("This show has no page to save.");
+            this.key = RadarLinks.showKey(this.page);
+            this.episode = episode;
+        }
+
+        ShowLink(Station station, Show show) { this(station.name, show.name, show.page, false); }
+
+        JSONObject json() throws JSONException {
+            return new JSONObject().put("station",station).put("name",name)
+                    .put("page",page).put("episode",episode);
+        }
+
+        static ShowLink from(JSONObject row) throws JSONException {
+            return new ShowLink(row.getString("station"),row.getString("name"),
+                    row.getString("page"),row.optBoolean("episode"));
         }
     }
 
@@ -197,6 +228,43 @@ final class RadarStore {
             if (!starred.remove(id)) starred.add(id);
             prefs.edit().putStringSet(STARS, starred).apply();
             return starred.contains(id);
+        }
+    }
+
+    Map<String,ShowLink> favouriteShows() {
+        synchronized (LOCK) {
+            try {
+                JSONArray rows = new JSONArray(prefs.getString(SHOW_STARS,"[]"));
+                Map<String,ShowLink> result = new LinkedHashMap<>();
+                for (int i=0; i<rows.length(); i++) {
+                    ShowLink link = ShowLink.from(rows.getJSONObject(i));
+                    result.put(link.key,link);
+                }
+                return result;
+            } catch (JSONException | IllegalArgumentException error) {
+                throw new IllegalStateException("Could not read favourite shows. Your data has been kept.", error);
+            }
+        }
+    }
+
+    boolean toggleShow(ShowLink link) { return updateShow(link,true); }
+    boolean saveFavouriteShow(ShowLink link) { return updateShow(link,false); }
+
+    private boolean updateShow(ShowLink link, boolean toggle) {
+        synchronized (LOCK) {
+            Map<String,ShowLink> saved = favouriteShows();
+            boolean adding = saved.remove(link.key) == null;
+            if (!adding && !toggle) return false;
+            try {
+                JSONArray rows = new JSONArray();
+                if (adding) {
+                    if (saved.size() >= 500) throw new IllegalArgumentException("Radar holds up to 500 favourite shows.");
+                    rows.put(link.json());
+                }
+                for (ShowLink item : saved.values()) rows.put(item.json());
+                prefs.edit().putString(SHOW_STARS, rows.toString()).apply();
+                return adding;
+            } catch (JSONException error) { throw new IllegalStateException("Could not update favourite shows.", error); }
         }
     }
 

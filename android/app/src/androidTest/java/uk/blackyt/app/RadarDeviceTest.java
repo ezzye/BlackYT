@@ -336,15 +336,7 @@ public final class RadarDeviceTest {
     @Test public void outboundPagesAndSpotifyUseOnlyExplicitBrowserActions() throws Exception {
         launch(new Intent());
         List<Intent> web = new ArrayList<>();
-        // Capture the exact handoffs from the installed app. Do not sign in or touch provider accounts.
-        Instrumentation.ActivityMonitor monitor = new Instrumentation.ActivityMonitor() {
-            @Override public Instrumentation.ActivityResult onStartActivity(Intent intent) {
-                if (!Intent.ACTION_VIEW.equals(intent.getAction())) return null;
-                web.add(new Intent(intent));
-                return new Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null);
-            }
-        };
-        inst.addMonitor(monitor);
+        Instrumentation.ActivityMonitor monitor = monitorPages(web);
         try {
             click("Radar tab");
             assertTrue(web.isEmpty());
@@ -368,6 +360,19 @@ public final class RadarDeviceTest {
             expectPage(web, "Spotify · Search Spotify", "https://open.spotify.com/search/Nina%20Simone%20Come%20Ye");
             assertSilent();
         } finally { inst.removeMonitor(monitor); }
+    }
+
+    private Instrumentation.ActivityMonitor monitorPages(List<Intent> web) {
+        // Capture exact handoffs without touching provider accounts or starting playback.
+        Instrumentation.ActivityMonitor monitor = new Instrumentation.ActivityMonitor() {
+            @Override public Instrumentation.ActivityResult onStartActivity(Intent intent) {
+                if (!Intent.ACTION_VIEW.equals(intent.getAction())) return null;
+                web.add(new Intent(intent));
+                return new Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null);
+            }
+        };
+        inst.addMonitor(monitor);
+        return monitor;
     }
 
     private void expectPage(List<Intent> web, String button, String url) throws Exception {
@@ -438,17 +443,13 @@ public final class RadarDeviceTest {
         choose("View BBC Radio 6 Music");
         assertEquals(5,store.stations().size());
         List<Intent> web = new ArrayList<>();
-        Instrumentation.ActivityMonitor monitor = new Instrumentation.ActivityMonitor() {
-            @Override public Instrumentation.ActivityResult onStartActivity(Intent intent) {
-                if (!Intent.ACTION_VIEW.equals(intent.getAction())) return null;
-                web.add(new Intent(intent));
-                return new Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null);
-            }
-        };
-        inst.addMonitor(monitor);
+        Instrumentation.ActivityMonitor monitor = monitorPages(web);
         try {
             expectPage(web,"Live · BBC Radio 6 Music","https://www.bbc.co.uk/sounds/play/live/bbc_6music");
-            expectPage(web,"Schedule · BBC Radio 6 Music","https://www.bbc.co.uk/sounds/schedules/bbc_6music");
+            click("Schedule · BBC Radio 6 Music");
+            assertTrue(web.isEmpty());
+            expectPage(web,"BBC schedule · BBC Radio 6 Music","https://www.bbc.co.uk/sounds/schedules/bbc_6music");
+            click("Back from schedule");
             click("Add station or show"); choose("BBC Sounds");
             fill("Station search","radio one dance");
             expectPage(web,"Preview BBC Radio 1 Dance","https://www.bbc.co.uk/sounds/play/live/bbc_radio_one_dance");
@@ -456,6 +457,235 @@ public final class RadarDeviceTest {
             expectPage(web,"Preview BBC Radio London","https://www.bbc.co.uk/sounds/play/live/bbc_london");
             assertEquals(5,store.stations().size());
         } finally { inst.removeMonitor(monitor); }
+        assertSilent();
+    }
+
+    private void waitForListing() throws Exception {
+        await(() -> mainUnchecked(() -> views().stream().anyMatch(v ->
+                desc(v).startsWith("Favourite show ") || desc(v).startsWith("Unfavourite show ") ||
+                        desc(v).startsWith("Retry BBC schedule"))),40000,"No BBC programme listings");
+        settle();
+        assertFalse("The BBC schedule was incomplete",hasAction("Retry BBC schedule"));
+    }
+
+    private void recreateRadar() throws Exception {
+        Activity old = activity;
+        Instrumentation.ActivityMonitor fresh = inst.addMonitor(MainActivity.class.getName(),null,false);
+        try {
+            main(() -> { old.recreate(); return true; });
+            activity = fresh.waitForActivityWithTimeout(12000);
+            assertNotNull(activity);
+            assertNotSame(old,activity);
+        } finally { inst.removeMonitor(fresh); }
+        settle();
+        assertSame(store,read("radarStore"));
+    }
+
+    @Test public void browse1XtraStarAProgrammeAndReturnToItsEpisodesAfterRelaunch() throws Exception {
+        launch(new Intent());
+        List<Intent> web = new ArrayList<>();
+        Instrumentation.ActivityMonitor monitor = monitorPages(web);
+        try {
+            click("Radar tab"); click("Find stations and shows"); click("Search in BBC Sounds");
+            fill("Station search","1Xtra"); settle();
+            capture("choose-1xtra");
+            click("Add BBC Radio 1Xtra"); click("Finish finding stations");
+            assertTrue(visibleAction("Schedule · BBC Radio 1Xtra"));
+            capture("xtra-card");
+            click("Schedule · BBC Radio 1Xtra"); waitForListing();
+            assertTrue(hasText("UK time"));
+            assertTrue(hasAction("Choose date"));
+            capture("xtra-day");
+            click("Next day"); waitForListing();
+            String tomorrow = java.time.LocalDate.now(BbcSchedule.UK).plusDays(1).toString();
+            expectPage(web,"BBC schedule · BBC Radio 1Xtra","https://www.bbc.co.uk/sounds/schedules/bbc_1xtra/"+tomorrow);
+            click("Previous day"); waitForListing();
+            click("Browse next 7 days"); waitForListing();
+            assertTrue(web.isEmpty());
+            capture("xtra-week");
+            // Prefer a familiar presenter, but tolerate future lineup changes.
+            fill("Schedule search","DJ Target"); settle();
+            boolean exact = hasAction("Favourite show DJ Target ·");
+            if (!exact) { fill("Schedule search",""); settle(); }
+            String action = main(() -> views().stream().map(this::desc)
+                    .filter(d -> d.startsWith(exact ? "Favourite show DJ Target ·" : "Favourite show ")).findFirst().orElse(""));
+            assertFalse("No 1Xtra show could be starred",action.isEmpty());
+            click(action);
+            assertEquals(1,store.favouriteShows().size());
+            RadarStore.ShowLink chosen = store.favouriteShows().values().iterator().next();
+            if (exact) assertEquals("https://www.bbc.co.uk/sounds/brand/b0071ryj",chosen.page);
+            assertTrue(chosen.page.matches("https://www\\.bbc\\.co\\.uk/sounds/(brand|series)/[a-z0-9]{8,16}"));
+            assertTrue(store.favourites().isEmpty());
+            assertTrue(store.stations().get(4).shows.isEmpty());
+            assertTrue(store.finds().isEmpty());
+            assertTrue(web.isEmpty());
+            assertTrue(hasAction("Unfavourite show "+chosen.name));
+            capture("xtra-starred");
+            expectPage(web,"Show · "+chosen.name,chosen.page);
+            String query = main(() -> input("Schedule search").getText().toString());
+            recreateRadar();
+            waitForListing();
+            assertEquals(query,main(() -> input("Schedule search").getText().toString()));
+            assertTrue(hasAction("Return to day schedule"));
+            assertTrue(hasAction("Unfavourite show "+chosen.name));
+            click("View show favourites");
+            assertTrue(hasText("Favourite shows · 1"));
+            assertFalse(hasAction("Manage BBC Radio 1Xtra"));
+            expectPage(web,"Open show "+chosen.name,chosen.page);
+            launch(new Intent());
+            click("Radar tab"); click("Show favourites");
+            assertTrue(visibleAction("Open show "+chosen.name));
+            expectPage(web,"Open show "+chosen.name,chosen.page);
+            click("Find shows"); fill("Show search",chosen.name); settle();
+            assertTrue(visibleAction("Open show "+chosen.name));
+            if (hasAction("Search 7 days · BBC Radio 1Xtra")) {
+                click("Search 7 days · BBC Radio 1Xtra"); waitForListing();
+                assertEquals(chosen.name,main(() -> input("Schedule search").getText().toString()));
+                assertTrue(hasAction("Unfavourite show "+chosen.name));
+                click("Back from schedule");
+                assertEquals(chosen.name,main(() -> input("Show search").getText().toString()));
+            }
+            click("Back to Music Radar");
+            click("Unfavourite show "+chosen.name);
+            assertTrue(store.favouriteShows().isEmpty());
+            assertEquals(5,store.stations().size());
+            assertTrue(web.isEmpty());
+            android.os.Bundle evidence = new android.os.Bundle();
+            evidence.putString("stream","\n1Xtra week → "+chosen.name+" → "+chosen.page+" after relaunch\n");
+            inst.sendStatus(2,evidence);
+            assertSilent();
+        } finally { inst.removeMonitor(monitor); }
+    }
+
+    @Test public void dayStarsAlsoAppearInWeekAndAreIndependentOfStationStars() throws Exception {
+        launch(new Intent());
+        click("Radar tab"); click("Find shows");
+        fill("Show search","1 extra"); settle();
+        assertTrue(visibleAction("Browse schedule · BBC Radio 1Xtra"));
+        click("Browse schedule · BBC Radio 1Xtra"); waitForListing();
+        // A day can carry two broadcasts of the same programme. Every visible copy should update.
+        fill("Schedule search","Seani B"); settle();
+        if (!hasAction("Favourite show ")) { fill("Schedule search",""); settle(); }
+        String action = main(() -> views().stream().map(this::desc)
+                .filter(d -> d.startsWith("Favourite show ")).findFirst().orElse(""));
+        assertFalse(action.isEmpty());
+        click(action);
+        RadarStore.ShowLink chosen = store.favouriteShows().values().iterator().next();
+        fill("Schedule search",chosen.name); settle();
+        assertFalse(hasAction("Favourite show "+chosen.name+" ·"));
+        assertTrue(hasAction("Unfavourite show "+chosen.name+" ·"));
+        int starred = main(() -> (int)views().stream().filter(v ->
+                desc(v).startsWith("Unfavourite show "+chosen.name+" ·")).count());
+        capture("xtra-repeat");
+        click("Browse next 7 days"); waitForListing();
+        assertEquals(Integer.valueOf(1),main(() -> (int)views().stream().filter(v ->
+                desc(v).startsWith("Unfavourite show "+chosen.name+" ·")).count()));
+        assertEquals(4,store.stations().size());
+        assertEquals(1,store.favouriteShows().size());
+        click("Return to day schedule"); waitForListing();
+        assertTrue(hasAction("Unfavourite show "+chosen.name));
+        click("Back from schedule");
+        assertEquals("1 extra",main(() -> input("Show search").getText().toString()));
+        click("Back to Music Radar"); click("Favourite NTS");
+        click("Manage NTS"); choose("Favourite show · Radiant Life with Ruby Savage");
+        click("Show favourites");
+        assertTrue(hasText("Favourite shows · 2"));
+        assertTrue(hasText("Favourite stations · 1"));
+        assertTrue(hasAction("Open show Radiant Life"));
+        assertTrue(hasAction("Open show "+chosen.name));
+        capture("xtra-favourites");
+        click("Unfavourite show Radiant Life");
+        click("Unfavourite show "+chosen.name);
+        assertTrue(store.favouriteShows().isEmpty());
+        assertTrue(store.favourites().contains("nts"));
+        assertTrue(hasAction("Catch-up · Radiant Life"));
+        android.os.Bundle proof = new android.os.Bundle();
+        proof.putString("stream","\n1Xtra "+chosen.name+" · "+starred+" starred day slots → one week row\n");
+        inst.sendStatus(2,proof);
+        assertSilent();
+    }
+
+    @Test public void findShowsAndBbcAddShowPickerUseNoClipboard() throws Exception {
+        launch(share("https://www.bbc.co.uk/sounds/schedules/bbc_1xtra/"+java.time.LocalDate.now(BbcSchedule.UK)));
+        choose("Browse BBC Radio 1Xtra schedule");
+        assertTrue(hasAction("BBC schedule · BBC Radio 1Xtra"));
+        click("Back from schedule");
+        assertEquals(4,store.stations().size());
+        click("Find shows"); capture("find-shows");
+        List<Intent> web = new ArrayList<>();
+        Instrumentation.ActivityMonitor monitor = monitorPages(web);
+        try {
+            fill("Show search","Ruby"); settle();
+            click("Favourite show Radiant Life"); click("View show favourites");
+            expectPage(web,"Open show Radiant Life","https://www.nts.live/shows/ruby-savage");
+            click("Find shows"); fill("Show search","NTS"); settle();
+            expectPage(web,"Open schedule · NTS","https://www.nts.live/schedule");
+            fill("Show search","Garage & soul"); settle();
+            expectPage(web,"Search Google for shows","https://www.google.com/search?q=Garage%20%26%20soul%20radio%20show%20catch%20up%20official%20site");
+            click("Back to Music Radar");
+            click("Add station or show"); choose("BBC Sounds");
+            fill("Station search","1Xtra"); settle();
+            click("Add BBC Radio 1Xtra"); click("Finish finding stations");
+            click("Manage BBC Radio 1Xtra"); choose("Add show"); choose("Browse schedule");
+            assertTrue(hasAction("Browse next 7 days"));
+            click("Next day"); click("Previous day"); click("Back from schedule");
+            assertTrue(hasAction("Schedule · BBC Radio 1Xtra"));
+            assertTrue(web.isEmpty());
+            click("Add station or show"); choose("Add show"); choose("BBC Radio 1Xtra"); choose("Enter show link");
+            assertEquals("",main(() -> input("Show or catch-up").getText().toString()));
+            assertTrue(store.stations().get(4).shows.isEmpty());
+            assertSilent();
+        } finally { inst.removeMonitor(monitor); }
+    }
+
+    @Test public void shareAProgrammeDirectlyToFavouritesChecksThePageAndKeepsTheDraft() throws Exception {
+        String link = "https://www.nts.live/shows/uk-garage-evolutions";
+        launch(share(link)); choose("Favourite show");
+        assertEquals("NTS",main(() -> input("Station name").getText().toString()));
+        assertEquals(link,main(() -> input("Show or catch-up").getText().toString()));
+        confirm();
+        assertTrue(hasText("Enter a show name"));
+        fill("Show name","UK Garage Evolutions");
+        recreateRadar();
+        assertEquals(link,main(() -> input("Show or catch-up").getText().toString()));
+        assertEquals("UK Garage Evolutions",main(() -> input("Show name").getText().toString()));
+        assertTrue(store.favouriteShows().isEmpty());
+        confirm();
+        assertEquals(1,store.favouriteShows().size());
+        assertEquals(4,store.stations().size());
+        assertEquals(1,store.stations().get(1).shows.size());
+        assertTrue(hasAction("Open show UK Garage Evolutions"));
+        launch(share(link+"?utm_source=radio")); choose("Favourite show");
+        assertTrue(visibleAction("Open show UK Garage Evolutions"));
+        assertEquals(1,store.favouriteShows().size());
+        launch(share("https://www.nts.live/shows/ruby-savage")); choose("Favourite show");
+        assertEquals("Radiant Life with Ruby Savage",main(() -> input("Show name").getText().toString()));
+        assertEquals(1,store.favouriteShows().size());
+        assertSilent();
+    }
+
+    @Test public void fiveHundredShowsKeepFavouriteStationsAndSearchInReach() throws Exception {
+        org.json.JSONArray entries = new org.json.JSONArray();
+        for (int i=1;i<=500;i++)
+            entries.put(new RadarStore.ShowLink("Broadcasts","Show number "+i,"https://radio.example/s/"+i,false).json());
+        assertTrue(radar.edit().putString("favourite_shows_v1",entries.toString()).commit());
+        store.toggleFavourite("nts");
+        launch(new Intent()); click("Radar tab"); click("Show favourites");
+        assertTrue(hasText("Favourite shows · 500"));
+        assertTrue(hasAction("More favourite shows"));
+        assertFalse(hasAction("Open show Show number 21 ·"));
+        click("More favourite shows");
+        assertTrue(hasAction("Open show Show number 21 ·"));
+        click("Collapse favourite shows");
+        assertTrue(visibleAction("Unfavourite NTS"));
+        click("Find shows"); fill("Show search","number 500"); settle();
+        assertTrue(visibleAction("Open show Show number 500 ·"));
+        click("Unfavourite show Show number 500");
+        assertEquals(499,store.favouriteShows().size());
+        click("Back to Music Radar");
+        assertTrue(visibleAction("Unfavourite NTS"));
+        click("Expand favourite shows");
+        assertTrue(hasText("Favourite shows · 499"));
         assertSilent();
     }
 
