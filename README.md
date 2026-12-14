@@ -22,7 +22,7 @@ Help improve accessibility, search, design, documentation or testing. You do not
 
 ## Music Radar in this branch
 
-The Android 0.8.0-rc1 test build adds **Radar** with three radio shows, Unsigned Radio, personal stations and shows, and **Saved finds**. Live and catch-up links open the provider’s own player. See the [Radar guide](android/README.md#music-radar-in-the-080-rc1-test-build) and [privacy notes](android/docs/PRIVACY.md#music-radar-in-the-080-test-build). The public rc5 download above is unchanged.
+The Android 0.8.0-rc2 test build includes **Radar**, three radio shows, Unsigned Radio and **Saved finds**. Use **Find stations** to search personal stations and shows, browse 71 BBC Sounds services, or search Radio Browser for station websites. Stars and a compact view keep larger collections manageable. Live and catch-up links open the provider’s own player. See the [Radar guide](android/README.md#music-radar-in-the-080-rc2-test-build) and [privacy notes](android/docs/PRIVACY.md#music-radar-in-the-080-test-build). The public rc5 download above is unchanged.
 
 ## v0.7.0-rc5: continue through the list
 

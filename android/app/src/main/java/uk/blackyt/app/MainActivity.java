@@ -72,6 +72,7 @@ public final class MainActivity extends android.app.Activity {
     private static final int TAB_HOME = 0, TAB_SEARCH = 1, TAB_LIBRARY = 2, TAB_QUEUE = 3, TAB_RADAR = 4;
     private static final String RADAR_STATE = "radar_state";
     private RadarPage radar;
+    private RadarStore radarStore;
     private boolean searchFromRadar;
     private static final int SEARCH_LIMIT = 200;
 
@@ -357,7 +358,8 @@ public final class MainActivity extends android.app.Activity {
         getWindow().getDecorView().setSystemUiVisibility(0);
         artworkLoader = new ArtworkLoader(this);
         readHistory();
-        radar = new RadarPage(this, this::findRadarTrack);
+        if (radarStore == null) radarStore = new RadarStore(this);
+        radar = new RadarPage(this, this::findRadarTrack, radarStore);
         buildShell();
         Bundle radarState = state == null ? null : state.getBundle(RADAR_STATE);
         showTab(radarState == null ? TAB_HOME : TAB_RADAR);

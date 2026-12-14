@@ -11,6 +11,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.FrameLayout;
+import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -21,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.TimeZone;
 import java.util.function.Consumer;
 
@@ -44,7 +47,12 @@ final class RadarPage {
     private final RadarForms forms;
     private final Consumer<String> search;
     private ScrollView scroll;
-    private LinearLayout root, tabs;
+    private LinearLayout root, tabs, tools, layout;
+    private FrameLayout shell;
+    private RadarFinder finder;
+    private Set<String> favourites;
+    private boolean starredOnly, compact;
+    private String openStation = "";
     private AlertDialog choice;
     private boolean saved;
     private int stationScroll, findScroll, limit = PAGE;
@@ -54,15 +62,16 @@ final class RadarPage {
     private List<Find> finds;
     private List<Station> stations;
 
-    RadarPage(MainActivity activity, Consumer<String> search) {
+    RadarPage(MainActivity activity, Consumer<String> search, RadarStore store) {
         a = activity;
         this.search = search;
-        store = new RadarStore(activity);
+        this.store = store;
         forms = new RadarForms(a, store, this);
     }
 
     View build() {
-        LinearLayout layout = column();
+        shell = new FrameLayout(a);
+        layout = column();
         layout.setPadding(a.dp(16), a.dp(8), a.dp(16), 0);
         LinearLayout head = a.row();
         head.addView(a.text("Music Radar", 27, CREAM, true), weight());
@@ -71,7 +80,9 @@ final class RadarPage {
         head.addView(add);
         layout.addView(head, a.lp(-1, -2, 0, 0, 0, 7));
         tabs = a.row();
-        layout.addView(tabs, a.lp(-1, -2, 0, 0, 0, 8));
+        layout.addView(tabs, a.lp(-1, -2, 0, 0, 0, 7));
+        tools = a.row();
+        layout.addView(tools, a.lp(-1, -2, 0, 0, 0, 4));
         scroll = new ScrollView(a);
         scroll.setFillViewport(true);
         root = column();
@@ -79,10 +90,15 @@ final class RadarPage {
         scroll.addView(root);
         layout.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         render(saved ? findScroll : stationScroll);
-        return layout;
+        shell.addView(layout, new FrameLayout.LayoutParams(-1,-1));
+        return shell;
     }
 
     void detach() {
+        dismissFinder();
+        tools = null;
+        layout = null;
+        shell = null;
         if (scroll != null) {
             if (saved) findScroll = scroll.getScrollY();
             else stationScroll = scroll.getScrollY();
@@ -93,6 +109,7 @@ final class RadarPage {
     }
 
     void closeEditors() {
+        dismissFinder();
         forms.close();
         if (choice != null) choice.dismiss();
         pendingShare = null;
@@ -107,12 +124,19 @@ final class RadarPage {
     void openSaved() { saved = true; findScroll = 0; }
 
     boolean back() {
+        if (finder != null) { finishFinder(); return true; }
         if (saved) { switchSection(false); return true; }
         if (!expanded.isEmpty()) {
             expanded = "";
             render(scroll.getScrollY());
             return true;
         }
+        if (compact && !openStation.isEmpty()) {
+            openStation = "";
+            render(scroll.getScrollY());
+            return true;
+        }
+        if (starredOnly) { starredOnly = false; render(0); return true; }
         return false;
     }
 
@@ -123,6 +147,9 @@ final class RadarPage {
         state.putInt("finds", saved && scroll != null ? scroll.getScrollY() : findScroll);
         state.putInt("limit", limit);
         state.putString("expanded", expanded);
+        state.putString("openStation", openStation);
+        state.putBoolean("starredOnly", starredOnly);
+        if (finder != null) state.putBundle("finder", finder.snapshot());
         state.putBundle("draft", forms.snapshot());
         if (pendingShare != null) state.putString("share", pendingShare.url);
         return state;
@@ -135,7 +162,10 @@ final class RadarPage {
         findScroll = state.getInt("finds");
         limit = state.getInt("limit", PAGE);
         expanded = state.getString("expanded", "");
+        openStation = state.getString("openStation", "");
+        starredOnly = state.getBoolean("starredOnly");
         render(saved ? findScroll : stationScroll);
+        if (state.getBundle("finder") != null) openFinder(state.getBundle("finder"));
         if (state.getBundle("draft") != null) forms.open(state.getBundle("draft"));
         else if (state.containsKey("share")) receive(new RadarLinks.Share(state.getString("share"), "", ""));
     }
@@ -152,6 +182,9 @@ final class RadarPage {
         try {
             stations = store.stations();
             finds = store.finds();
+            favourites = store.favourites();
+            compact = store.compact(stations.size());
+            if (favourites.isEmpty()) starredOnly = false;
         } catch (IllegalStateException error) {
             root.addView(a.text(error.getMessage(), 15, CREAM, false));
             return;
@@ -159,6 +192,8 @@ final class RadarPage {
         tabs.removeAllViews();
         tabs.addView(section("Stations · " + stations.size(), !saved, () -> switchSection(false)), weight());
         tabs.addView(section("Saved finds · " + finds.size(), saved, () -> switchSection(true)), weight());
+        tools.removeAllViews();
+        tools.setVisibility(saved ? View.GONE : View.VISIBLE);
         if (saved) drawFinds();
         else drawStations();
         ScrollView current = scroll;
@@ -166,13 +201,21 @@ final class RadarPage {
     }
 
     private void drawStations() {
-        root.addView(a.text("Listen on the station’s site. Mark live saves the time you tap.", 13, MUTED, false),
-                a.lp(-1, -2, 2, 0, 2, 6));
+        drawStationTools();
         if (stations.isEmpty()) {
             root.addView(a.text("Add a station or a favourite show to get started.", 17, CREAM, true),
                     a.lp(-1, -2, 0, 18, 0, 12));
         }
-        for (Station station : stations) root.addView(stationCard(station), a.lp(-1, -2, 0, 8, 0, 4));
+        for (Station station : stations) {
+            if (starredOnly && !favourites.contains(station.id)) continue;
+            boolean row = compact && !openStation.equals(station.id);
+            root.addView(row ? compactRow(station) : stationCard(station),
+                    a.lp(-1, -2, 0, row ? 4 : 7, 0, row ? 2 : 4));
+        }
+        if (starredOnly) {
+            root.addView(section("Show all stations", false, () -> { starredOnly = false; render(0); }));
+            return;
+        }
         LinearLayout add = a.row();
         add.addView(action("Add station", "Add station", false, () -> forms.station(null, "", false)), weight());
         add.addView(action("Add show", "Add show", false, () -> chooseStation("")), weight());
@@ -180,12 +223,122 @@ final class RadarPage {
         root.addView(section("Suggestions & removed stations", false, this::suggestions));
     }
 
+    private void drawStationTools() {
+        Button find = action("Find stations", "Find stations and shows", false, () -> openFinder(null));
+        find.setBackground(a.background(PANEL, 13));
+        find.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_nav_search, 0, 0, 0);
+        find.setCompoundDrawableTintList(android.content.res.ColorStateList.valueOf(LIME));
+        find.setPadding(a.dp(12), a.dp(3), a.dp(9), a.dp(3));
+        find.setCompoundDrawablePadding(a.dp(5));
+        find.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        tools.addView(find, weight());
+
+        Button filter = action(starredOnly ? "★  All" : "★  " + favourites.size(),
+                starredOnly ? "Show all stations" : "Show favourites, " + favourites.size(), starredOnly, () -> {
+            if (favourites.isEmpty()) { toast("Tap the star beside a station to add a favourite."); return; }
+            starredOnly = !starredOnly;
+            openStation = "";
+            expanded = "";
+            render(0);
+        });
+        filter.setTextSize(15);
+        filter.setSelected(starredOnly);
+        if (!starredOnly) {
+            filter.setBackground(a.background(PANEL,13));
+            filter.setTextColor(favourites.isEmpty() ? MUTED : LIME);
+        }
+        tools.addView(filter, a.lp(a.dp(68),-2,4,0,5,0));
+        ImageButton mode = a.iconButton(compact ? R.drawable.ic_radar_cards : R.drawable.ic_radar_rows,
+                compact ? "Show station cards" : "Use compact station list", CREAM);
+        mode.setBackground(a.background(PANEL,13));
+        mode.setOnClickListener(v -> {
+            store.setCompact(!compact);
+            openStation = "";
+            expanded = "";
+            render(0);
+        });
+        tools.addView(mode);
+    }
+
+    private ImageButton star(Station s) {
+        boolean pinned = favourites.contains(s.id);
+        ImageButton star = a.iconButton(pinned ? R.drawable.ic_radar_starred : R.drawable.ic_radar_star,
+                (pinned ? "Unfavourite " : "Favourite ") + s.name, pinned ? LIME : MUTED);
+        star.setSelected(pinned);
+        star.setOnClickListener(v -> run(() -> {
+            boolean on = store.toggleFavourite(s.id);
+            render(scroll.getScrollY());
+            toast((on ? "Added to favourites · " : "Removed from favourites · ") + s.name);
+        }));
+        return star;
+    }
+
+    private View compactRow(Station s) {
+        LinearLayout row = a.row();
+        row.setTag("station:" + s.id);
+        row.setBackground(a.background(PANEL,14));
+        row.setPadding(a.dp(4),a.dp(6),a.dp(7),a.dp(6));
+        row.addView(star(s));
+        LinearLayout info = column();
+        info.setMinimumHeight(a.dp(48));
+        info.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name = a.text(s.name,16,CREAM,true);
+        name.setMaxLines(2);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        info.addView(name);
+        String detail = s.shows.isEmpty() ? (s.note.isEmpty() ? RadarLinks.host(s.live) : s.note)
+                : s.shows.get(0).name + (s.shows.size()>1 ? "  +" + (s.shows.size()-1) : "");
+        TextView note = a.text(detail,13,MUTED,false);
+        note.setMaxLines(1);
+        note.setEllipsize(TextUtils.TruncateAt.END);
+        info.addView(note);
+        info.setContentDescription("Expand " + s.name + " · " + detail);
+        info.setOnClickListener(v -> {
+            openStation = s.id; expanded = "";
+            render(0);
+            scrollTo(root.findViewWithTag("station:" + s.id));
+        });
+        a.touchFeedback(info,10);
+        row.addView(info, weight());
+        String title = s.live.isEmpty() ? "Catch-up" : s.unsigned() ? "Open" : "Live";
+        Button launch = external(title,s.name,s.live.isEmpty() ? s.shows.get(0).page : s.live,false);
+        launch.setTextColor(LIME);
+        launch.setPadding(a.dp(12),0,a.dp(12),0);
+        row.addView(launch);
+        row.addView(more("Manage " + s.name,() -> stationMenu(s)));
+        return row;
+    }
+
+    private void openFinder(Bundle state) {
+        if (stations == null) { toast("The station list could not be read."); return; }
+        dismissFinder();
+        finder = new RadarFinder(a,this,store,forms);
+        shell.addView(finder.build(state), new FrameLayout.LayoutParams(-1,-1));
+        layout.setVisibility(View.GONE);
+    }
+
+    private void dismissFinder() {
+        if (finder == null) return;
+        finder.close();
+        finder = null;
+        shell.removeViewAt(1);
+        layout.setVisibility(View.VISIBLE);
+    }
+
+    void finishFinder() {
+        if (finder == null) return;
+        String last = finder.lastAdded();
+        dismissFinder();
+        if (!last.isEmpty()) reveal(last,null);
+    }
+
     private View stationCard(Station s) {
         LinearLayout card = panel();
         card.setTag("station:" + s.id);
         LinearLayout top = a.row();
         RadarArtwork sleeve = new RadarArtwork(a, s.id);
-        top.addView(sleeve, a.lp(a.dp(61), a.dp(61), 0, 0, 12, 0));
+        int size = a.getResources().getConfiguration().screenWidthDp <= 360 ? 43 : 53;
+        top.addView(sleeve, a.lp(a.dp(size), a.dp(size), 0, 0, 10, 0));
         LinearLayout names = column();
         boolean hasShow = !s.shows.isEmpty();
         String band = hasShow ? s.name : RadarLinks.host(s.live);
@@ -196,21 +349,26 @@ final class RadarPage {
                 a.lp(-1, -2, 0, 2, 0, 0));
         if (!s.note.isEmpty()) names.addView(a.text(s.note, 13, MUTED, false), a.lp(-1, -2, 0, 3, 0, 0));
         top.addView(names, weight());
+        top.addView(star(s));
         top.addView(more("Manage " + s.name, () -> stationMenu(s)));
         card.addView(top);
         LinearLayout buttons = a.row();
         if (!s.live.isEmpty()) buttons.addView(external(s.unsigned() ? "Open station" : "Live", s.name, s.live, true), weight());
+        BbcStation bbc = BbcStation.fromPage(s.live);
+        if (bbc != null && !hasShow) buttons.addView(external("Schedule", s.name, bbc.schedule, false), weight());
         if (hasShow) buttons.addView(external("Catch-up", s.shows.get(0).name, s.shows.get(0).page, s.live.isEmpty()), weight());
         if (s.unsigned()) buttons.addView(action("Save track link", "Save track link from " + s.name, false,
                 () -> forms.track(s.name, "", "", "", false, true)), weight());
         else if (!s.live.isEmpty()) buttons.addView(action("Mark live", "Mark live on " + s.name, false,
                 () -> quickSave(Find.mark(s, System.currentTimeMillis()))), weight());
         card.addView(buttons, a.lp(-1, -2, 0, 10, 0, 0));
+        if (bbc != null && hasShow) card.addView(external("Schedule", s.name, bbc.schedule, false), a.lp(-1,-2,0,7,0,0));
         if (!s.tracks.isEmpty()) card.addView(external("Station playlist", s.name, s.tracks, false), a.lp(-1, -2, 0, 7, 0, 0));
         for (int j=0; j<s.shows.size(); j++) {
             Show show = s.shows.get(j);
             if (j > 0) {
                 LinearLayout row = a.row();
+                row.setTag("show:" + show.id);
                 row.addView(a.text(show.name, 17, CREAM, true), weight());
                 row.addView(more("Manage show " + show.name, () -> showMenu(s, show)));
                 card.addView(row, a.lp(-1, -2, 0, 12, 0, 0));
@@ -218,6 +376,9 @@ final class RadarPage {
             }
             episode(card, s, show, sleeve.accent());
         }
+        if (compact) card.addView(action("Collapse", "Collapse " + s.name, false, () -> {
+            openStation = ""; expanded = ""; render(scroll.getScrollY());
+        }), a.lp(-1,-2,0,7,0,0));
         return card;
     }
 
@@ -318,6 +479,8 @@ final class RadarPage {
 
     private void addMenu() {
         new Menu("Add to Music Radar")
+                .add("Find stations", () -> openFinder(null))
+                .add("BBC Sounds", () -> openFinder(RadarFinder.bbc()))
                 .add("Add station", () -> forms.station(null, "", false))
                 .add("Add show", () -> chooseStation(""))
                 .add("Save a track or note", () -> forms.track("Music Radar", "", "", "", false, false))
@@ -325,6 +488,7 @@ final class RadarPage {
     }
 
     private void chooseStation(String url) {
+        if (stations.size() > 6) { openFinder(RadarFinder.forShow(url)); return; }
         Menu menu = new Menu("Which station carries this show?");
         for (Station s : stations) menu.add(s.name, () -> forms.show(s, null, url));
         menu.add("＋ New station and show", () -> forms.station(null, url, true)).show();
@@ -413,7 +577,17 @@ final class RadarPage {
         if (stations == null) return;
         String host = RadarLinks.host(shared.url);
         Menu menu = new Menu("From " + host);
-        for (Station s : stations) {
+        BbcStation found = BbcStation.fromPage(shared.url);
+        if (found != null) {
+            Station existing = StationSearch.byPage(stations).get(found.live);
+            if (existing != null) menu.add("View " + existing.name, () -> reveal(existing.id, null));
+            else menu.add("Add " + found.name, () -> {
+                Station candidate = found.station();
+                store.putStation(candidate);
+                stationSaved(candidate.id, "Station added");
+            });
+        }
+        if (stations.size() <= 6 && found == null) for (Station s : stations) {
             if (!s.live.isEmpty() && RadarLinks.host(s.live).equals(host))
                 menu.add("Add show on " + s.name, () -> forms.show(s, null, shared.url));
         }
@@ -425,12 +599,31 @@ final class RadarPage {
     }
 
     void stationSaved(String id, String message) {
-        saved = false;
-        render(0);
-        View target = root.findViewWithTag("station:" + id);
-        ScrollView current = scroll;
-        if (target != null) current.post(() -> current.scrollTo(0, Math.max(0, target.getTop() - a.dp(4))));
+        reveal(id, null);
         toast(message);
+    }
+
+    void reveal(String id, Show show) {
+        dismissFinder();
+        starredOnly = false;
+        saved = false;
+        openStation = id;
+        expanded = "";
+        render(0);
+        View target = show == null ? null : root.findViewWithTag("show:" + show.id);
+        scrollTo(target != null ? target : root.findViewWithTag("station:" + id));
+    }
+
+    private void scrollTo(View target) {
+        if (target == null) return;
+        ScrollView current = scroll;
+        current.post(() -> {
+            if (current != scroll || !target.isAttachedToWindow()) return;
+            android.graphics.Rect rect = new android.graphics.Rect();
+            target.getDrawingRect(rect);
+            current.offsetDescendantRectToMyCoords(target, rect);
+            current.scrollTo(0, Math.max(0, rect.top - a.dp(4)));
+        });
     }
 
     void findSaved(Find f, boolean edit) {
@@ -447,7 +640,7 @@ final class RadarPage {
                 ? "Time saved for " + f.label + ". Add a clue in Saved finds." : "Track saved in Saved finds");
     }
 
-    private void toast(String message) {
+    void toast(String message) {
         if (feedback != null) feedback.cancel();
         feedback = Toast.makeText(a, message, Toast.LENGTH_SHORT);
         feedback.show();
@@ -481,18 +674,21 @@ final class RadarPage {
         }
     }
 
-    private Button external(String title, String name, String url, boolean primary) {
-        return action(title + " ↗", title + " · " + name + " · " + RadarLinks.host(url), primary, () -> {
-            try {
-                a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RadarLinks.url(url)))
-                        .addCategory(Intent.CATEGORY_BROWSABLE));
-            } catch (ActivityNotFoundException | SecurityException unavailable) {
-                toast("No app could open this web page.");
-            }
-        });
+    Button external(String title, String name, String url, boolean primary) {
+        return action(title + " ↗", title + " · " + name + " · " + RadarLinks.host(url), primary,
+                () -> openPage(url));
     }
 
-    private Button action(String label, String description, boolean primary, Runnable click) {
+    void openPage(String url) {
+        try {
+            a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RadarLinks.url(url)))
+                    .addCategory(Intent.CATEGORY_BROWSABLE));
+        } catch (ActivityNotFoundException | SecurityException | IllegalArgumentException unavailable) {
+            toast("No app could open this web page.");
+        }
+    }
+
+    Button action(String label, String description, boolean primary, Runnable click) {
         Button b = a.button(label, primary);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
@@ -503,7 +699,7 @@ final class RadarPage {
         return b;
     }
 
-    private TextView section(String label, boolean selected, Runnable click) {
+    TextView section(String label, boolean selected, Runnable click) {
         TextView tab = a.text(label, 14, selected ? LIME : CREAM, true);
         tab.setGravity(Gravity.CENTER);
         tab.setMinHeight(a.dp(48));
@@ -520,7 +716,7 @@ final class RadarPage {
         return more;
     }
 
-    private LinearLayout column() {
+    LinearLayout column() {
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         return box;
@@ -534,7 +730,7 @@ final class RadarPage {
         return card;
     }
 
-    private LinearLayout.LayoutParams weight() {
+    LinearLayout.LayoutParams weight() {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         p.setMargins(a.dp(3), 0, a.dp(3), 0);
         return p;

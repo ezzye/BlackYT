@@ -20,6 +20,9 @@ import android.widget.TextView;
 import androidx.media3.session.MediaController;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.runner.lifecycle.ActivityLifecycleCallback;
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
+import androidx.test.runner.lifecycle.Stage;
 
 import org.junit.After;
 import org.junit.Before;
@@ -43,24 +46,36 @@ import static org.junit.Assume.assumeTrue;
 public final class RadarDeviceTest {
     private final Instrumentation inst = InstrumentationRegistry.getInstrumentation();
     private final Context context = inst.getTargetContext();
-    private final RadarStore store = new RadarStore(context);
-    private final SharedPreferences radar = context.getSharedPreferences(RadarStore.FILE, 0);
+    private final String fixtureFile = "radar_ui_check_" + java.util.UUID.randomUUID();
+    private final SharedPreferences radar = context.getSharedPreferences(fixtureFile, Context.MODE_PRIVATE);
+    private final RadarStore store = new RadarStore(radar);
+    private final ActivityLifecycleCallback inject = (instance, stage) -> {
+        if (stage != Stage.PRE_ON_CREATE || !(instance instanceof MainActivity)) return;
+        try {
+            Field field = MainActivity.class.getDeclaredField("radarStore");
+            field.setAccessible(true);
+            field.set(instance, store);
+        } catch (ReflectiveOperationException missing) { throw new AssertionError(missing); }
+    };
     private final SharedPreferences ui = context.getSharedPreferences("blackyt_ui", 0);
-    private Map<String, ?> radarBefore, uiBefore;
+    private Map<String, ?> uiBefore;
     private Activity activity;
 
     @Before public void prepare() {
         assumeTrue(Build.VERSION.SDK_INT >= 29);
-        radarBefore = radar.getAll();
-        // The suite temporarily adds and removes starter entries. Never run against personal Radar data.
-        assumeTrue("Use the unmodified starter catalogue for these checks", radarBefore.isEmpty());
+        // Inject a private test store before Android constructs any screen, including on recreation.
+        ActivityLifecycleMonitorRegistry.getInstance().addLifecycleCallback(inject);
         uiBefore = ui.getAll();
     }
 
     @After public void restore() throws Exception {
-        if (activity != null) main(() -> { activity.finish(); return true; });
-        settle();
-        restoreKeys(radar, radarBefore, "stations_v1", "finds_v1");
+        try {
+            if (activity != null) main(() -> { activity.finish(); return true; });
+            settle();
+        } finally {
+            ActivityLifecycleMonitorRegistry.getInstance().removeLifecycleCallback(inject);
+            context.deleteSharedPreferences(fixtureFile);
+        }
         restoreKeys(ui, uiBefore, "query", "music", "creator_mode", "recent_searches", "include", "exclude");
     }
 
@@ -72,6 +87,11 @@ public final class RadarDeviceTest {
             if (value == null) edit.remove(key);
             else if (value instanceof String) edit.putString(key, (String)value);
             else if (value instanceof Boolean) edit.putBoolean(key, (Boolean)value);
+            else if (value instanceof java.util.Set) {
+                java.util.Set<String> items = new java.util.HashSet<>();
+                for (Object member : (java.util.Set<?>)value) items.add((String)member);
+                edit.putStringSet(key, items);
+            }
         }
         assertTrue(edit.commit());
     }
@@ -113,7 +133,7 @@ public final class RadarDeviceTest {
         click("Manage Pixel Radio"); choose("Move to top");
         launch(new Intent());
         click("Radar tab");
-        RadarStore.Station first = new RadarStore(context).stations().get(0);
+        RadarStore.Station first = new RadarStore(radar).stations().get(0);
         assertEquals("Pixel Radio", first.name);
         assertEquals(2, first.shows.size());
         assertEquals("https://radio.example/one/list", first.shows.get(0).tracks);
@@ -359,6 +379,215 @@ public final class RadarDeviceTest {
         assertEquals(url,target.getDataString());
     }
 
+    @Test public void bbcStationsFavouritesAndListSurviveRelaunch() throws Exception {
+        launch(new Intent());
+        click("Radar tab");
+        capture("home");
+        click("Find stations and shows");
+        assertTrue(hasText("Your stations · 4"));
+        click("Search in BBC Sounds");
+        assertTrue(hasText("BBC Sounds · 71"));
+        capture("bbc");
+        fill("Station search","6 Music");
+        assertTrue(hasText("BBC Radio 6 Music"));
+        click("Add BBC Radio 6 Music");
+        assertTrue(hasAction("View saved BBC Radio 6 Music"));
+        assertEquals(5,store.stations().size());
+        fill("Station search","1xtra"); click("Add BBC Radio 1Xtra");
+        fill("Station search","London");
+        click("Filter by Local");
+        assertTrue(hasText("BBC Sounds · 1"));
+        click("Add BBC Radio London");
+        assertEquals(7,store.stations().size());
+        click("Finish finding stations");
+        assertTrue(hasAction("Schedule · BBC Radio London"));
+        click("Favourite BBC Radio London");
+        click("Favourite BBC Radio 6 Music");
+        assertEquals(2,store.favourites().size());
+        click("Collapse BBC Radio London");
+        assertTrue(hasAction("Expand BBC Radio 6 Music"));
+        launch(new Intent());
+        click("Radar tab");
+        assertTrue(hasAction("Show station cards"));
+        assertTrue(hasAction("Unfavourite BBC Radio London"));
+        assertTrue(hasAction("Unfavourite BBC Radio 6 Music"));
+        capture("compact");
+        click("Show favourites");
+        assertFalse(hasAction("Expand Rinse FM"));
+        assertTrue(hasAction("Expand BBC Radio London"));
+        click("Expand BBC Radio 6 Music");
+        assertTrue(hasAction("Schedule · BBC Radio 6 Music"));
+        capture("favourites");
+        click("Show all stations");
+        click("Show station cards");
+        assertTrue(hasAction("Manage Rinse FM"));
+        launch(new Intent());
+        click("Radar tab");
+        assertTrue(hasAction("Use compact station list"));
+        click("Unfavourite BBC Radio London");
+        assertEquals(1,store.favourites().size());
+        assertSilent();
+    }
+
+    @Test public void bbcPreviewScheduleAndLegacyShare() throws Exception {
+        launch(share("https://www.bbc.co.uk/sounds/play/live:bbc_6music?partner=uk"));
+        assertEquals(4,store.stations().size());
+        choose("Add BBC Radio 6 Music");
+        assertEquals("https://www.bbc.co.uk/sounds/play/live/bbc_6music",store.stations().get(4).live);
+        launch(share("https://www.bbc.co.uk/sounds/schedules/bbc_6music"));
+        choose("View BBC Radio 6 Music");
+        assertEquals(5,store.stations().size());
+        List<Intent> web = new ArrayList<>();
+        Instrumentation.ActivityMonitor monitor = new Instrumentation.ActivityMonitor() {
+            @Override public Instrumentation.ActivityResult onStartActivity(Intent intent) {
+                if (!Intent.ACTION_VIEW.equals(intent.getAction())) return null;
+                web.add(new Intent(intent));
+                return new Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null);
+            }
+        };
+        inst.addMonitor(monitor);
+        try {
+            expectPage(web,"Live · BBC Radio 6 Music","https://www.bbc.co.uk/sounds/play/live/bbc_6music");
+            expectPage(web,"Schedule · BBC Radio 6 Music","https://www.bbc.co.uk/sounds/schedules/bbc_6music");
+            click("Add station or show"); choose("BBC Sounds");
+            fill("Station search","radio one dance");
+            expectPage(web,"Preview BBC Radio 1 Dance","https://www.bbc.co.uk/sounds/play/live/bbc_radio_one_dance");
+            fill("Station search","radio London");
+            expectPage(web,"Preview BBC Radio London","https://www.bbc.co.uk/sounds/play/live/bbc_london");
+            assertEquals(5,store.stations().size());
+        } finally { inst.removeMonitor(monitor); }
+        assertSilent();
+    }
+
+    @Test public void hundredStationsRemainSearchableWhenAttachingAShow() throws Exception {
+        org.json.JSONArray entries = new org.json.JSONArray();
+        for (RadarStore.Station station: RadarCatalogue.starters()) entries.put(station.json());
+        for (BbcStation b : BbcStation.ALL) entries.put(b.station().json());
+        while (entries.length()<100) {
+            int n=entries.length()+1;
+            List<RadarStore.Show> shows = new ArrayList<>();
+            if (n==100) for (int i=1; i<50; i++)
+                shows.add(new RadarStore.Show(null,"Daytime "+i,"https://radio.example/day-"+i,""));
+            entries.put(new RadarStore.Station(null,"Local station "+n,"https://radio.example/"+n,
+                    "Garage and house","",shows).json());
+        }
+        assertTrue(radar.edit().putString("stations_v1",entries.toString()).commit());
+        launch(new Intent());
+        click("Radar tab");
+        assertTrue(hasText("Stations · 100"));
+        assertTrue(hasAction("Expand Local station 100"));
+        click("Find stations and shows");
+        fill("Station search","Ruby Savage");
+        assertTrue(hasAction("View NTS · Radiant Life"));
+        click("View NTS · Radiant Life");
+        assertTrue(hasAction("Catch-up · Radiant Life"));
+        click("Add station or show"); choose("Add show");
+        fill("Station search","station 100");
+        assertTrue(hasText("Your stations · 1"));
+        click("View Local station 100");
+        fill("Show name","Night flights");
+        fill("Show or catch-up","https://radio.example/night-flights");
+        confirm();
+        assertTrue(hasAction("Catch-up · Night flights"));
+        assertEquals(50,store.stations().get(99).shows.size());
+        assertEquals(100,store.stations().size());
+        click("Find stations and shows");
+        fill("Station search","Night flights");
+        click("View Local station 100 · Night flights");
+        assertTrue(hasAction("Manage Local station 100"));
+        assertTrue("The matching show must scroll into view",visibleAction("Catch-up · Night flights"));
+        capture("deep-show");
+        click("Favourite Local station 100");
+        click("Show favourites");
+        assertFalse(hasAction("Expand Local station 99"));
+        assertTrue(hasAction("Expand Local station 100"));
+        assertSilent();
+    }
+
+
+    @Test public void internetSearchOnPixelPreviewsThenSavesHomepageOnly() throws Exception {
+        launch(new Intent());
+        click("Radar tab"); click("Find stations and shows"); click("Search in Internet");
+        click("Filter by Genre");
+        click("Filter by UK only");
+        fill("Station search","UK garage");
+        assertFalse(hasAction("Review "));
+        assertTrue(hasText("Search sends your terms"));
+        click("Search online");
+        await(() -> mainUnchecked(() -> views().stream().anyMatch(v ->
+                desc(v).startsWith("Review ") || v instanceof TextView &&
+                        (((TextView)v).getText().toString().contains("unavailable")
+                        || ((TextView)v).getText().toString().contains("No compatible")))),
+                22000,"Directory lookup did not finish");
+        assertFalse("Radio Browser was unavailable on the device",hasText("is unavailable"));
+        assertTrue("No usable UK garage website returned",hasAction("Review "));
+        capture("online");
+        click("Review ");
+        String url=main(() -> input("Station or live page").getText().toString());
+        String name=main(() -> input("Station name").getText().toString());
+        assertTrue(url.startsWith("https://"));
+        assertFalse(name.isEmpty());
+        assertEquals(4,store.stations().size());
+        confirm();
+        assertEquals(5,store.stations().size());
+        assertEquals(url,store.stations().get(4).live);
+        android.os.Bundle evidence = new android.os.Bundle();
+        evidence.putString("stream", "\nDirectory test received a UK garage station page on " + RadarLinks.host(url) + "\n");
+        inst.sendStatus(2,evidence);
+        launch(new Intent());
+        click("Radar tab");
+        assertTrue(hasAction("Manage "+name));
+        assertSilent();
+    }
+
+    @Test public void searchesByStationNameDirectlyFromAll() throws Exception {
+        launch(new Intent());
+        click("Radar tab"); click("Find stations and shows");
+        fill("Station search","Jazz FM");
+        assertFalse(hasAction("Review "));
+        click("By station name");
+        await(() -> mainUnchecked(() -> views().stream().anyMatch(v ->
+                desc(v).startsWith("Review ") || v instanceof TextView &&
+                (((TextView)v).getText().toString().contains("unavailable")
+                || ((TextView)v).getText().toString().contains("No compatible")))),
+                22000,"Name lookup did not finish");
+        assertTrue("No Jazz FM station sites returned",visibleAction("Review "));
+        click("Review ");
+        assertTrue(main(() -> input("Station or live page").getText().toString()).startsWith("https://"));
+        main(() -> {
+            for (View v : views()) if (v.getId()==android.R.id.button2) return v.performClick();
+            throw new AssertionError("No cancel button");
+        });
+        settle();
+        assertEquals(4,store.stations().size());
+        click("Back to Music Radar");
+        assertSilent();
+    }
+
+    @Test public void editingWhileOnlineRequestRunsDiscardsStaleResults() throws Exception {
+        launch(new Intent());
+        click("Radar tab"); click("Find stations and shows"); click("Search in Internet");
+        fill("Station search","Jazz FM");
+        main(() -> {
+            for (View v : views()) if (desc(v).equals("Search online")) {
+                v.performClick();
+                input("Station search").setText("Unsubmitted edit");
+                return true;
+            }
+            throw new AssertionError("No search button");
+        });
+        settle();
+        assertFalse(hasText("Searching…"));
+        assertFalse(hasAction("Review "));
+        click("Search in BBC Sounds"); fill("Station search","Radio Cymru");
+        assertTrue(hasText("BBC Radio Cymru"));
+        assertFalse(hasAction("Review "));
+        click("Back to Music Radar");
+        assertEquals(4,store.stations().size());
+        assertSilent();
+    }
+
+
     @Test public void originalYtShareStillOpensAsTimedPreview() throws Exception {
         launch(share("https://youtu.be/EmaXeEdlJkI?t=205s"));
         assertEquals("https://www.youtube.com/watch?v=EmaXeEdlJkI&t=205s",
@@ -384,6 +613,7 @@ public final class RadarDeviceTest {
             activity = next;
         } finally { inst.removeMonitor(monitor); }
         settle();
+        assertSame("A test must never use personal Radar data", store, read("radarStore"));
         assertTrue("No active BlackYT window", mainUnchecked(() -> !activity.isDestroyed()
                 && activity.getWindow().getDecorView().isAttachedToWindow()));
     }
@@ -438,6 +668,10 @@ public final class RadarDeviceTest {
         }
     }
     private String desc(View v) { return String.valueOf(v.getContentDescription()); }
+    private boolean visibleAction(String prefix) throws Exception {
+        return main(() -> views().stream().anyMatch(v -> v.isClickable() && desc(v).startsWith(prefix)
+                && v.getGlobalVisibleRect(new android.graphics.Rect()) && v.isShown()));
+    }
     private boolean hasAction(String prefix) throws Exception {
         return main(() -> views().stream().anyMatch(v -> v.isClickable() && desc(v).startsWith(prefix)));
     }
@@ -485,7 +719,7 @@ public final class RadarDeviceTest {
     }
     private void capture(String name) throws Exception {
         if (!"true".equals(InstrumentationRegistry.getArguments().getString("radar_capture"))
-                || !radarBefore.isEmpty()) return;
+                || read("radarStore") != store) return;
         settle();
         Bitmap bitmap = main(() -> {
             View view = activity.findViewById(android.R.id.content);

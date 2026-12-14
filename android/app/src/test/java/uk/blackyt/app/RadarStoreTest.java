@@ -149,6 +149,52 @@ public class RadarStoreTest {
         assertEquals("1:15", store.finds().get(2).offset);
     }
 
+    @Test public void favouritesSurviveStationChangesAndAreRemovedWithTheStation() {
+        Station local = RadarCatalogue.miSoul();
+        store.putStation(local);
+        assertTrue(store.toggleFavourite(local.id));
+        store.changeStation(local.id,true);
+        store.putStation(new Station(local.id, "New name",local.live,"New note","",local.shows));
+        assertTrue(new RadarStore(context).favourites().contains(local.id));
+        assertThrows(IllegalArgumentException.class,()->store.toggleFavourite("missing"));
+        store.changeStation(local.id,false);
+        assertFalse(new RadarStore(context).favourites().contains(local.id));
+        store.putStation(local);
+        assertFalse(store.favourites().contains(local.id));
+    }
+
+    @Test public void automaticallyShortensLongListsAndRemembersTheManualChoice() {
+        assertFalse(store.compact(4));
+        assertFalse(store.compact(6));
+        assertTrue(store.compact(7));
+        store.setCompact(false);
+        assertFalse(new RadarStore(context).compact(80));
+        store.setCompact(true);
+        assertTrue(new RadarStore(context).compact(3));
+    }
+
+    @Test public void bbcAliasesAndSchedulesCannotCreateDuplicateStationEntries() {
+        BbcStation radio = BbcStation.fromPage("https://www.bbc.co.uk/sounds/play/live/bbc_6music");
+        Station station = radio.station();
+        store.putStation(station);
+        for (String link : new String[]{radio.live,radio.schedule,radio.live+"?partner=bbc",
+                radio.live.replace("live/","live:")})
+            assertThrows(IllegalArgumentException.class,()->store.putStation(
+                    new Station(null,"Duplicate",link,"","",Collections.emptyList())));
+        store.putShow(station.id,new Show(null,"A show","https://www.bbc.co.uk/programmes/a12345",""));
+        assertEquals(5,store.stations().size());
+        assertEquals(1,store.stations().get(4).shows.size());
+    }
+
+    @Test public void editingTheSameStationCanMoveItBetweenLiveAndLegacyLinks() {
+        Station old= new Station(null,"Radio 1","https://www.bbc.co.uk/sounds/play/live:bbc_radio_one",
+                "","",Collections.emptyList());
+        store.putStation(old);
+        store.putStation(new Station(old.id,old.name,old.live.replace("live:","live/"),"","",old.shows));
+        assertEquals(5,store.stations().size());
+        assertEquals("https://www.bbc.co.uk/sounds/play/live/bbc_radio_one",store.stations().get(4).live);
+    }
+
     @Test public void corruptedStoreIsNotSilentlyOverwrittenWithDefaults() {
         context.getSharedPreferences(RadarStore.FILE,0).edit().putString("stations_v1","not-json").commit();
         assertThrows(IllegalStateException.class, () -> store.putStation(RadarCatalogue.miSoul()));

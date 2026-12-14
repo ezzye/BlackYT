@@ -19,7 +19,7 @@ public final class RadarUpgradeDeviceTest {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         StringBuilder result = new StringBuilder("\nBlackYT local data");
         for (String key : new String[]{"blackyt_playlists_v1", "blackyt_listening_store_default",
-                "blackyt_preparation", "blackyt_ui"}) {
+                "blackyt_preparation", "blackyt_ui", "blackyt_music_radar"}) {
             Map<String, ?> entries = new TreeMap<>(context.getSharedPreferences(key, Context.MODE_PRIVATE).getAll());
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             for (Map.Entry<String, ?> e : entries.entrySet()) {

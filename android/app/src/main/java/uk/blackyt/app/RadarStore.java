@@ -11,17 +11,24 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 /** Small local catalogue and independent bookmarks. Never adds radio URLs to the media queue. */
 final class RadarStore {
     static final String FILE = "blackyt_music_radar";
     private static final String STATIONS = "stations_v1", FINDS = "finds_v1";
+    private static final String STARS = "favourites_v1", COMPACT = "compact_v1";
     private static final Object LOCK = new Object();
     private final SharedPreferences prefs;
 
     RadarStore(Context context) {
-        prefs = context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        this(context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE));
+    }
+
+    RadarStore(SharedPreferences preferences) {
+        prefs = preferences;
     }
 
     private static String clean(String input, int max) {
@@ -178,9 +185,38 @@ final class RadarStore {
         } catch (JSONException error) { throw new IllegalStateException("Could not save stations.", error); }
     }
 
+    Set<String> favourites() {
+        return new HashSet<>(prefs.getStringSet(STARS, Collections.emptySet()));
+    }
+
+    boolean toggleFavourite(String id) {
+        synchronized (LOCK) {
+            if (stations().stream().noneMatch(s -> s.id.equals(id)))
+                throw new IllegalArgumentException("This station is no longer on Radar.");
+            Set<String> starred = favourites();
+            if (!starred.remove(id)) starred.add(id);
+            prefs.edit().putStringSet(STARS, starred).apply();
+            return starred.contains(id);
+        }
+    }
+
+    boolean compact(int count) {
+        return prefs.getBoolean(COMPACT, count > 6);
+    }
+
+    void setCompact(boolean compact) { prefs.edit().putBoolean(COMPACT, compact).apply(); }
+
     void putStation(Station station) {
         synchronized (LOCK) {
             List<Station> rows = stations();
+            // Compare aliases only on a new or edited URL. Old lists remain editable.
+            if (!station.live.isEmpty() && rows.stream().noneMatch(
+                    old -> old.id.equals(station.id) && old.live.equals(station.live))) {
+                String key = RadarLinks.stationKey(station.live);
+                for (Station s : rows)
+                    if (!s.id.equals(station.id) && key.equals(RadarLinks.stationKey(s.live)))
+                        throw new IllegalArgumentException("Station already added. Choose Add show on its card.");
+            }
             for (int i=0; i<rows.size(); i++) {
                 if (rows.get(i).id.equals(station.id)) {
                     rows.set(i, station);
@@ -202,6 +238,10 @@ final class RadarStore {
                     Station item = rows.remove(i);
                     if (moveToTop) rows.add(0, item);
                     writeStations(rows);
+                    if (!moveToTop) {
+                        Set<String> starred = favourites();
+                        if (starred.remove(stationId)) prefs.edit().putStringSet(STARS, starred).apply();
+                    }
                     return;
                 }
             }

@@ -51,6 +51,16 @@ final class RadarForms {
         open(b);
     }
 
+    void stationSuggestion(Station candidate) {
+        Bundle b = new Bundle();
+        b.putString("form", "station");
+        b.putString("name", candidate.name);
+        b.putString("live", candidate.live);
+        b.putString("note", candidate.note);
+        b.putBoolean("directory", true);
+        open(b);
+    }
+
     void show(Station station, Show edit, String link) {
         Bundle b = new Bundle();
         b.putString("form", "show");
@@ -135,6 +145,7 @@ final class RadarForms {
                 boolean include = b.getBoolean("include");
                 title = b.containsKey("station") ? "Edit station" : include ? "New station and show" : "Add station";
                 help = include ? "Only have a show? Enter its name and link. We’ll use its website for the station name."
+                        : b.getBoolean("directory") ? "Check the name and website before adding this Radio Browser listing."
                         : "Use the station’s official HTTPS page. You can add several shows to it.";
                 action = b.containsKey("station") ? "Save changes" : "Add station";
                 field(form, "name", include ? "Station name (optional)" : "Station name", 90);

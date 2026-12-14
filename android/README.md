@@ -10,9 +10,20 @@ The current native release candidate is [v0.7.0-rc5](https://github.com/ezzye/Bl
 
 The old Chrome PWA home-screen app was labelled **BlackYT Phone** and belongs to the separate legacy v0.2.0 Termux setup. The native APK does not need that installation.
 
-## Music Radar in the 0.8.0-rc1 test build
+## Music Radar in the 0.8.0-rc2 test build
 
 The local Android build adds **Radar** between Search and Library. The public download above remains a separate release.
+
+### Find and organise stations
+
+- For Radio 6 Music, choose **Radar → Find stations → BBC Sounds**, type **6 Music**, then tap **＋ Add**. Add any other choices and tap **Done**. The shortcut **＋ Add → BBC Sounds** reaches the same chooser. Tap the station name to preview it in BBC Sounds or the browser.
+- Filter the BBC list by **UK-wide**, **Nations** or **Local**. Tap a selected filter again to clear it. The [BBC Sounds station guide](https://www.bbc.co.uk/sounds/stations) supplied 71 live page and schedule pairs on 14 December 2026. The chooser works offline. Opening a player needs internet and may require sign-in. Some services are part-time.
+- Type a station, show, place or genre under **All** to filter your own entries and the bundled BBC stations. Select a match to open its card or scroll directly to the matching show. The same filter helps when attaching a new show to a long station list.
+- Choose **Internet** and **Name** or **Genre**. For example, choose **Genre**, switch on **UK only**, enter **UK garage** and tap **Search online**. Under **All**, you can also tap **By station name** or **By genre** after typing. [Radio Browser](https://api.radio-browser.info/) supplies community listings. BlackYT keeps HTTPS homepage candidates with a passing directory check and skips direct stream addresses. Check the domain and tap the name to try the page. **＋ Add** opens an editable preview. The directory cannot guarantee the website or player works.
+- If a station is missing, use **Search Google instead** and share its website back to BlackYT, or enter the web address yourself.
+- Tap a station’s **☆** to favourite it. The star count beside **Find stations** filters the list. Tap **Show all stations** to return. Radar switches to a compact list at seven stations unless you chose a layout manually. Tap a station name to expand it, or use the layout button next to the star count to switch back to cards. Your stars and manual view choice survive a restart.
+
+### Listen and save
 
 - Start with **Interplanetary Criminal** on Rinse FM, **Radiant Life with Ruby Savage** on NTS, **Gilles Peterson** on Worldwide FM and **Unsigned Radio** on Streamit2.me. **Live** opens that station’s current output. **Catch-up** opens the selected series. Start the player on the provider’s site.
 - Use **Radar → ＋ Add → Add station** with a name and a station page. Use **Add show**, pick a station or **New station and show**, and enter the series name and page. Only have a show link? Leave both station fields empty and BlackYT will display its domain. A show can have its own tracklist URL. Share a single HTTPS page from a browser to BlackYT to prefill these forms. Always check the address before saving.

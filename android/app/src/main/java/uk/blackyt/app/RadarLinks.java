@@ -62,6 +62,13 @@ final class RadarLinks {
         return match.build().toString();
     }
 
+    /** A station may be shared through a BBC schedule, a legacy live page or today's player. */
+    static String stationKey(String url) {
+        if (url.isEmpty()) return "";
+        BbcStation bbc = BbcStation.fromPage(url);
+        return bbc == null ? key(url) : bbc.live;
+    }
+
     static String offset(String input) {
         String value = input == null ? "" : input.trim();
         if (!value.isEmpty() && !OFFSET.matcher(value).matches())
