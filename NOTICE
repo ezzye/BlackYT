@@ -1,0 +1,9 @@
+Blackbird Radio Club (BRC), formerly BlackYT
+Copyright 2026 Unsigned Media Ltd. Android application source, original artwork and compilation are distributed under GPL-3.0-or-later. See LICENSE.
+The name and package identify this project. Distribution of the code does not confer rights to third-party brands, websites, broadcasts, artwork or recordings.
+The original Android package has been maintained since October 2026. This version continues its application ID, signing identity and local data format.
+
+The app includes NewPipeExtractor v0.26.5 (GPL-3.0-or-later).
+https://github.com/TeamNewPipe/NewPipeExtractor/tree/v0.26.5
+It uses AndroidX Media3 1.9.3, AndroidX annotations, OkHttp 4.12.0, Android desugaring libraries and Gradle under their respective open source licences. Retain all upstream attribution and licence notices. The Gradle wrapper is part of the build tools.
+The application is independent of YouTube, Google, NewPipe, Spotify and the broadcasters. Third-party services may change or be unavailable.

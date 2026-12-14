@@ -1,0 +1,13 @@
+Follow favourite radio shows and remember the songs you heard.
+
+• Find stations by name or genre, or add your own links.
+• Browse BBC schedules and available BBC and NTS episode tracklists in Music Radar.
+• Keep a note or a timestamp when a song catches your ear.
+• Choose the recording you want to add to a playlist.
+• Return to your library and pick up where you left off.
+
+Blackbird Radio Club (BRC) was previously called BlackYT. Update in place to keep your library.
+
+Station listening opens the broadcaster’s own page. Music search and audio playback use YouTube through NewPipeExtractor. The app supports background playback and a temporary journey cache. Online services receive your requests and may impose restrictions. Use only content and services you have permission to use.
+
+BRC has no advertising or analytics SDK. Your library stays on your device.
