@@ -1,69 +1,84 @@
-# Install BlackYT on Android
+# Install or update Blackbird Radio Club (BRC)
 
-## [Download BlackYT.apk ↓](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk)
+[**Download BRC 0.8.1 for Android**](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/Blackbird-Radio-Club-0.8.1.apk) · [Unsigned Media Apps](https://apps.streamit2.me/blackbird-radio-club/) · [Check the file](../android/docs/RELEASE.md)
 
-**Android 8.0 or newer · v0.8.0 · 7.26 MB.** This is an Android app you install from GitHub. You need internet and a phone. No account, computer, root access or developer settings are needed.
+**Android 8.0 or later · Build 80 · 7.26 MB · Unsigned Media Ltd**
 
-**Already using BlackYT?** Finish listening, leave the app installed and choose **Update** when prompted. Updates are manual. Uninstalling or clearing storage deletes your local playlists, saved shows and listening history. Your queue can close during the update.
+Already using BlackYT? **Leave it installed.** Choose **Update** to keep your library, starred shows and saved finds. If BRC’s **About** screen already shows 0.8.1, there is nothing to do for this release. The store and GitHub supply the same signed app.
 
 ## On your phone
 
-1. **Download.** Use the link above. If you prefer the [release page](https://github.com/ezzye/BlackYT/releases/latest), expand **Assets** and tap **BlackYT.apk**. The ZIP and tar.gz files contain source code.
-2. **Open.** Wait for the download to finish. Tap **Open**, or find **BlackYT.apk** in **Chrome → ⋮ → Downloads** or **Files → Downloads**.
-3. **Check the source.** If Android asks whether this app may install unknown apps, tap **Settings**. Check the name of the app you used to open the file. It may be **Chrome**, **Files** or **Download Manager**. Only if you recognise it and trust this download, switch on **Allow from this source** for that app. Go back if necessary.
-4. **Install or update.** Check the name is **BlackYT**. Tap **Install** for a first copy or **Update** for an existing one, then **Open**. Look for **Radar** between Search and Library.
-5. **Restore the setting.** If you enabled the permission, turn it off again for that same app. On a Pixel use **Settings → Apps → Special app access → Install unknown apps**. On other phones search Settings for *Install unknown apps*.
+1. **Download the APK.** Use the link above on your phone. On the [release page](https://github.com/ezzye/BlackYT/releases/tag/v0.8.1), open **Assets** and choose **Blackbird-Radio-Club-0.8.1.apk**. The source archives are for developers. You don’t need to sign in.
+2. **Check the message.** Keep Play Protect on. If Chrome warns you, choose **Cancel** and [check the warning](#chrome-and-play-protect). Otherwise tap **Open** when the download finishes or find the file in **Files → Downloads**.
+3. **Check which app opened the file.** If Android asks for permission, open **Settings**. Only enable **Allow from this source** for the app you recognise and trust. It might be your browser, Files or Download Manager. Return to the installer.
+4. **Check the name.** Look for **Blackbird Radio Club**. Tap **Install** for a new app or **Update** for an existing Android installation. If you expected an update but only see Install, stop and [ask for help](mailto:blackyt@streamit2.me).
+5. **Switch temporary access off**, even if you cancelled. Search Settings for **Install unknown apps**, select the same app and turn **Allow from this source** off. Open BRC and choose **Radar**.
 
-> Keep Play Protect on. If you see **App scan recommended**, [Google explains what the scan sends](https://support.google.com/googleplay/answer/2812853). Choose **Scan app** if you agree, or cancel the install. If you see a harmful-app, verification, work or school block, stop. Contact the maintainer or device administrator. [Google Pixel help](https://support.google.com/pixelphone/answer/7391672) · [Android verification guidance](https://developer.android.com/developer-verification/guides/faq)
+<p>
+  <img src="../website/assets/radar/android-source-settings.png" width="36%" alt="Android’s permission for the app opening a downloaded APK">
+  <img src="../website/assets/radar/android-update-dialog.png" width="36%" alt="Android offers to update Blackbird Radio Club">
+</p>
 
-<details>
-<summary>See the Android permission and update screens</summary>
+On a computer? Scan this code with your Android camera to open [the installation page](https://blackyt.streamit2.me/#install). It opens instructions before downloading.
 
-These examples are from Android 16. Here the file opened through Download Manager. The first screenshot shows the permission turned off. The second shows an existing BlackYT installation. A first installation offers **Install**.
+<img src="../website/assets/radar/install-qr.png" alt="QR code for the BRC installation page" width="178">
 
-<img src="images/android-source-settings.png" width="240" alt="Install unknown apps for Download Manager, with Allow from this source off">
-<img src="images/android-update-dialog.png" width="240" alt="BlackYT update confirmation with Cancel and Update">
+No computer, USB debugging or Developer options are required. [Google’s Pixel installation instructions](https://support.google.com/pixelphone/answer/7391672?hl=en-GB) explain the install permission. Menu names vary by phone.
 
-</details>
+## Chrome and Play Protect
 
-## Try Music Radar
+| What you see | What to do |
+| --- | --- |
+| Chrome says “File might be harmful” | Choose **Cancel** and check the [publisher’s listing](https://apps.streamit2.me/blackbird-radio-club/#verify). This message appeared before our download. It gives no Play Protect result. |
+| Play Protect offers to scan | Leave protection on. Scanning sends app details to Google. If you agree, let the scan finish. Otherwise cancel. |
+| A scan fails or can’t finish | Stop and cancel installation. If the check could not finish, try again later. |
+| Android blocks installation or flags the app as harmful | Do not install or bypass the block. [Report the exact message privately](mailto:blackyt@streamit2.me). On a managed phone, contact its administrator. |
+| The signature, version or file differs | Stop. Keep your installed copy and its data. [Check the APK](../android/docs/RELEASE.md) before doing anything else. |
 
-Open **Radar → Find shows**. Search for **1Xtra**, choose **BBC Radio 1Xtra**, tap **7 days** and search for **DJ Target**. Tap the star to save the show. Open its name, choose an episode with credits and tap **＋ Playlist** beside a track. Confirm the right recording and choose a playlist. If the version you heard is missing, bookmark the credit in **Saved finds**.
+<p>
+  <img src="../website/assets/radar/chrome-warning.png" width="36%" alt="Chrome’s warning before download. We cancelled.">
+  <img src="../website/assets/radar/play-protect.png" width="36%" alt="A separate Android 16 Play Protect scan of BRC 0.8.1 said This app looks safe">
+</p>
 
-[Station, show and tracklist walkthrough](../android/README.md#music-radar) · [What stays on your phone](../android/docs/PRIVACY.md#music-radar)
+**What we saw on 14 December 2026.** We cancelled the Chrome download. In a separate test, Google Play Protect scanned the same signed BRC 0.8.1 from the Unsigned Media F-Droid repository on one Android 16 emulator. It said **“This app looks safe”**. That result applies to that scan. It cannot guarantee safety on your phone or establish Google Play approval.
 
-## If you get stuck
+Anyone can [inspect the Android code](../android/) and [verify the package](../android/docs/RELEASE.md). The rules for streaming and downloads are separate from security checks. We found no evidence that streaming volume caused either message.
 
-- **No APK visible?** Open this page in your phone browser. Use the [direct download](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) or expand **Assets** on the release page. You can ignore GitHub’s **Code** button.
-- **Update refused or signature conflict?** Keep your current app and its data. Check the [release and certificate](../android/docs/RELEASE.md#check-the-apk). A copy built with another key cannot update the official app in place.
-- **No Radar tab?** Check **Settings → Apps → BlackYT** for version **0.8.0-native**. The older **BlackYT Phone** shortcut opens a separate app.
-- **Other problem?** Read [Troubleshooting](TROUBLESHOOTING.md) or [FAQ](FAQ.md). Send the Android version, phone model and exact error to [the maintainer](mailto:blackyt@streamit2.me). Leave out personal details and private links.
+[See both tests on the website](https://blackyt.streamit2.me/#safety) · [Chrome warnings](https://support.google.com/chrome/answer/6261569?hl=en-GB) · [Google Play Protect](https://support.google.com/googleplay/answer/2812853?hl=en-GB) · [Streaming terms](../DISCLAIMER.md)
+
+## Manual updates
+
+Check **About** in BRC. Look for a newer version on [Unsigned Media Apps](https://apps.streamit2.me/blackbird-radio-club/) or [GitHub Releases](https://github.com/ezzye/BlackYT/releases/latest). Download it and choose **Update**. BRC has no in-app updater.
+
+The package remains `uk.blackyt.app`. Your old signed Android app can update in place. The retired **BlackYT Phone** web shortcut is a separate programme. If Android reports a signature conflict or an older version, stop. **Don’t uninstall, clear app storage or downgrade.** Your library lives on the device.
+
+## F-Droid updates
+
+You can use the F-Droid client to check for updates, including after installing from GitHub. BRC is in **Unsigned Media Apps**, an independent repository, separate from F-Droid’s main catalogue.
+
+1. Install [F-Droid](https://f-droid.org/) if needed. On the same phone, open [Unsigned Media’s setup page](https://apps.streamit2.me/fdroid/) and choose **Add to F-Droid**. Alternatively, scan the code below in F-Droid or paste the complete address in its repository settings.
+2. Check **Unsigned Media Apps** and the full repository fingerprint below before adding it. Keep the repository enabled and refresh the catalogue.
+3. Search for **Blackbird Radio Club**. Choose **Update** when offered. If you see **Open**, look under **Versions**. When 0.8.1 (80) is installed and suggested, you’re current for this release.
+4. Check the client’s update and notification settings. Your connection preferences and Android permissions can affect when you hear about or install a new version.
+
+<img src="../website/assets/radar/fdroid-qr.png" alt="Scan in F-Droid to add the independent Unsigned Media Apps repository" width="195">
+
+**Repository address**
+
+```text
+https://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F
+```
+
+**Repository SHA-256 fingerprint**
+
+```text
+5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F
+```
+
+This identifies the catalogue. The Android app has its [own signing certificate](../android/docs/RELEASE.md#check-the-signer). The QR code adds the update source. It does not install an APK.
 
 ## Save or share these instructions
 
-[Save the offline HTML guide](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT-Android-Guide.html) and open it in a browser. Choose **Share file**, or **Save HTML** and attach the saved file. Reading the guide works offline. Downloading the app, online search and radio services need internet access. To send someone the latest instructions, share [this GitHub page](https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md).
+[Download the illustrated Android guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html) or [read it online](https://blackyt.streamit2.me/BRC-Android-Guide.html). Open the saved HTML file in a browser. All 17 illustrations are included. Use **Save HTML** or **Share file**. If file sharing isn’t available, attach the downloaded HTML to your message. Installation, updates and online searches still need a connection.
 
-[Build from source](../android/README.md#build-from-source) · [Release checks and hashes](../android/docs/RELEASE.md) · [Earlier BlackYT Phone documentation](LEGACY-PHONE.md) · [Suggest an edit](../CONTRIBUTING.md)
-
-<details>
-<summary>More on playback, saving episodes and earlier phone checks</summary>
-
-## Home, search, and playback
-
-Bottom navigation has **Home**, **Search**, **Radar**, **Library** and **Queue**. Home includes **Jump back in** and editable Explore topics. Search offers **Music**, **All videos**, and **Creators**. All videos can find talks, interviews, lectures, podcasts, music and other public YT videos. Spoken discovery uses video search and creator browsing; BlackYT does not label videos automatically as podcasts and has no podcast directory, RSS reader, or subscription system. Recently played history stores public track metadata and original artwork references locally; **Home → More (⋮) → Clear listening history** removes it.
-
-Search uses a compact field with a Search action and keyboard Search/Enter submission. Choose **Music**, **All videos**, or **Creators**. Video search has optional Filters for include-any and exclude-any terms. Open a creator to browse its Videos page, load more, and save that creator. You can share a supported YT link to BlackYT or open it from another app. BlackYT shows a preview without autoplay and retains supported timestamps such as `t=205s` (3:25). Tapping a result starts the displayed list at that item; **Add** appends it to the queue. Queue tracks can be removed.
-
-A miniplayer appears above the bottom navigation only while a track is current. Tap it to open full **Now Playing**; Back returns. The full player provides seeking, Previous, Play/Pause, Next, Queue, and **More**, with Stop and Retry under More. Track starts and button presses show immediate visual feedback. Swipe across the artwork or miniplayer left for next and right for previous; short vertical drags do not skip. The FIFO queue does not wrap at either end and lasts for the current app session.
-
-Tap a row in a playlist, search results, creator videos, suggestions, saved episodes or history to start the displayed list at that item. Playback continues through the loaded list and stops at its end; load more results before selecting a row to include them. Add still appends to the queue. A saved episode resumes its position and a shared link keeps its timestamp. Pause and Stop remain in control. When offline, BlackYT skips missing or partial items to the next fully cached, unexpired item in the same queue; if none is ready, it waits for a connection. The queue stays intact. No setting is needed.
-
-Audio streams directly over HTTPS from YT's Googlevideo host to the phone. Journey buffer temporarily caches audio; there is no permanent offline download library or sign-in. YT can change its service and availability.
-
-Tap a bookmark to save an episode in **Library**. Its metadata and listening progress stay on the phone; tapping it later resumes playback, unless 30 seconds or less remain, in which case it starts from the beginning. Saved creators are local too; opening one fetches its latest videos over the internet. Library entries are links, not offline audio. On Home, use **Edit** beside Explore to add a topic, edit its name or search phrase, move it, remove it, or restore the defaults. These features need no account or cloud sync.
-
-## v0.5.0 phone checks
-
-The phone journey passed: a shared `youtu.be` link with `t=205s` opened a preview without autoplay and played from 205 seconds when selected; the saved episode retained that resume point after recreating the Library activity. A Wes Roth creator search opened its Videos page, paged results, saved the creator, and reopened its latest videos from Library. Explore add/edit persisted and the edited topic launched an All videos search. With the activity finished, Media3 playback continued muted for 35 seconds with the screen locked and display off. See [verification-v0.5.0.json](../android/docs/verification-v0.5.0.json) for final automated results. This muted check does not establish audible acceptance. Other devices are unverified.
-
-</details>
+[Try Music Radar](MUSIC-RADAR.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Privacy](../android/PRIVACY.md)

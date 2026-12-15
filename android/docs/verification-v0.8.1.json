@@ -1,0 +1,84 @@
+{
+  "app": "Blackbird Radio Club",
+  "versionName": "0.8.1",
+  "versionCode": 80,
+  "tag": "v0.8.1",
+  "applicationId": "uk.blackyt.app",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "checked": "2026-12-14",
+  "file": "Blackbird-Radio-Club-0.8.1.apk",
+  "bytes": 7261741,
+  "sha256": "355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3",
+  "signerSha256": "6a475af54a417cdcf425f38bd599227d29b6cd8d4e31ddc1346fe00d475bacf8",
+  "storeApk": "https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk",
+  "storeRepository": "https://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F",
+  "repositoryFingerprint": "5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F",
+  "verifiedIndexes": [
+    "v1",
+    "v2"
+  ],
+  "signatureChecks": {
+    "apksignerVerified": true,
+    "signers": 1,
+    "schemes": [
+      "v2",
+      "v3"
+    ],
+    "previousPublicRelease": "v0.8.0",
+    "previousVersionCode": 79,
+    "previousApkSha256": "9a2026a1c3ed0d44998be3bb152571e01f5801b813ce00c4d5d92e47ac16d9a4",
+    "previousSignerMatches": true
+  },
+  "guide": {
+    "file": "BRC-Android-Guide.html",
+    "bytes": 4055352,
+    "sha256": "60a2356474cf2910bda0654389d4e16d30f66eae34162d7ebb8726847a6f5219"
+  },
+  "sourceCheck": {
+    "androidRevision": "7be1cab862ec1bf8364946d57949805b6f12c326",
+    "filesAndModesMatched": 147,
+    "releaseArchiveSHA256": "efebc6b4d8982f8ee15e959009ad0f71d39e6a7c262bc8a6939e3e4a397a365d",
+    "releaseBundleSHA256": "ca60ea2fbfc7443ea7e902530b146661699e017aaab7a8e5a9e6ae333e5ca4e9",
+    "build": "Gradle 8.13, Java 17, Android SDK 36, Build Tools 35.0.0. Local clean checkout of the standalone Git revision with cached dependencies. No private signing key.",
+    "combinedRepositoryBuild": "All 188 other entries match. Building from the android/ subdirectory changes META-INF/version-control-info.textproto. Use the standalone Git revision for reproduction.",
+    "comparison": "F-Droid apksigcopier with the public store APK, followed by apksigner verification and byte comparison.",
+    "unsignedSha256": "b609ff5cc1469d42eeaba8c0e1aa457e5cc92409d60d4555987d93b859b2f0ef",
+    "signedSha256": "355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3",
+    "reconstructedSha256": "355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3",
+    "exact": true,
+    "members": 189
+  },
+  "unitTestVariants": {
+    "debug": {
+      "tests": 145,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "release": {
+      "tests": 145,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "lintErrors": 0,
+  "lintWarnings": 19,
+  "lintWarningTypes": {
+    "AppLinkWarning": 1,
+    "ExportedService": 1,
+    "DataExtractionRules": 1,
+    "ObsoleteSdkInt": 2,
+    "UnusedResources": 1,
+    "SetTextI18n": 13
+  },
+  "deviceChecks": {
+    "date": "2026-12-14",
+    "pixel": "Pixel 10 Pro XL on Android 17. In-place USB update from GitHub 79 to store 80. Same first installation and matching installed APK. F-Droid later showed 80 installed and suggested. No newer version was available to test.",
+    "emulator": "Android 16, F-Droid 2.0.3. Fresh build 80 installation from the independent Unsigned Media repository and a separate update from build 79 to 80. Test playlist retained.",
+    "chrome": "Android Chrome showed File might be harmful before the store download. Cancelled.",
+    "playProtect": "In a separate test on one Android 16 emulator, the scan of build 80 from the independent repository returned This app looks safe. Applies to that test only.",
+    "scope": "These checks used the store APK before GitHub publication. They do not establish the behaviour of a future release, every device or audible playback quality."
+  }
+}

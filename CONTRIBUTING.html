@@ -1,6 +1,97 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contribute to BlackYT</title><style>body{margin:0;background:#111914;color:#f3f6ef;font:17px/1.65 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:32px 22px}h1{font-size:2.5rem;line-height:1.1}h2{margin-top:2rem;color:#d1f88c}a{color:#d1f88c}pre{overflow:auto;background:#24352b;padding:16px;border-radius:10px}code{font-size:.93em}li{margin:.5rem 0}button{padding:12px 18px;border:0;border-radius:8px;margin:6px;background:#d1f88c;color:#111;font:700 16px system-ui}footer{border-top:1px solid #516453;margin-top:30px;padding-top:18px}</style></head><body><main><h1>Contributing to BlackYT</h1><p>Help make music and learning easier to explore. Contributions to accessibility, search, artwork presentation, testing, documentation and the Android app are welcome. You do not need to be a programmer to help.</p><p>BlackYT is <strong>Android only</strong> today. Please read the <a href="https://github.com/ezzye/BlackYT/blob/main/README.md">README</a>, <a href="https://github.com/ezzye/BlackYT/blob/main/ROADMAP.md">roadmap</a> and <a href="https://github.com/ezzye/BlackYT/blob/main/DISCLAIMER.md">disclaimer</a> first. A GitHub account is needed to open issues and pull requests, but not to download or use the app.</p><h2>Report a problem or suggest an improvement</h2><ol><li>Search <a href="https://github.com/ezzye/BlackYT/issues">existing issues</a> to avoid duplicates.</li><li>Choose <a href="https://github.com/ezzye/BlackYT/issues/new/choose">New issue</a>, then a bug report or feature request.</li><li>For a bug, include your BlackYT version, Android version and phone model; the steps you took; what you expected; and what happened instead. Copy the exact error message. State whether you tested Wi-Fi or mobile data, if relevant.</li><li>For an idea, explain the problem and who would benefit. Discuss substantial features in an issue before starting a large change.</li></ol><p>Screenshots and short screen recordings can help. Cover personal details. A normal public YT watch/share link is useful for a content-specific problem; omit private or unlisted material unless its owner has agreed. Do not post account cookies, tokens, signing keys, full temporary stream URLs, personal listening history or copyrighted audio files.</p><p>For private security or rights concerns, email <strong>blackyt@streamit2.me</strong> instead of posting sensitive details publicly.</p><h2>Improve the guides without coding</h2><p>You can report confusing instructions, propose clearer wording, check accessibility or describe a phone test in an issue. To propose a small documentation edit directly:</p><ol><li>Open the relevant file on GitHub and choose the pencil / <strong>Edit this file</strong> control.</li><li>GitHub will offer to create a fork if you do not have write access. A fork is your own copy of the repository.</li><li>Make your edit, preview it, and choose <strong>Commit changes</strong> on a new branch in your fork.</li><li>Open a <strong>pull request</strong> into <code>ezzye/BlackYT</code>, base branch <code>main</code>. Explain what you changed and why.</li></ol><p>See <a href="https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project">GitHub&#x27;s contribution walkthrough</a> for the fork and pull request steps. When instructions appear in both Markdown and an HTML guide, update both or identify the matching page for the maintainer.</p><h2>Contribute code</h2><p>Fork the repository on GitHub, then clone <strong>your fork</strong>. Replace <code>YOUR-USERNAME</code> with your GitHub username:</p><pre><code>git clone https://github.com/YOUR-USERNAME/BlackYT.git
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contributing to Blackbird Radio Club</title>
+<style>
+:root{color-scheme:light;--ink:#0e1713;--lime:#c3f568;--paper:#f5f4e9;--green:#275638}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{background:var(--ink);color:var(--paper)}.wrap,main{width:min(92%,820px);margin:auto}
+header .wrap,footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 0}
+.brand{margin-right:auto;color:var(--lime);font:700 30px Georgia,serif;text-decoration:none;letter-spacing:-.04em}
+button{appearance:none;background:var(--lime);color:var(--ink);font:600 .88rem/1.2 system-ui,sans-serif;border:1px solid var(--lime);border-radius:26px;padding:12px 18px;cursor:pointer}
+button+button{background:transparent;color:var(--lime)}:focus-visible{outline:3px solid #c06426;outline-offset:4px}
+main{padding:30px 0 45px}.small{font-size:14px;line-height:1.45}.eyebrow{margin-top:40px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);font-size:.8rem}
+#file-status{margin:0 0 12px}h1,h2,h3{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.25rem,6vw,4.8rem);margin:.28em 0 .45em}h2{font-size:clamp(1.65rem,4.5vw,2.38rem);border-top:1px solid #bcc6b2;padding-top:.8em;margin:1.35em 0 .5em}
+a{color:#175932;text-decoration-thickness:.08em;text-underline-offset:.17em}footer a{color:var(--lime)}
+code{font-size:.9em;background:#e3e9d9;border-radius:4px;padding:.06em .2em}
+pre{border-radius:14px;background:var(--ink);color:#fff;padding:16px;font-size:.92rem;overflow:auto;white-space:pre-wrap}
+pre code{background:transparent;overflow-wrap:anywhere}ul,ol{padding-left:1.45em}li{margin-bottom:.48em}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.6em;vertical-align:top;border-bottom:1px solid #c1ceb9}blockquote{margin:1.3em 0;padding:.5em 1.1em;border-left:5px solid #4c7533;background:#e5efda}
+@media(max-width:430px){header .wrap{gap:8px}button{padding:11px 12px}body{font-size:16px}.brand{font-size:25px}}
+@media print{button,#file-status{display:none}h2{break-after:avoid}header,footer{background:transparent}a,.brand,footer a{color:#0e1713}pre{white-space:pre-wrap}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="https://blackyt.streamit2.me/" aria-label="Blackbird Radio Club website">BRC</a>
+<button type="button" id="save">Save HTML</button><button type="button" id="share">Share file</button></div></header>
+<main><div class="small" id="file-status" role="status">Read offline or share this HTML file. If sharing is unavailable, attach the saved file to your message.</div>
+<div class="eyebrow">Unsigned Media Ltd · Android</div>
+<h1>Contributing to Blackbird Radio Club</h1>
+<p>BRC is an independent Android project from Unsigned Media Ltd. You can help by checking the instructions on your phone, improving accessibility, reporting a missing station or contributing code.</p>
+<p><a href="https://github.com/ezzye/BlackYT/blob/main/README.md">Start here</a> · <a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">Install BRC</a> · <a href="https://blackyt.streamit2.me/">Website</a> · <a href="https://github.com/ezzye/BlackYT/blob/main/ROADMAP.md">Roadmap</a> · <a href="https://github.com/ezzye/BlackYT/blob/main/DISCLAIMER.md">Terms and credits</a></p>
+<h2>Report a problem or suggest an improvement</h2>
+<p>Search <a href="https://github.com/ezzye/BlackYT/issues">existing issues</a> first. Choose <a href="https://github.com/ezzye/BlackYT/issues/new/choose">New issue</a> for an ordinary bug or idea. Describe what you tried, what you expected, what happened and the exact message. Include your BRC version from <strong>About</strong>, Android version, phone model and download source. For playback, mention Wi-Fi, mobile data or offline use. For Radar, a public station, show, date and relevant step help us repeat the issue.</p>
+<p>Use <strong><a href="mailto:blackyt@streamit2.me">blackyt@streamit2.me</a></strong> for private support, security or rights concerns. Redact personal information from screenshots. Leave out passwords, signing material, account details, private playlists, unlisted recordings and temporary media addresses.</p>
+<h2>Improve the guides</h2>
+<p>Open a document on GitHub and choose <strong>Edit this file</strong>. If prompted, create a fork. Preview the change and open a pull request against <code>ezzye/BlackYT:main</code>. You can also describe a confusing step in an issue.</p>
+<p>The <a href="https://github.com/ezzye/BlackYT/blob/main/website/guide-source/guide.html">illustrated website guide</a> is the source for the offline Android manual. Edit the template and the matching <a href="https://github.com/ezzye/BlackYT/blob/main/website/index.html">website text</a>. Check the <a href="https://github.com/ezzye/BlackYT/blob/main/website/README.md">website instructions</a>, <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/RELEASE.md">release record</a> and the Markdown pages together. From the repository root run</p>
+<pre><code class="language-sh">python3 android/tools/package-guide.py
+python3 android/tools/package-guide.py --check
+</code></pre>
+<p>Keep the Chrome download prompt, Play Protect result and streaming rules separate. Record test dates and versions. Never suggest ignoring a warning. Keep checksums, signing information and F-Droid details specific to their respective files and repositories.</p>
+<h2>Contribute code</h2>
+<p>Discuss substantial changes in an issue first. Fork the project, substitute your GitHub username and use a short branch name.</p>
+<pre><code class="language-sh">git clone https://github.com/YOUR-USERNAME/BlackYT.git
 cd BlackYT
-git switch -c improve-search</code></pre><p>Use a short branch name that describes your change. Keep each pull request focused on one problem. Useful starting points:</p><ul><li><code>android/app/src/main/</code>: native Android app, interface and playback.</li><li><code>android/app/src/test/</code>: local Android unit tests.</li><li><code>android/app/src/androidTest/</code>: optional connected-device tests.</li><li><code>docs/</code> and <code>android/docs/</code>: installation, help, architecture and verification notes.</li><li><code>server.py</code>, <code>public/</code> and <code>phone/</code>: legacy Python/PWA and Termux implementation; see the licensing note below.</li></ul><h3>Build and check the native Android app</h3><p>Use Java 17, Android SDK Platform 36 and Build Tools 35, with the included Gradle wrapper. Android Studio can help install the SDK. Full setup and signing details are in <a href="https://github.com/ezzye/BlackYT/blob/main/android/README.md">android/README.md</a>.</p><p>From the repository root:</p><pre><code>cd android
-./gradlew assembleDebug testDebugUnitTest lintRelease</code></pre><p>Use <code>gradlew.bat</code> instead of <code>./gradlew</code> in Windows Command Prompt. A phone is not needed for these local checks. Contributors can use a debug build without the maintainer&#x27;s release signing key. A differently signed build cannot update the official APK in place; use a test device or emulator to avoid losing your saved app data.</p><p>Connected-device checks are optional and are documented in <code>android/README.md</code>. They make real network requests, stream audio and replace/clear the app&#x27;s queue. Run them on a suitable test phone with the owner&#x27;s permission, and respect its screen lock. State which checks actually ran and distinguish silent automated checks from listening tests.</p><p>For changes to the legacy Python/PWA route, follow the root README&#x27;s setup and maintainer checks and report the checks relevant to your change.</p><h3>Protect the existing experience</h3><p>For changes that affect them, check search and creator browsing, shared links and timestamps, saved episodes/progress, Explore, queue order and swipes, direct on-device streaming, and screen-off playback. Describe any checks you could not run. Live YT content and network conditions can change; do not claim a device test based only on unit tests.</p><p>Library saves are metadata and progress, not offline audio. Preserve accurate Android-only wording and avoid promises of guaranteed content access or an ad-free experience. Keep private recordings and credentials out of tests and commits.</p><h2>Open your pull request</h2><p>Commit only the files relevant to your change and push your branch to your fork:</p><pre><code>git push -u origin improve-search</code></pre><p>On GitHub, choose <strong>Compare &amp; pull request</strong>, with <code>ezzye/BlackYT:main</code> as the base. Include the problem, resulting behaviour, linked issue if any, checks performed and limitations. Add screenshots for interface changes using public or permissioned example content. Draft pull requests are welcome while work is unfinished. Maintainers review changes before inclusion; submission does not guarantee acceptance or a release date.</p><h2>Licences, assets and respectful collaboration</h2><p>The native Android component in <code>android/</code> is <strong>GPL-3.0-or-later</strong>. Keep its licence headers, dependency notices and compatible licensing when proposing Android code. See <a href="https://github.com/ezzye/BlackYT/blob/main/android/LICENSE">android/LICENSE</a> and <a href="https://github.com/ezzye/BlackYT/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. The legacy PWA&#x27;s original code has no additional redistribution licence selected; contact the maintainer about permissions before reusing or distributing that component. Public visibility alone is not a licence.</p><p>Submit code, artwork, recordings or other material only when you have the necessary rights. Explain the source, licence and permission for new third-party assets. Keep signing files, keystores, passwords, local certificates, generated APKs and private device logs out of pull requests.</p><p>Be constructive and welcoming. Explain disagreements with evidence, respect different experience levels and make space for contributors who are learning.</p><p>Project contact: <strong>blackyt@streamit2.me</strong> · Unsigned Media Ltd.</p><footer><p>Updated 16 October 2026. This guide works offline. GitHub links and email need an internet connection. Save and attach the HTML file to share it; code and APKs are separate downloads.</p><button id="save">Save HTML</button><button id="share">Share file</button><p id="status" role="status"></p></footer></main><script>
-function pageFile(){return new File(['<!doctype html>\n'+document.documentElement.outerHTML],'BlackYT-contributing.html',{type:'text/html'})}function save(){const u=URL.createObjectURL(pageFile());const a=document.createElement('a');a.href=u;a.download='BlackYT-contributing.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}document.getElementById('save').onclick=save;document.getElementById('share').onclick=async()=>{const f=pageFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Contribute to BlackYT'});return}}catch(e){if(e.name==='AbortError')return}save();document.getElementById('status').textContent='Saved. Attach the HTML file to your chosen message.'};
-</script></body></html>
+git switch -c improve-search
+</code></pre>
+<ul>
+<li><code>android/app/src/main/</code> contains the app, player and Music Radar.</li>
+<li><code>android/app/src/test/</code> and <code>android/app/src/androidTest/</code> contain local and device tests.</li>
+<li><code>android/fastlane/</code> contains store text and images.</li>
+<li><code>docs/</code> and <code>android/docs/</code> contain guides, architecture and release evidence.</li>
+<li><code>website/</code> mirrors the public website. A commit alone does not deploy it.</li>
+<li><code>server.py</code>, <code>public/</code> and <code>phone/</code> belong to the <a href="https://github.com/ezzye/BlackYT/blob/main/docs/LEGACY-PHONE.md">retired prototype</a>.</li>
+</ul>
+<p>Use Java 17, Android SDK Platform 36, Build Tools 35.0.0 and the included Gradle wrapper. Set <code>ANDROID_HOME</code> to the SDK directory. Run the following from the repository root.</p>
+<pre><code class="language-sh">cd android
+./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:testReleaseUnitTest :app:lintRelease
+</code></pre>
+<p>Use <code>gradlew.bat</code> on Windows. The local checks need no phone or private release key. See <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/RELEASE.md">build and verification</a> for the unsigned release and exact source revision.</p>
+<h2>Testing on Android</h2>
+<p>Use a separate emulator or test device without a personal BRC library. A debug APK has a different signature from the official release. <strong>Do not uninstall a production app to make a test build fit.</strong></p>
+<p>From the Android project, <code>./gradlew :app:assembleDebugAndroidTest</code> builds the device tests. Read each test before running it. Some use real broadcaster or YouTube requests, stream audio, change connectivity, lock the display, alter local test data or require an existing fixture. Use a suitable dedicated device and test only the relevant flows. A full <code>./gradlew connectedDebugAndroidTest</code> run requires a prepared test environment.</p>
+<p>For affected behaviour, check search, shared links, favourites, schedule dates, track matching, Library progress, queue order, temporary audio and screen-off controls. Report what ran and what remains untested. A muted automated check cannot establish audible quality.</p>
+<h2>Open a pull request</h2>
+<p>Push your branch to your fork with <code>git push -u origin improve-search</code>. Choose <strong>Compare &amp; pull request</strong> with <code>ezzye/BlackYT:main</code> as the base. Explain the problem and resulting behaviour. Link related issues, list checks and limitations and add screenshots where useful. Keep them free of personal information.</p>
+<p>The Android component is <a href="https://github.com/ezzye/BlackYT/blob/main/android/LICENSE">GPL-3.0-or-later</a>. Preserve applicable headers, <a href="https://github.com/ezzye/BlackYT/blob/main/android/NOTICE">notices</a> and <a href="https://github.com/ezzye/BlackYT/blob/main/THIRD_PARTY_NOTICES.md">third-party credits</a>. The legacy prototype has separate licensing. Submit only code and assets you have the right to contribute. Keep signing files, private logs, credentials and generated APKs out of commits.</p>
+<p>Be constructive and welcome contributors at every level. A GitHub account is required to submit changes. Anyone can download the public app.</p>
+</main><footer><div class="wrap small">Blackbird Radio Club · Unsigned Media Ltd <a href="https://github.com/ezzye/BlackYT">GitHub</a><a href="https://blackyt.streamit2.me/#help">Help</a></div></footer>
+<script>(() => {
+  const fileName = 'BRC-Contributing.html'
+  const source = '<!DOCTYPE html>\n' + document.documentElement.outerHTML
+  const status = document.getElementById('file-status')
+  const save = document.getElementById('save')
+  const share = document.getElementById('share')
+  function download(message) {
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(new Blob([source], {type:'text/html;charset=utf-8'}))
+    link.href = url
+    link.download = fileName
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 60000)
+    status.textContent = message
+  }
+  save.addEventListener('click', () => download('Look in Downloads for BRC-Contributing.html. Open it in a browser to read offline.'))
+  share.addEventListener('click', async () => {
+    try {
+      const files = [new File([source], fileName, {type:'text/html'})]
+      if (!navigator.share || !navigator.canShare?.({files})) throw new Error('Use download')
+      await navigator.share({files, title:'Contributing to Blackbird Radio Club'})
+      status.textContent = 'Share sheet closed.'
+    } catch (problem) {
+      if (problem.name === 'AbortError') status.textContent = 'Sharing cancelled.'
+      else download('Attach BRC-Contributing.html from Downloads to your message.')
+    }
+  })
+})()</script></body></html>

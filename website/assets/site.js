@@ -25,7 +25,8 @@
 
   function openLinkedSection() {
     const target = document.getElementById(location.hash.slice(1))
-    if (target?.matches('details')) target.open = true
+    const panel = target?.closest('details')
+    if (panel) panel.open = true
   }
   window.addEventListener('hashchange', openLinkedSection)
   openLinkedSection()
@@ -95,48 +96,73 @@
   controls.hidden = false
   tour.querySelector('.tour-nav').hidden = false
 
+// The host may instrument HTML responses. These are the unmodified guide bytes.
+  const save = document.getElementById('saveGuide')
   const share = document.getElementById('shareGuide')
   const feedback = document.getElementById('share-status')
-  const download = document.querySelector('a[download="BlackYT-Android-Guide.html"]')
-  function saveGuide() {
-    download.click()
-    feedback.textContent = 'Look in Downloads for BlackYT-Android-Guide.html and attach that file to share the guide.'
+  const expected = '60a2356474cf2910bda0654389d4e16d30f66eae34162d7ebb8726847a6f5219'
+  let article
+  async function loadGuide() {
+    if (article) return article
+    const response = await fetch(save.href, {credentials:'omit',referrerPolicy:'no-referrer'})
+    if (!response.ok) throw new Error('Download failed')
+    const data = await response.arrayBuffer()
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
+    const value = Array.from(hash, b => b.toString(16).padStart(2,'0')).join('')
+    if (value !== expected) throw new Error('Checksum failed')
+    article = new File([data], save.download, {type:'text/html'})
+    return article
   }
-  share.addEventListener('click', async () => {
-    if (!navigator.canShare || !navigator.share || !window.File) {
-      saveGuide()
-      return
-    }
+  function download(file) {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(file)
+    link.download = save.download
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href),60000)
+  }
+  let busy = false
+  async function sendGuide(sharing) {
+    if (busy) return
+    busy = true
     share.disabled = true
-    feedback.textContent = 'Preparing the guide…'
+    feedback.textContent = 'Checking the guide…'
     try {
-      const makeGuide = data => new File([data], download.download, {type: 'text/html'})
-      if (!navigator.canShare({files: [makeGuide('<!doctype html>')]})) {
-        saveGuide()
-        return
+      const file = await loadGuide()
+      if (sharing) {
+        const files = [file]
+        try {
+          if (navigator.share && navigator.canShare?.({files})) {
+            await navigator.share({files, title:'Blackbird Radio Club · Android guide'})
+            feedback.textContent = 'Share sheet closed.'
+            return
+          }
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            feedback.textContent = 'Sharing cancelled.'
+            return
+          }
+        }
       }
-      // The release asset is an attachment. GitHub's tag also offers the exact file with CORS.
-      const response = await fetch('https://raw.githubusercontent.com/ezzye/BlackYT/v0.8.0/website/BlackYT-Android-Guide.html', {
-        credentials: 'omit', referrerPolicy: 'no-referrer'
-      })
-      if (!response.ok) throw new Error('Guide unavailable')
-      const html = await response.arrayBuffer()
-      const hash = await crypto.subtle.digest('SHA-256', html)
-      const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('')
-      if (digest !== 'da5e0c3075e879ca47bef0705bbc2bdb8055ef21a9ad8a0b0893e7bcbc19b56c') throw new Error('Guide mismatch')
-      const files = [makeGuide(html)]
-      if (!navigator.canShare({files})) {
-        saveGuide()
-        return
-      }
-      await navigator.share({files, title:'BlackYT for Android'})
-      feedback.textContent = 'Share sheet closed.'
-    } catch (error) {
-      if (error.name === 'AbortError') feedback.textContent = 'Sharing cancelled.'
-      else saveGuide()
+      download(file)
+      feedback.textContent = sharing
+        ? 'Attach BRC-Android-Guide.html from Downloads to your message.'
+        : 'Look for BRC-Android-Guide.html in Downloads. Open it in a browser to read offline.'
+    } catch {
+      feedback.textContent = 'We couldn’t check this copy. No file was saved. Try again or open the illustrated guide above.'
     } finally {
+      busy = false
       share.disabled = false
     }
-  })
-  share.hidden = false
+  }
+  if (window.crypto?.subtle && window.File && window.fetch) {
+    save.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
+      event.preventDefault()
+      sendGuide(false)
+    })
+    share.addEventListener('click', () => sendGuide(true))
+    share.hidden = false
+  }
 })()

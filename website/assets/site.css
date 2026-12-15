@@ -1,4 +1,4 @@
-/* BlackYT • public Android site */
+/* BRC • public Android site */
 :root {
   color-scheme: dark;
   --ink: #0e1713;
@@ -46,12 +46,12 @@ b, strong { font-weight: 650; }
 .light .label { color: var(--forest); }
 .intro { font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.52; margin-top: 1.4rem; }
 .actions { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; }
-.button, .github, .mobile-install { display: inline-flex; align-items: center; gap: .65rem; min-height: 3.5rem; padding: .95rem 1.54rem; line-height: 1.2; text-align: center; justify-content: center; font-size: 1rem; font-weight: 650; border-radius: 3rem; text-decoration: none; border: 1px solid transparent; transition: background .18s, color .18s, border-color .18s; }
+.button, .source-link, .mobile-install { display: inline-flex; align-items: center; gap: .65rem; min-height: 3.5rem; padding: .95rem 1.54rem; line-height: 1.2; text-align: center; justify-content: center; font-size: 1rem; font-weight: 650; border-radius: 3rem; text-decoration: none; border: 1px solid transparent; transition: background .18s, color .18s, border-color .18s; }
 .button svg { flex-shrink: 0; }
 .primary, .mobile-install { color: var(--ink); background: var(--lime); }
 .primary:hover, .mobile-install:hover { color: var(--ink); background: #dbff9a; }
-.secondary, .github { color: var(--chalk); border-color: #657267; }
-.secondary:hover, .github:hover { border-color: var(--lime); }
+.secondary, .source-link { color: var(--chalk); border-color: #657267; }
+.secondary:hover, .source-link:hover { border-color: var(--lime); }
 .text-button, .line-link { font-size: 1rem; font-weight: 580; text-underline-offset: .28rem; text-decoration-line: underline; text-decoration-thickness: 1px; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .compact { min-height: 3rem; font-size: .9875rem; padding: .75rem 1.25rem; }
 .site-head { position: sticky; top: 0; z-index: 15; background: var(--ink); border-bottom: 1px solid #fff2; }
@@ -62,10 +62,10 @@ b, strong { font-weight: 650; }
 .brand img { width: 2.95rem; }
 nav { gap: clamp(1.2rem, 2.5vw, 2.3rem); }
 nav a { text-decoration: none; color: #e3e8df; min-height: 2.75rem; display: inline-flex; align-items: center; font-size: .97rem; font-weight: 500; }
-.github { min-height: 2.75rem; padding: .58rem 1.08rem; gap: .5rem; font-size: .95rem; }
+.source-link { min-height: 2.75rem; padding: .58rem 1.08rem; gap: .5rem; font-size: .95rem; }
 .menu, .mobile-install { display: none; }
 
-/* The first screen pairs the actual Radar tab with the BlackYT songbird. */
+/* The first screen pairs the actual Radar tab with the BRC songbird. */
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse 52% 83% at 78% 43%, #244124 0%, #132419 49%, transparent 100%); }
 .hero-inner { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; padding: clamp(2rem, 3.5vw, 3.375rem) 0; }
@@ -204,7 +204,7 @@ footer a { color: #ecf4e9; }
 @media (max-width: 58rem) {
   .site-head:has(.nav:not(.enabled)) { position: relative; }
   .nav { flex-wrap: wrap; padding: .55rem 0; min-height: 4.35rem; }
-  .github { display:none; }
+  .source-link { display:none; }
   .mobile-install { display: inline-flex; margin-left: auto; min-height: 2.65rem; padding: .6rem 1.35rem; }
   .menu:not([hidden]) { display: inline-flex; justify-content: center; flex-direction: column; gap: 6px; width: 2.75rem; height: 2.75rem; }
   .menu span { width: 22px; height: 2px; background: var(--chalk); transition: transform .2s; }
@@ -339,3 +339,86 @@ footer a { color: #ecf4e9; }
   .tour-controls button[aria-pressed=true] { outline: 3px solid Highlight; }
   .button { border-color:ButtonText; }
 }
+
+/* BRC release, file checks and optional catalogue. */
+.brand { color:var(--chalk); font-weight:820; letter-spacing:-.045em; }
+.brand .initials { color:var(--lime); }
+.brand .full { font-size:.95rem; letter-spacing:-.02em; font-weight:620; padding-left:.82rem; margin-left:.25rem; line-height:1.15; border-left:1px solid #526657; }
+.source-link svg { flex-shrink:0; }
+.hero-label { flex-wrap:wrap; }
+.hero-label svg { flex-shrink:0; }
+.hero .download-note { margin-top:1rem; }
+.hero .download-help { margin-top:.32rem; line-height:1.55; }
+.hero .download-help a { color:#e2eedd; }
+.hero .lead { max-width:30rem; }
+.install-grid { align-items:start; }
+.install-grid > *, .checks > *, .updates-block > * { min-width:0; }
+.install-grid .get-app a:not(.button), .install-grid .how a, .checks a, .updates-block a:not(.button), .file-guide p a { color:var(--lime); }
+.install-grid a:not(.button):hover { color:var(--chalk); }
+.upgrade, .checks p:not(.label), .updates-block p:not(.label), .technical p, .technical dd { color:#cad5ca; font-size:1.025rem; }
+.upgrade { margin-top:1.3rem; max-width:27rem; }
+.upgrade strong { color:var(--chalk); }
+.qr a { max-width:100%; }
+.qr p { max-width:18rem; }
+.qr img { width:10.6rem; image-rendering:pixelated; padding:0; }
+#fdroid-qr img { width:11.9rem; }
+.checks, .updates-block { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:2.6rem 9%; padding-top:clamp(2.7rem,5vw,4.5rem); border-top:1px solid #425347; margin-top:.85rem; }
+.checks h2, .updates-block h2 { font-size:clamp(2.9rem,4.45vw,4.3rem); }
+.checks .test-result:not(.label) { font:italic clamp(1.65rem,2.6vw,2.15rem)/1.23 var(--serif); letter-spacing:-.03em; margin-top:2rem; color:var(--lime); }
+.checks .scope:not(.label) { max-width:26rem; font-size:1rem; }
+.checks .warning { border-left:3px solid #f2c282; padding-left:1.12rem; }
+.checks .warning b { color:#ffdaa6; }
+.checks .references:not(.label) { font-size:.95rem; }
+.references span { margin:0 .35rem; }
+.checks h3+p, .updates-block h3+p, .updates-block h2+p { margin-top:1.15rem; }
+.checks p+h3 { margin-top:2.15rem; }
+.updates-block .qr { margin:1.6rem 0; }
+.feed-links { margin-top:1.15rem; display:flex; gap:.9rem 1.25rem; flex-wrap:wrap; align-items:center; margin-bottom:1.35rem; }
+.feed-links a { min-height:2.75rem; display:inline-flex; align-items:center; }
+.scan-example, .technical { margin-top:1.6rem; border-color:#526657; border-top:1px solid #526657; }
+.scan-example figure { margin:0 0 1rem; max-width:20rem; }
+.scan-example figure img { border-radius:1rem; width:min(100%,15rem); }
+.scan-example figure figcaption { color:var(--muted); }
+.technical summary { color:var(--lime); font-size:1.02rem; }
+.technical summary:hover { color:var(--chalk); }
+.technical dl, .technical dt { margin:1rem 0 .25rem; }
+.technical dd { margin:0; }
+.technical code { display:block; overflow-wrap:anywhere; white-space:normal; margin:.55rem 0 1.12rem; padding:.6rem .75rem; font-size:.96rem; line-height:1.55; color:var(--chalk); background:#1d2b21; border-radius:.45rem; user-select:all; }
+.install .file-guide { margin-top:0; padding-top:2.6rem; }
+.legacy-note { padding-left:1rem; border-left:3px solid #416640; }
+#help h2+p { color:#35453c; }
+#help summary { padding-right:2.4rem; }
+@media(max-width:74rem){.brand .full{display:none}.qr img{width:9.75rem}.checks,.updates-block{column-gap:6%}}
+@media(max-width:58rem){.checks,.updates-block{column-gap:5%;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.brand .full{display:inline}.hero-label{gap:.5rem;font-size:.82rem;letter-spacing:.09em}}
+@media(max-width:47rem){
+ .checks,.updates-block{grid-template-columns:100%;gap:1.65rem;margin-top:0}
+ .hero-label{font-size:.86rem;gap:.55rem;letter-spacing:.105em}
+ .hero .download-note{margin-top:.7rem}
+ .hero .download-help{margin-top:.25rem}
+ .checks .test-result:not(.label){margin-top:1.45rem}
+ .technical,.scan-example{margin-top:1rem}
+ .nav.enabled nav { max-height:calc(100dvh - 4.3rem); overflow:auto; }
+}
+@media(max-width:34rem){
+ .brand .full{display:none}
+ .hero-label{font-size:.81rem;gap:.45rem;letter-spacing:.095em}
+ .hero-label svg{width:1.18rem}
+ .version{padding-left:.55rem;font-size:.82rem}
+ .hero .lead{margin-top:1.1rem}
+ .hero .download-note,.release-info{font-size:.9rem}
+ .install .download-note span{margin-inline:.07rem}
+ .file-buttons{gap:.55rem 1rem}
+}
+@media(max-width:22rem){
+ .hero-label{font-size:.77rem;letter-spacing:.055em}
+ .hero-label svg{display:none}
+ .hero .download-note,.release-info,.install .download-note{font-size:.87rem}
+ .get-app .primary{padding-inline:.78rem}
+}
+
+.quick-safety { font-size:1rem; color:#c8d4c8; max-width:27rem; }
+.checks .check-label, .check-label { font:650 .96rem/1.4 var(--sans,Arial,sans-serif); color:#dae3d4; letter-spacing:0; margin-top:2.1rem; }
+.checks .test-result:not(.label) { margin-top:.48rem; }
+.checks .browser-result:not(.label), .quick-safety strong { color:#ffdaa6; }
+.check-heading .scan-example { margin-top:1.1rem; }
+@media(max-width:47rem){.checks .check-label{margin-top:1.6rem}}

@@ -4,55 +4,93 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1713">
-  <title>BlackYT for Android | Music Radar, radio shows and playlists</title>
-  <meta name="description" content="Discover radio shows, see BBC and NTS tracklists, and save the tracks you like to a BlackYT playlist. Download the free Android app from GitHub.">
+  <title>Blackbird Radio Club (BRC) | Music Radar for Android</title>
+  <meta name="description" content="Find radio shows, explore BBC and NTS tracklists and save songs to a playlist. Download Blackbird Radio Club, a free, open-source Android app by Unsigned Media.">
+  <meta name="application-name" content="Blackbird Radio Club">
+  <meta name="author" content="Unsigned Media Ltd">
   <link rel="canonical" href="https://blackyt.streamit2.me/">
   <meta property="og:url" content="https://blackyt.streamit2.me/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BlackYT Music Radar | From radio to your playlist">
-  <meta property="og:description" content="Follow radio shows and save tracks to playlists. See the Android app in action and get the latest release from GitHub.">
-  <meta property="og:image" content="https://blackyt.streamit2.me/assets/blackyt-mascot-v1.png">
-  <meta property="og:image:alt" content="The BlackYT songbird wearing headphones">
-  <link rel="icon" href="assets/radar/guide-mascot.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Blackbird Radio Club">
+  <meta property="og:title" content="Blackbird Radio Club (BRC) | From radio to your playlist">
+  <meta property="og:description" content="Try Music Radar, find a show and save a song. Get BRC for Android from Unsigned Media Apps.">
+  <meta property="og:image" content="https://blackyt.streamit2.me/assets/brc-bird.png">
+  <meta property="og:image:alt" content="The Blackbird Radio Club songbird wearing headphones">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Blackbird Radio Club (BRC) | Music Radar for Android">
+  <meta name="twitter:description" content="Find radio shows and bring the tracks you love into your playlists. Free and open source.">
+  <meta name="twitter:image" content="https://blackyt.streamit2.me/assets/brc-bird.png">
+  <meta name="twitter:image:alt" content="The BRC blackbird wearing headphones">
+  <link rel="icon" href="assets/brc-bird.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brc-bird.png">
+  <link rel="stylesheet" href="assets/site.css?v=4ca83a4761">
+  <script src="assets/site.js?v=57724eaf82" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Blackbird Radio Club",
+    "alternateName": "BRC",
+    "url": "https://blackyt.streamit2.me/",
+    "image": "https://blackyt.streamit2.me/assets/brc-bird.png",
+    "screenshot": "https://blackyt.streamit2.me/assets/radar/home.png",
+    "description": "Explore radio schedules and tracklists in Music Radar. Save recording links to your Android playlists.",
+    "operatingSystem": "Android 8.0 or later",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "0.8.1",
+    "dateModified": "2026-12-14",
+    "fileSize": "7.26 MB",
+    "isAccessibleForFree": true,
+    "author": {"@type": "Organization", "name": "Unsigned Media Ltd"},
+    "publisher": {"@type": "Organization", "name": "Unsigned Media Ltd"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "url": "https://apps.streamit2.me/blackbird-radio-club/"},
+    "downloadUrl": "https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk",
+    "installUrl": "https://blackyt.streamit2.me/#install",
+    "releaseNotes": "https://apps.streamit2.me/blackbird-radio-club/#about",
+    "license": "https://apps.streamit2.me/source/GPL-3.0.txt",
+    "softwareHelp": "https://blackyt.streamit2.me/BRC-Android-Guide.html"
+  }
+  </script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="BlackYT home"><img src="assets/radar/guide-mascot.png" alt="" width="52" height="52">BlackYT</a>
+    <a class="brand" href="#top" aria-label="Blackbird Radio Club (BRC) home"><img src="assets/brc-bird.png" alt="" width="52" height="52"><span class="initials">BRC</span><span class="full">Blackbird<br>Radio Club</span></a>
     <a class="mobile-install" href="#install">Install</a>
     <button type="button" class="menu" aria-controls="links" aria-expanded="false" aria-label="Open menu" hidden><span></span><span></span></button>
     <nav id="links" aria-label="Main">
       <a href="#radar">Music Radar</a>
-      <a href="#install">How to install</a>
-      <a href="#use">Using BlackYT</a>
+      <a href="#install">Install &amp; update</a>
+      <a href="#use">Using BRC</a>
+      <a href="#safety">Play Protect</a>
       <a href="#watch">Watch</a>
       <a href="#help">Help</a>
     </nav>
-    <a class="github" href="https://github.com/ezzye/BlackYT" aria-label="BlackYT on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.57.1.78-.25.78-.55v-2.15c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.41-1.25.74-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.16c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg> GitHub</a>
+    <a class="source-link" href="https://apps.streamit2.me/source/" aria-label="BRC source code"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>Source code</a>
   </div>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="headline">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="label hero-label"><svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="2.4" fill="currentColor"/><path d="M22 10a8.5 8.5 0 0 1 0 12M10 10a8.5 8.5 0 0 0 0 12M25 5a14 14 0 0 1 0 22M7 5a14 14 0 0 0 0 22"/></svg> Music Radar <span class="version">v0.8.0</span></p>
+        <p class="label hero-label"><svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="2.4" fill="currentColor"/><path d="M22 10a8.5 8.5 0 0 1 0 12M10 10a8.5 8.5 0 0 0 0 12M25 5a14 14 0 0 1 0 22M7 5a14 14 0 0 0 0 22"/></svg> Blackbird Radio Club <span class="version">v0.8.1</span></p>
         <h1 id="headline">From radio to<br><em>your playlist.</em></h1>
-        <p class="lead">Find a radio show, browse the tracklist and save the songs you love. BlackYT looks up each recording for you.</p>
+        <p class="lead">Heard a song on the radio? Find the show in BRC’s Music Radar, browse the tracklist and save the songs you love.</p>
         <div class="actions">
-          <a class="button primary" data-apk href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk"><svg aria-hidden="true" viewBox="0 0 28 23" width="25" height="21" fill="currentColor"><path d="M1.5 20.2a12.5 12.5 0 0 1 6.4-10.8L5.7 5.5a.8.8 0 1 1 1.4-.8l2.3 4.1a13.6 13.6 0 0 1 9.2 0l2.3-4.1a.8.8 0 0 1 1.4.8l-2.2 3.9a12.5 12.5 0 0 1 6.4 10.8H1.5Z"/><g fill="var(--ink)"><circle cx="8.4" cy="14.8" r="1.35"/><circle cx="19.6" cy="14.8" r="1.35"/></g></svg>Download for Android</a>
-          <a class="button secondary" href="#radar">See how it works</a>
+          <a class="button primary" data-apk href="https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk"><svg aria-hidden="true" viewBox="0 0 28 23" width="25" height="21" fill="currentColor"><path d="M1.5 20.2a12.5 12.5 0 0 1 6.4-10.8L5.7 5.5a.8.8 0 1 1 1.4-.8l2.3 4.1a13.6 13.6 0 0 1 9.2 0l2.3-4.1a.8.8 0 0 1 1.4.8l-2.2 3.9a12.5 12.5 0 0 1 6.4 10.8H1.5Z"/><g fill="var(--ink)"><circle cx="8.4" cy="14.8" r="1.35"/><circle cx="19.6" cy="14.8" r="1.35"/></g></svg>Download for Android</a>
+          <a class="button secondary" href="#radar">Tour Music Radar</a>
         </div>
-        <p class="download-note">Free on <a href="https://github.com/ezzye/BlackYT/releases/latest">GitHub</a> <span>·</span> Android 8.0+ <span>·</span> <a href="#install">Install help</a></p>
+        <p class="download-note">Free · <a href="https://apps.streamit2.me/source/">Open source</a> · 7.26 MB · Android 8.0+</p>
+        <p class="download-note download-help"><a href="#install">Install or update</a> <span>·</span> <a href="#safety">Chrome &amp; Play Protect</a></p>
       </div>
       <div class="hero-art">
         <img class="dial" width="760" height="760" src="assets/radar/dial.svg" alt="">
         <div class="device hero-phone">
-          <img width="1080" height="2404" fetchpriority="high" src="assets/radar/home.png" alt="BlackYT Music Radar on Android, showing Rinse FM, NTS and Worldwide FM with live and catch-up links">
+          <img width="1080" height="2424" fetchpriority="high" src="assets/radar/home.png?v=80" alt="BRC Music Radar shows Rinse FM, NTS and Worldwide FM with live and catch-up options.">
         </div>
-        <img class="bird" src="assets/radar/guide-mascot.png" width="400" height="400" alt="">
+        <img class="bird" src="assets/brc-bird.png" width="400" height="400" alt="">
       </div>
     </div>
     <div class="wrap stations">
@@ -71,7 +109,7 @@
       <div class="tour-intro">
         <p class="label">Inside Music Radar</p>
         <h2 id="tour-title">Try a show on <em>1Xtra.</em></h2>
-        <p>Follow a track from DJ Target’s show to a BlackYT playlist. Choose a step to see the Android screen.</p>
+        <p>Follow a song from DJ Target’s show to a BRC playlist. Choose a step to see the Android screen.</p>
       </div>
       <div class="tour-controls" role="group" aria-label="Explore the steps" hidden>
         <button type="button" data-step="0" aria-pressed="true" aria-controls="example-0" aria-label="Station, Find 1Xtra"><span>Station</span></button>
@@ -82,33 +120,33 @@
       </div>
       <div class="tour-body" id="example" aria-live="polite" aria-atomic="true">
         <div class="tour-panel" id="example-0">
-          <div class="tour-explain"><h3>Find 1Xtra</h3><p>Tap <b>Radar</b>, then <b>Find shows</b>. Search for <b>1Xtra</b> and choose <b>BBC Radio 1Xtra</b>. There’s no need to copy a link.</p></div>
+          <div class="tour-explain"><h3>Find 1Xtra</h3><p>Tap <b>Radar</b>, then <b>Find shows</b>. Choose <b>BBC Radio 1Xtra</b> under BBC schedules. If you don’t see it, type <b>1Xtra</b> in the search box.</p></div>
           <figure class="tour-visual">
-            <div class="device"><img src="assets/radar/find-shows.png" alt="The Find shows screen lists BBC Radio 1Xtra and other stations." width="1080" height="2404" loading="lazy"></div>
+            <div class="device"><img src="assets/radar/find-shows.png?v=80" alt="Find shows lists BBC Radio 1Xtra first, above BBC Radio 6 Music and Radio 1." width="1080" height="2424" loading="lazy"></div>
           </figure>
         </div>
         <div class="tour-panel" id="example-1">
-          <div class="tour-explain"><h3>Star DJ Target</h3><p>Tap <b>7 days</b> and search for <b>DJ Target</b>. Tap the star to keep the show in <b>Favourites</b>. Schedules use UK time.</p></div>
+          <div class="tour-explain"><h3>Star DJ Target</h3><p>Choose <b>7 days</b> and search for <b>DJ Target</b>. Tap the star next to the show. You can now open it from <b>Favourites</b>. The schedule uses UK time.</p></div>
           <figure class="tour-visual">
-            <div class="device"><img src="assets/radar/radar-xtra-starred.png" alt="DJ Target starred in a week of BBC Radio 1Xtra listings." width="1080" height="2404" loading="lazy"></div>
+            <div class="device"><img src="assets/radar/radar-xtra-starred.png?v=80" alt="A filled star marks DJ Target in the weekly 1Xtra schedule." width="1080" height="2424" loading="lazy"></div>
           </figure>
         </div>
         <div class="tour-panel" id="example-2">
-          <div class="tour-explain"><h3>Choose an episode</h3><p>Tap the show name and open an episode with credits. We chose <b>Double Embargo!</b> from 10 December 2026. The list changes as new shows air.</p></div>
+          <div class="tour-explain"><h3>Choose an episode</h3><p>Tap the show name. Find <b>Double Embargo!</b> from <b>10 December 2026</b> and tap <b>Tracks</b>. The newest episodes move to the top as the week goes on.</p></div>
           <figure class="tour-visual">
-            <div class="device"><img src="assets/radar/episodes.png" alt="DJ Target’s episode list with Double Embargo! at the top." width="1080" height="2404" loading="lazy"></div>
+            <div class="device"><img src="assets/radar/episodes.png?v=80" alt="DJ Target’s episode list includes Double Embargo! on 10 December." width="1080" height="2424" loading="lazy"></div>
           </figure>
         </div>
         <div class="tour-panel" id="example-3">
-          <div class="tour-explain"><h3>Pick a track</h3><p>In this episode, we picked <b>Aloe Vera (feat. Asake)</b> by Skepta. Tap <b>＋ Playlist</b> and BlackYT searches YouTube Music for that artist and title.</p></div>
+          <div class="tour-explain"><h3>Pick a track</h3><p>We heard <b>Aloe Vera (feat. Asake)</b> by Skepta at 6:35. Tap <b>＋ Playlist</b> beside the title. BRC uses the artist and title to look for a recording on YouTube Music.</p></div>
           <figure class="tour-visual">
-            <div class="device"><img src="assets/radar/radar-tracklist.png" alt="Aloe Vera by Skepta is the third of 27 tracks, with a Playlist button." width="1080" height="2404" loading="lazy"></div>
+            <div class="device"><img src="assets/radar/radar-tracklist.png?v=80" alt="Aloe Vera by Skepta is third in a list of 27 tracks. Each row has a Playlist button and a bookmark." width="1080" height="2424" loading="lazy"></div>
           </figure>
         </div>
         <div class="tour-panel" id="example-4">
-          <div class="tour-explain"><h3>Choose the recording</h3><p>Check the artist, version and duration. Tap <b>＋ Add</b> next to a playlist or make a new one. You’ll find the recording in <b>Library</b>.</p></div>
+          <div class="tour-explain"><h3>Choose the recording</h3><p>Check the artist, mix and length. Tap <b>＋ Add</b> beside a playlist, or select <b>＋ New playlist</b>, give it a name and tap <b>Create and add</b>. Open <b>Library</b> to find the track.</p></div>
           <figure class="tour-visual">
-            <div class="device"><img src="assets/radar/radar-picker.png" alt="The matching Skepta recording with Add beside a playlist called 1Xtra finds." width="1080" height="2404" loading="lazy"></div>
+            <div class="device"><img src="assets/radar/radar-picker.png?v=80" alt="BRC offers a 2 minute 52 second recording by Skepta and a New playlist button." width="1080" height="2424" loading="lazy"></div>
           </figure>
         </div>
       </div>
@@ -116,11 +154,11 @@
         <button type="button" class="button compact" id="advance">See the show</button>
         <button type="button" class="text-button" id="enlarge" aria-haspopup="dialog">Enlarge screen</button>
       </div>
-      <p class="tour-note">These are examples from the Android app. The BBC and NTS supply credits for some episodes. If the right mix is missing, bookmark the track in <b>Saved finds</b> for later.</p>
+      <p class="tour-note">We tried this on BRC 0.8.1. BBC and NTS credits vary by episode. For another mix, try <b>Other recordings</b> when available, or bookmark the track in <b>Saved finds</b>.</p>
     </div>
     <dialog id="zoom" aria-labelledby="zoom-title">
       <div class="zoom-bar"><strong id="zoom-title">Music Radar</strong><form method="dialog"><button class="text-button">Close</button></form></div>
-      <img id="zoom-image" alt="" width="1080" height="2404">
+      <img id="zoom-image" alt="" width="1080" height="2424">
     </dialog>
   </section>
 
@@ -128,9 +166,9 @@
     <div class="wrap more-inner">
       <div><p class="label">Your stations</p><h2 id="stations-title">Make it <em>yours.</em></h2></div>
       <div class="more-text">
-        <p>Open <b>Find stations</b> to browse 71 BBC services or search online by name or genre. Try “UK garage”. Use <b>＋ Add</b> to enter your own station or show, and star the ones you come back to.</p>
-        <p><b>Live</b> and <b>Catch-up</b> open the broadcaster’s player. If there’s no tracklist, you can mark a moment in the show and come back to it later.</p>
-        <a href="https://github.com/ezzye/BlackYT/blob/main/android/README.md#music-radar">Read the Music Radar guide</a>
+        <p>Choose <b>Find stations</b> to search online by name or genre. Try “UK garage”. Under <b>Find shows</b>, we found 71 BBC schedules. Use <b>＋ Add</b> to enter a station or show and star your favourites.</p>
+        <p>For a longer list, tap the list icon beside <b>Find shows</b> to switch to compact rows. <b>Live</b> and <b>Catch-up</b> open the broadcaster’s own player. BRC doesn’t rebroadcast the programme.</p>
+        <a href="BRC-Android-Guide.html#radar">See the illustrated Music Radar guide</a>
       </div>
     </div>
   </section>
@@ -138,67 +176,138 @@
   <section id="install" class="install" aria-labelledby="install-title">
     <div class="wrap install-grid">
       <div class="get-app">
-        <p class="label">BlackYT for Android</p>
-        <h2 id="install-title">Get the <em>app.</em></h2>
-        <p class="intro">Download the latest signed APK directly from GitHub. You only need an Android phone or tablet and an internet connection.</p>
-        <a class="button primary" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk" data-apk><svg aria-hidden="true" viewBox="0 0 28 23" width="25" height="21" fill="currentColor"><path d="M1.5 20.2a12.5 12.5 0 0 1 6.4-10.8L5.7 5.5a.8.8 0 1 1 1.4-.8l2.3 4.1a13.6 13.6 0 0 1 9.2 0l2.3-4.1a.8.8 0 0 1 1.4.8l-2.2 3.9a12.5 12.5 0 0 1 6.4 10.8H1.5Z"/><g fill="var(--ink)"><circle cx="8.4" cy="14.8" r="1.35"/><circle cx="19.6" cy="14.8" r="1.35"/></g></svg>Download BlackYT.apk</a>
-        <p class="download-note">Android 8.0 or newer <span>·</span> No GitHub account needed</p>
-        <div class="qr">
-          <a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md" aria-label="Open the GitHub installation guide"><img loading="lazy" src="assets/radar/install-qr.png" width="588" height="588" alt="QR code to open the BlackYT installation guide on GitHub"></a>
-          <div><strong>On a computer?</strong><p>Scan with your phone’s camera to open the <a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">installation guide</a> on GitHub.</p></div>
-        </div>
-        <p class="release-info"><a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">Illustrated guide</a> <span>·</span> <a href="https://github.com/ezzye/BlackYT/releases/latest">Release notes</a> <span>·</span> <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/RELEASE.md#check-the-apk">Verify APK</a></p>
+        <p class="label">Blackbird Radio Club · Android</p>
+        <h2 id="install-title">Get <em>BRC.</em></h2>
+        <p class="intro">Download the signed app directly from <a href="https://apps.streamit2.me/blackbird-radio-club/">Unsigned Media Apps</a>. No account or computer needed.</p>
+        <a class="button primary" href="https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk" data-apk><svg aria-hidden="true" viewBox="0 0 28 23" width="25" height="21" fill="currentColor"><path d="M1.5 20.2a12.5 12.5 0 0 1 6.4-10.8L5.7 5.5a.8.8 0 1 1 1.4-.8l2.3 4.1a13.6 13.6 0 0 1 9.2 0l2.3-4.1a.8.8 0 0 1 1.4.8l-2.2 3.9a12.5 12.5 0 0 1 6.4 10.8H1.5Z"/><g fill="var(--ink)"><circle cx="8.4" cy="14.8" r="1.35"/><circle cx="19.6" cy="14.8" r="1.35"/></g></svg>Download BRC for Android</a>
+        <p class="download-note">v0.8.1 · Build 80 <span>·</span> 7.26 MB <span>·</span> Android 8.0+</p>
+        <p class="upgrade"><strong>BlackYT is now Blackbird Radio Club (BRC).</strong> Keep your current app installed and choose <b>Update</b> to keep your library.</p>
+        <p class="release-info"><a href="https://apps.streamit2.me/blackbird-radio-club/#about">Release notes</a> <span>·</span> <a href="#verify">Verify APK</a> <span>·</span> <a href="#updates">F-Droid updates</a></p>
+        <p class="quick-safety"><strong>“File might be harmful”?</strong> Cancel the download. <a href="#safety">See the Chrome warning and our separate Play Protect scan</a>.</p>
+        <div class="qr" id="install-qr">
+  <a href="https://blackyt.streamit2.me/#install" aria-label="Open the BRC installation page"><img loading="lazy" src="assets/radar/install-qr.png?v=80" width="444" height="444" alt="QR code for the BRC installation page"></a>
+  <div><strong>On a computer?</strong><p>Scan with your Android camera to open <a href="https://blackyt.streamit2.me/#install">this install page</a> on your phone.</p></div>
+</div>
+        <details class="technical" id="verify">
+  <summary>Check the file and signing certificate</summary>
+  <p>Unsigned Media Ltd signed the Android app. BRC keeps the same Android identity and signing key so it can update your existing copy. The store’s download address uses that ID. Your browser normally saves the file under the new name.</p>
+  <dl>
+    <dt>Version and package</dt><dd>0.8.1 · Build 80 · Android 8.0+<code>uk.blackyt.app</code></dd>
+    <dt>APK file · 7,261,741 bytes</dt><dd><code>Blackbird-Radio-Club-0.8.1.apk</code></dd>
+    <dt>File on the update server</dt><dd><code>uk.blackyt.app_80.apk</code></dd>
+    <dt>APK SHA-256</dt><dd><code id="hash">355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3</code></dd>
+    <dt>Signing certificate SHA-256</dt><dd><code id="cert">6a475af54a417cdcf425f38bd599227d29b6cd8d4e31ddc1346fe00d475bacf8</code></dd>
+  </dl>
+  <p>Compare the file’s SHA-256 with the <a href="https://apps.streamit2.me/blackbird-radio-club/#verify">published checksum</a>. On a Mac, run <code>shasum -a 256 Blackbird-Radio-Club-0.8.1.apk</code> in the download folder. Developers can check the certificate with Android’s <code>apksigner verify --print-certs Blackbird-Radio-Club-0.8.1.apk</code></p>
+  <p>If a value differs, stop. The certificate identifies the signer and the checksum identifies the file. Neither guarantees safety.</p>
+  <p><a href="https://apps.streamit2.me/source/">Review the v0.8.1 source and build instructions</a> or see the <a href="https://apps.streamit2.me/source/reproducible-0.8.1.json">reproducible build result</a>. The source ZIP is for developers. Install the APK on your phone.</p>
+</details>
       </div>
       <div class="how">
         <h3>Install on your phone</h3>
         <ol class="install-steps">
-          <li><h4>Open the download</h4><p>Wait for <b>BlackYT.apk</b> to finish downloading. Tap <b>Open</b>, or find it in your browser’s Downloads or the Files app. On GitHub, the APK is under <b>Assets</b>. The ZIP and tar.gz files are source code.</p></li>
-          <li><h4>Check the source</h4><p>If prompted, tap <b>Settings</b> and check which app opened the file. It might be Chrome, Files or Download Manager. Only if you recognise it and trust the file, switch on <b>Allow from this source</b> for that app.</p></li>
-          <li><h4>Choose Install or Update</h4><p>Check the name says <b>BlackYT</b>. For a first copy, tap <b>Install</b>. Already have BlackYT? Choose <b>Update</b> and keep the existing app installed to preserve your library. Open BlackYT and tap <b>Radar</b>.</p></li>
-          <li><h4>Turn the permission back off</h4><p>If you switched it on, search Settings for <b>Install unknown apps</b>. Choose the same source and turn the permission off again.</p></li>
-        </ol>
-        <details class="android-pics">
+  <li><h4>Open the APK in Downloads</h4><p>If Chrome warns you, <a href="#safety">cancel and check the message</a>. Otherwise look for <b>Blackbird-Radio-Club-0.8.1.apk</b> from <b>apps.streamit2.me</b>. Tap <b>Open</b> when the download finishes, or find it in Files under Downloads.</p></li>
+  <li><h4>Check which app opened it</h4><p>If Android asks, open <b>Settings</b>. Only use <b>Allow from this source</b> for the browser or file manager you recognise and trust. Keep <a href="#safety">Play Protect</a> on. Stop if a check fails or you see a harmful-app warning.</p></li>
+  <li><h4>Choose Install or Update</h4><p>Look for <b>Blackbird Radio Club</b>. Tap <b>Install</b> for a new copy. Already have the app under either name? Choose <b>Update</b> to keep your playlists, favourites and saved finds. If you expected an update and only see Install, stop and <a href="#help">contact us</a>.</p></li>
+  <li><h4>Switch temporary access off</h4><p>Search Android Settings for <b>Install unknown apps</b>. Choose the same app and turn <b>Allow from this source</b> off again, even if you cancelled. Open BRC and tap <b>Radar</b>.</p></li>
+</ol>
+        <details class="android-pics" id="prompts">
           <summary>See the Android prompts</summary>
           <div class="pair">
-            <figure><img width="1080" height="2400" loading="lazy" src="assets/radar/android-source-settings.png" alt="Android 16 showing Download Manager with Allow from this source off"><figcaption>Check the name of the app that opened the file.</figcaption></figure>
-            <figure><img width="1080" height="2400" loading="lazy" src="assets/radar/android-update-dialog.png" alt="Android offering to update an existing copy of BlackYT"><figcaption>Here Android offers Update. A new installation shows Install.</figcaption></figure>
+            <figure><img width="1080" height="2400" loading="lazy" src="assets/radar/android-source-settings.png" alt="Download Manager with Allow from this source off on Android 16"><figcaption>The app opening the file may be your browser, Files or Download Manager.</figcaption></figure>
+            <figure><img width="1080" height="2424" loading="lazy" src="assets/radar/android-update-dialog.png?v=80" alt="Android offering to update Blackbird Radio Club"><figcaption>Android offers Update for an existing copy. A first installation shows Install.</figcaption></figure>
           </div>
         </details>
-        <p class="safety"><strong>Keep Play Protect on.</strong> If a scan is offered, <a href="https://support.google.com/googleplay/answer/2812853">check what it sends to Google</a>. Accept the scan if you agree, or cancel. Stop if the app is flagged or installation is blocked. <a href="#help">Get help</a></p>
       </div>
-      <div class="file-guide">
-        <div><h3>Take the guide with you</h3><p>BlackYT v0.8.0 has a 7.26 MB installer. This illustrated guide covers installation, Music Radar and playback. It works offline.</p></div>
-        <div class="file-buttons"><a class="button secondary compact" href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT-Android-Guide.html" download="BlackYT-Android-Guide.html">Save HTML guide</a><button type="button" class="text-button" id="shareGuide" hidden>Share file</button></div>
+      <div class="checks" id="safety">
+  <div class="check-heading">
+    <p class="label">Before you install</p>
+    <h2 id="safety-title">Chrome &amp; <em>Play Protect</em></h2>
+    <h3 class="check-label">Chrome · before download</h3>
+    <p class="test-result browser-result">“File might be harmful”</p>
+    <p class="scope">Chrome showed this warning when we tapped Download on Android. We cancelled. This message appeared before the file downloaded, so it gives no Play Protect scan result.</p>
+    <details class="android-pics scan-example chrome-example">
+      <summary>See the Chrome warning</summary>
+      <figure><img width="1080" height="2424" loading="lazy" src="assets/radar/chrome-warning.png" alt="Chrome warns that Blackbird-Radio-Club-0.8.1.apk from apps.streamit2.me might be harmful."><figcaption>Chrome on Android 16, 14 December 2026. We chose Cancel.</figcaption></figure>
+    </details>
+    <h3 class="check-label">Play Protect · during installation</h3>
+    <p class="test-result">“This app looks safe”</p>
+    <p class="scope">In a separate test on 14 December 2026, Play Protect scanned the same signed BRC 0.8.1 file from our F-Droid repository on one Android 16 emulator. Your phone’s result may differ.</p>
+    <details class="android-pics scan-example protect-example">
+      <summary>See the Play Protect result</summary>
+      <figure><img width="1080" height="2424" loading="lazy" src="assets/radar/play-protect.png" alt="Google Play Protect shows This app looks safe for Blackbird Radio Club on the test device."><figcaption>Play Protect’s result applies to this test. It doesn’t guarantee safety or mean Google has approved BRC for its store.</figcaption></figure>
+    </details>
+  </div>
+  <div class="check-copy">
+    <h3>Keep Play Protect on</h3>
+    <p><b>If Chrome warns you, choose Cancel.</b> Check the <a href="https://apps.streamit2.me/blackbird-radio-club/">publisher’s listing</a> and <a href="#verify">file details</a>. Don’t bypass a block. <a href="https://support.google.com/chrome/answer/6261569?hl=en-GB">About Chrome download warnings</a></p>
+    <p>Play Protect may offer to scan an app from outside Google Play. A scan sends app details to Google. If you agree, let it finish. Otherwise cancel the installation.</p>
+    <p class="warning"><b>If the scan fails or Android blocks the app, stop.</b> Don’t install it or switch off protection. If the scan couldn’t finish, try again later. If the app is flagged as harmful, <a href="#help">report the warning</a> with its exact wording.</p>
+    <p>BRC is <a href="https://apps.streamit2.me/source/">open source</a>. Anyone can inspect its code and check the signed file. That can’t guarantee safety on every phone. <a href="https://support.google.com/googleplay/answer/2812853?hl=en-GB">How Play Protect works</a></p>
+    <h3 id="streaming">How BRC streams music</h3>
+    <p>BRC uses NewPipeExtractor to find and play YouTube audio. It can play with the screen off and temporarily store audio for gaps in reception. The station’s own player handles radio shows.</p>
+    <p>YouTube restricts how other apps can access and save content. Only use services and recordings you have permission to use. Playback can change or stop.</p>
+    <p>Google Play’s rules on streaming and downloads are separate from Play Protect’s security checks. We found no evidence that streaming volume caused either message.</p>
+    <p class="references"><a href="https://www.youtube.com/static?gl=GB&amp;template=terms">YouTube terms</a> <span>·</span> <a href="https://support.google.com/googleplay/android-developer/answer/9888072?hl=en">Google Play’s rules for copyrighted content</a></p>
+  </div>
+</div>
+      <div class="updates-block" id="updates">
+  <div>
+    <p class="label">Keeping BRC up to date</p>
+    <h2>Keep your <em>playlists.</em></h2>
+    <p>For a manual update, check your version in <b>About</b>. When a newer release appears in <a href="https://apps.streamit2.me/blackbird-radio-club/">Unsigned Media Apps</a>, download it and choose <b>Update</b>. Keep the installed app and its data.</p>
+    <p>If you see a signature conflict or an older version, stop. Don’t uninstall, clear storage or downgrade. <a href="#verify">Check the file and signer</a> or <a href="#help">ask for help</a>.</p>
+  </div>
+  <div>
+    <h3>Prefer F-Droid updates?</h3>
+    <p>Install <a href="https://f-droid.org/">F-Droid</a>, then add <b>Unsigned Media Apps</b> as an independent repository. It’s separate from F-Droid’s main catalogue.</p>
+    <div class="qr" id="fdroid-qr">
+      <a href="https://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F" aria-label="View the signed Unsigned Media Apps repository"><img loading="lazy" src="assets/radar/fdroid-qr.png" width="441" height="441" alt="QR code to add the Unsigned Media Apps repository in F-Droid"></a>
+      <div><strong>Scan in F-Droid</strong><p>This QR adds our update source. It doesn’t download the app.</p></div>
+    </div>
+    <p class="feed-links"><a class="button compact secondary" href="fdroidrepos://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F">Add to F-Droid</a> <a href="https://apps.streamit2.me/fdroid/">Setup instructions</a></p>
+    <p>Confirm the fingerprint, refresh the catalogue and search for <b>Blackbird Radio Club</b>. Choose <b>Update</b> when available. If you see <b>Open</b>, check the installed version under <b>Versions</b>.</p>
+    <details class="technical"><summary>Repository address and fingerprint</summary>
+      <p>Paste this address into F-Droid’s repository settings if the button doesn’t open the app.</p>
+      <code>https://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F</code>
+      <p>Check the repository’s SHA-256 fingerprint before you add it.</p>
+      <code>5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F</code>
+    </details>
+  </div>
+</div>
+      <div class="file-guide" id="guide">
+        <div><h3>Take the illustrated guide with you</h3><p><a href="BRC-Android-Guide.html">Read the Android guide</a> or save it offline. The screenshots and instructions are all in one <span data-guide-size>4.1 MB</span> file. To send it, use Share file or attach the downloaded HTML.</p></div>
+        <div class="file-buttons"><a class="button secondary compact" href="assets/brc-guide-0.8.1-60a2356474cf.bin" id="saveGuide" download="BRC-Android-Guide.html">Save HTML guide</a><button type="button" class="text-button" id="shareGuide" hidden>Share file</button></div>
         <p class="status" id="share-status" role="status"></p>
       </div>
     </div>
   </section>
-
 
   <section id="watch" class="watch light" aria-labelledby="watch-title">
     <div class="wrap film-layout">
       <div id="listen">
         <p class="label">Watch the film · 60 seconds</p>
         <h2 id="watch-title">Beyond <em>radio.</em></h2>
-        <p class="intro">BlackYT also plays music, interviews and talks from YouTube. Find a creator, save an episode and build a queue for your journey.</p>
-        <p>See how search, your Library and screen-off listening work in <cite>Stay in the Flow</cite>. The film shows an earlier version of BlackYT.</p>
+        <p class="intro">BRC also plays music, interviews and talks from YouTube. Find a creator, save an episode and build a queue for your journey.</p>
+        <p>See how search, your Library and screen-off listening work in <cite>Stay in the Flow</cite>. This original film shows the app under its earlier name.</p>
+        <p class="legacy-note"><b>The download has moved.</b> The film mentions GitHub. <a href="#install">Get the current BRC app from Unsigned Media</a>.</p>
         <a class="line-link" href="#use">Explore the listening guide</a>
         <p class="credits">“Addicted To You” by <a href="https://soundcloud.com/ezzye-1/addicted-to-you">Ezzy Elliott</a>. Original music with synthetic narration by ElevenLabs.</p>
       </div>
       <figure class="film-player">
-        <video controls playsinline preload="none" width="1080" height="1920" poster="assets/flow-poster.jpg" aria-label="Stay in the Flow, a minute with BlackYT">
+        <video controls playsinline preload="none" width="1080" height="1920" poster="assets/brc-film.svg" aria-label="Stay in the Flow, the original film from before the BRC name change">
           <source src="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4" type="video/mp4">
           <track src="assets/flow-captions.vtt" kind="captions" srclang="en" label="English" default>
           Use the link below to download the film.
         </video>
-        <figcaption>English captions <span>·</span> <a download href="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4">Download the film</a></figcaption>
+        <figcaption>English captions <span>·</span> <a download="BRC-Stay-in-the-Flow.mp4" href="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4">Download the film</a></figcaption>
       </figure>
     </div>
   </section>
 
   <section class="light info" id="use" aria-labelledby="use-title">
     <div class="wrap info-grid">
-      <div><p class="label">Using BlackYT</p><h2 id="use-title">Listen on <em>the go.</em></h2>
+      <div><p class="label">Using BRC</p><h2 id="use-title">Listen on <em>the go.</em></h2>
         <p>Start with Music or All videos in Search. Save a playlist or queue up what comes next.</p>
         <a href="#underground" class="line-link">Before going underground</a>
       </div>
@@ -206,32 +315,35 @@
         <details>
           <summary>Find a station or save a radio show</summary>
           <p>Open <b>Radar</b>. Try Rinse FM for UK garage, NTS for Ruby Savage, Worldwide FM for Gilles Peterson or <a href="https://streamit2.me/">Unsigned Radio</a> for independent artists. Choose <b>Find stations</b> for BBC Sounds and online searches, or <b>＋ Add</b> for a station or show you already know.</p>
-          <p>Tap the star beside a station or show to keep it in <b>Favourites</b>. You can also share a public broadcaster page from your browser to BlackYT. Review the address before saving.</p>
+          <p>Tap the star beside a station or show to keep it in <b>Favourites</b>. You can also share a public broadcaster page from your browser to BRC. Review the address before saving.</p>
         </details>
         <details>
           <summary>Keep a track or mark a moment</summary>
           <p>Open a BBC or NTS episode and tap <b>＋ Playlist</b> beside a listed track. Check the recording before adding it. If you prefer to decide later, tap the bookmark to keep the credit in <b>Saved finds</b>.</p>
-          <p>For live radio use <b>Mark live</b>. For a replay choose <b>Mark time</b> and enter the position shown by the broadcaster’s player. You can add notes later. BlackYT doesn’t use your microphone to identify songs.</p>
+          <p>If credits are missing, choose <b>Save episode</b> when offered. For live radio use <b>Mark live</b>. For a replay choose <b>Mark time</b> and enter the position shown by the broadcaster’s player. You can add notes later. BRC doesn’t use your microphone to identify songs.</p>
         </details>
         <details>
           <summary>Search, play and queue</summary>
-          <p>Search <b>Music</b> for songs or <b>All videos</b> for talks, interviews and spoken videos. Choose <b>Creators</b> for a channel and open its Videos page. BlackYT uses video search and does not offer podcast subscriptions.</p>
+          <p>Search <b>Music</b> for songs or <b>All videos</b> for talks, interviews and spoken videos. Choose <b>Creators</b> for a channel and open its Videos page. BRC uses video search and does not offer podcast subscriptions.</p>
           <p>Tap a result to play from that point in the displayed list. Tap <b>Add</b> to put an item at the end of the queue without interrupting playback. The mini player opens Now Playing with pause, seek, previous and next controls. The queue can close when the app stops.</p>
           <div class="pair examples">
-            <figure><img loading="lazy" src="assets/search-v0.5.0.png" alt="BlackYT search results"><figcaption>Music search in v0.5.0</figcaption></figure>
-            <figure><img loading="lazy" src="assets/player-v0.5.0.png" alt="BlackYT Now Playing"><figcaption>Now Playing in v0.5.0</figcaption></figure>
+            <figure><img loading="lazy" width="1080" height="2424" src="assets/radar/brc-home.png" alt="BRC Home with Jump back in and Explore topics"><figcaption>Home in BRC 0.8.1</figcaption></figure>
+            <figure><img loading="lazy" width="1080" height="2424" src="assets/radar/search.png" alt="BRC Search with Music, All videos, Creators and Filters"><figcaption>Choose your search</figcaption></figure>
           </div>
         </details>
         <details id="playlists">
           <summary>Build and play playlists</summary>
-          <p>In Search, select one or more songs and choose <b>Create playlist</b> or <b>Add selected</b>. Open <b>Library</b> and choose <b>Play playlist</b> to start a new queue, or <b>Add all</b> to keep listening and add the songs after your current choices.</p>
+          <p>In Search, select one or more songs and choose <b>Create playlist</b> or <b>Add selected</b>. Open <b>Library</b> and choose <b>Play playlist</b> to start a new queue, or <b>Add all to queue</b> to keep listening and add the songs after your current choices.</p>
           <p><b>Find more like these</b> suggests up to 12 results from a small number of searches and creator pages. You choose which songs to add.</p>
-          <figure class="single-example"><img loading="lazy" src="assets/playlist-queue-v0.6.png" alt="The BlackYT queue with a saved playlist"><figcaption>Playlist and queue in v0.6.0</figcaption></figure>
+          <div class="pair examples">
+            <figure><img loading="lazy" width="1080" height="2424" src="assets/radar/library.png" alt="The 1Xtra finds playlist in Library"><figcaption>Library on the test phone</figcaption></figure>
+            <figure><img loading="lazy" width="1080" height="2424" src="assets/radar/playlist.png" alt="Aloe Vera by Skepta in 1Xtra finds with Play playlist and Add all to queue"><figcaption>The recording we added</figcaption></figure>
+          </div>
         </details>
         <details>
           <summary>Return to an episode or creator</summary>
           <p>Use the bookmark to save a video or creator in your <b>Library</b>. A saved video remembers your position. A saved creator opens their latest videos when you’re online.</p>
-          <p>Share a supported YouTube link to BlackYT, or paste it in Search. Check the preview, then tap the result to play. A supported link can retain its start time.</p>
+          <p>Share a supported YouTube link to BRC, or paste it in Search. Check the preview, then tap the result to play. A supported link can retain its start time.</p>
         </details>
         <details>
           <summary>Choose your Explore topics</summary>
@@ -239,9 +351,9 @@
         </details>
         <details id="underground">
           <summary>Prepare for gaps in reception</summary>
-          <p>On Wi-Fi, open <b>Library</b> and play your playlist. Give the audio time to arrive. A green check means the whole item is ready offline until it expires. A half circle means part is saved, a hollow circle means a connection is needed and dots mean BlackYT is checking. Long-press an icon for details.</p>
+          <p>On Wi-Fi, open <b>Library</b> and play your playlist. Give the audio time to arrive. A green check means the whole item is ready offline until it expires. A half circle means part is saved, a hollow circle means a connection is needed and dots mean BRC is checking. Long-press an icon for details.</p>
           <p><b>Journey buffer</b> can prepare the current item and the next two, up to about 20 minutes or 24 MiB for each upcoming item. The total cache holds 256 MiB. It expires six hours after audio is first saved. Android can clear it sooner. This doesn’t save an entire library. When offline, playback can skip to the next fully cached, unexpired item in your queue.</p>
-          <p>Open the top-right menu and choose <b>Journey buffer</b>. Preparation uses unmetered connections by default. Enabling mobile data can use your allowance. <b>Clear saved audio</b> removes temporary files while keeping playlists. <a href="BlackYT-Android-Guide.html#underground">Open the full guide</a>.</p>
+          <p>Open the top-right menu and choose <b>Journey buffer</b>. Preparation uses unmetered connections by default. Enabling mobile data can use your allowance. <b>Clear saved audio</b> removes temporary files while keeping playlists. <a href="BRC-Android-Guide.html#underground">Open the full guide</a>.</p>
         </details>
       </div>
     </div>
@@ -254,56 +366,67 @@
         <h2 id="privacy-title">Your library stays <em>on your phone.</em></h2>
       </div>
       <div>
-        <p>BlackYT has no accounts or cloud library. Playlists, favourites, saved links, notes and listening progress stay in the app on this device. Clearing app storage or uninstalling can remove them.</p>
-        <p>External services receive requests when you use them. Radio Browser handles online station searches. The BBC and NTS provide listings and credits. <b>＋ Playlist</b> sends the artist and title to YouTube Music. Search, artwork and audio requests go to YouTube or Google. These services may see your IP address and request details.</p>
-        <p>Opening a station takes you to its player, which may need a sign-in. BlackYT doesn’t rebroadcast the programme. The Spotify option opens a search and doesn’t change your Spotify account.</p>
-        <p>This website has no advertising or analytics scripts. The host receives normal connection information. Downloads from GitHub go directly to GitHub.</p>
-        <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/PRIVACY.md">Read the app privacy notes</a>
+        <p>BRC has no accounts or cloud library. Playlists, favourites, saved links, notes, searches and listening progress stay on this device. Uninstalling the app or clearing storage can remove them.</p>
+        <p>Radio Browser handles online station searches. The BBC and NTS provide listings and credits. <b>＋ Playlist</b> sends the artist and title to YouTube Music. Search, artwork and audio requests go to YouTube or Google. Preparing the next tracks can send requests in advance. These services may see your IP address and request details.</p>
+        <p>Playing a show opens the broadcaster’s own player, which may require a sign-in. A Spotify search opens separately and doesn’t change your Spotify account. BRC doesn’t use your microphone to identify songs.</p>
+        <p>This site has no advertising or analytics scripts. The hosts receive normal connection information when you open the site, download the app or refresh the catalogue.</p>
+        <a href="https://apps.streamit2.me/source/PRIVACY.txt">Read the BRC privacy notice</a>
       </div>
     </div>
   </section>
   <section id="help" class="light info" aria-labelledby="help-title">
     <div class="wrap info-grid">
       <div>
-        <p class="label">Help &amp; troubleshooting</p>
+        <p class="label">BRC support</p>
         <h2 id="help-title">Need a <em>hand?</em></h2>
-        <p>Tell us the phone model, Android version and exact message. Keep private links and personal details out of your report.</p>
-        <p><a href="mailto:blackyt@streamit2.me">blackyt@streamit2.me</a></p>
-        <p><a href="https://github.com/ezzye/BlackYT/blob/main/docs/INSTALL.md">GitHub installation guide</a><br><a href="https://github.com/ezzye/BlackYT/blob/main/docs/TROUBLESHOOTING.md">More troubleshooting</a></p>
+        <p>Tell us your phone model, Android version, BRC version and the exact message you saw. Leave out private links, playlists, passwords and personal details.</p>
+        <p><a class="line-link" href="mailto:blackyt@streamit2.me?subject=BRC%20Android%20support">Email BRC support</a></p>
+        <p><a href="BRC-Android-Guide.html#install-details">Illustrated installation guide</a><br><a href="BRC-Android-Guide.html#troubleshooting">Troubleshooting</a></p>
       </div>
       <div class="disclosures">
         <details>
-          <summary>Which phones can use BlackYT?</summary>
-          <p>Android 8.0 or newer is required. There’s no version for iPhone or iPad yet. You don’t need a GitHub account, root access, a computer, Termux, USB debugging or developer settings to install the signed Android app.</p>
+          <summary>Which phones can use BRC?</summary>
+          <p>Use an Android phone or tablet with Android 8.0 or newer. There’s no iPhone or iPad version. You don’t need a GitHub account, a computer or developer settings to install BRC.</p>
         </details>
-        <details>
-          <summary>Which file do I download from GitHub?</summary>
-          <p>Choose <a href="https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk" data-apk>BlackYT.apk</a>. If the link doesn’t work in another app, open this page in your phone’s browser. You can also open the <a href="https://github.com/ezzye/BlackYT/releases/latest">latest release</a> and expand <b>Assets</b>. The HTML file is the guide and the ZIP and tar.gz downloads contain source code.</p>
+        <details id="download-help">
+          <summary>Which file should I download?</summary>
+          <p>Choose the <a href="https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk" data-apk>signed BRC 0.8.1 APK</a> from Unsigned Media Apps. Look for <b>Blackbird-Radio-Club-0.8.1.apk</b> in Downloads. You may see the original Android package ID in the download link. If a link doesn’t work inside another app, open this page in your phone’s browser.</p>
+          <p>The HTML file is the guide. The ZIP, Git repository and bundle contain source code for developers. Older releases on GitHub use the former name. Use the <a href="https://apps.streamit2.me/blackbird-radio-club/">current listing</a> for BRC.</p>
         </details>
         <details>
           <summary>Why is Android asking about unknown apps?</summary>
-          <p>This permission applies to the app opening the APK. On a Pixel, go to <b>Settings</b>, <b>Apps</b>, <b>Special app access</b>, then <b>Install unknown apps</b>. Only allow the source you recognise for this installation. Afterwards turn it off again. <a href="https://support.google.com/pixelphone/answer/7391672">Google’s Pixel instructions</a>.</p>
+          <p>Android asks which app may open an installer from outside Google Play. This permission is separate from a security scan. On a Pixel, go to <b>Settings</b>, <b>Apps</b>, <b>Special app access</b>, then <b>Install unknown apps</b>. Allow only the source you recognise and trust. Turn temporary permission off afterwards. <a href="https://support.google.com/pixelphone/answer/7391672?hl=en-GB">See Google’s Pixel instructions</a>.</p>
         </details>
-        <details>
-          <summary>What if Android blocks the installation?</summary>
-          <p>Leave Play Protect on. If you see a harmful-app warning, verification failure, work or school restriction, stop. Contact the project or your device administrator. A recommended scan is optional. Read <a href="https://support.google.com/googleplay/answer/2812853">Google’s guidance</a> before deciding whether to share the file for scanning.</p>
+        <details id="chrome-warning">
+          <summary>Chrome says “File might be harmful”. Did the scan fail?</summary>
+          <p>That message appeared in Chrome before the download in our test. It gives no result for a Play Protect scan. Choose <b>Cancel</b>, keep protection on and <a href="#safety">compare the messages</a>. If you’re unsure, <a href="mailto:blackyt@streamit2.me?subject=BRC%20download%20warning">contact BRC support</a>.</p>
+        </details>
+        <details id="blocked">
+          <summary>What if Play Protect can’t scan BRC or blocks it?</summary>
+          <p><b>Stop and keep Play Protect on.</b> If a scan can’t finish, cancel and try again later. If you get a harmful-app warning, don’t install the file. <a href="mailto:blackyt@streamit2.me?subject=BRC%20Play%20Protect%20warning">Tell us exactly what it says</a>. If a school or employer manages your phone, ask its administrator.</p>
+          <p><a href="#safety">See the Chrome and Play Protect test screens</a>. Other devices, files or dates may give different results. A streaming feature is no reason to ignore a security warning.</p>
+        </details>
+        <details id="google-play">
+          <summary>Why is BRC outside Google Play?</summary>
+          <p>Unsigned Media distributes BRC directly and through its own F-Droid repository. Google Play has rules about copyright and unauthorised streaming or downloads. BRC uses third-party services, including YouTube, which have their own terms.</p>
+          <p>Play Protect checks for potentially harmful apps. Its scan doesn’t decide whether an app can be listed in Google Play. <a href="#streaming">Read about streaming and service limits</a>.</p>
         </details>
         <details>
           <summary>How do I update without losing playlists?</summary>
-          <p>Updates are manual. Finish listening, <a href="#install">download the latest APK</a> and choose <b>Update</b>. Do not uninstall or clear your data. If installation fails, check the download is complete. If Android reports a signature conflict, stop and check the <a href="https://github.com/ezzye/BlackYT/blob/main/android/docs/RELEASE.md">signing certificate</a> or contact us. A differently signed build cannot replace your copy in place.</p>
+          <p>When <a href="https://apps.streamit2.me/blackbird-radio-club/">the store</a> offers a newer version, download it and choose <b>Update</b>. Or <a href="#updates">add the update source to F-Droid</a>. Keep the existing app and its data. Don’t uninstall, clear storage or downgrade. If Android reports a signature conflict, stop and <a href="#verify">check the signing certificate</a>.</p>
         </details>
         <details>
           <summary>Why is a show or track missing?</summary>
-          <p>Schedules change. Try a different day, <b>7 days</b> or <b>Try again</b>. Check the broadcaster’s page for omissions. Some episodes have no credits. A replay may use the original broadcast tracklist and timings can differ. If there’s no matching recording, save the credit or the episode for later.</p>
+          <p>Schedules change. Try a different day, <b>7 days</b> or <b>Try again</b>. Check the broadcaster’s page. Some episodes have no credits. A replay can use the original broadcast tracklist and timings may differ. If there’s no matching recording, save the credit or the episode for later.</p>
         </details>
         <details>
           <summary>What if search or playback stops working?</summary>
-          <p>Check your connection. Try a shorter search, <b>All videos</b> or another result. Some videos may be restricted. Tap <b>Retry current song</b> for a fresh link. If a playlist still stalls on a saved item after updating, use <b>Journey buffer</b> to clear saved audio. That keeps your playlists.</p>
-          <p>If a song is playing silently, check the selected Bluetooth output and volume on both phone and device. Screen-off playback depends on Android and your phone’s battery settings. Check that background activity is allowed for BlackYT.</p>
+          <p>Check your connection. Try a shorter search or <b>All videos</b>. Some videos may be restricted. Tap <b>Retry current song</b> for a fresh link. If a saved item stalls, use <b>Journey buffer</b> to clear temporary audio. That keeps your playlists.</p>
+          <p>If a song is playing silently, check the Bluetooth output and volume on both devices. For screen-off listening, check whether Android allows background playback for BRC.</p>
         </details>
         <details>
           <summary>Can I listen offline or without adverts?</summary>
-          <p>For brief gaps in coverage, use <a href="#underground">Journey buffer</a> and check the green tick. Streaming, searches and broadcaster pages need internet access. BlackYT has no built-in ad player, but creator promotions and ads on external services can still appear.</p>
+          <p>For gaps in coverage, use <a href="#underground">Journey buffer</a> and check the green tick. Searches, streaming and broadcaster pages need internet access. BRC adds no advertising player. Creators’ promotions and ads on external services may still appear.</p>
         </details>
       </div>
     </div>
@@ -312,14 +435,14 @@
 <footer>
   <div class="wrap">
     <div class="footer-top">
-      <a class="brand" href="#top"><img src="assets/radar/guide-mascot.png" width="52" height="52" alt="">BlackYT</a>
+      <a class="brand" href="#top" aria-label="Blackbird Radio Club (BRC) home"><img src="assets/brc-bird.png" width="52" height="52" alt=""><span class="initials">BRC</span><span class="full">Blackbird<br>Radio Club</span></a>
       <nav aria-label="Footer">
-        <a href="#radar">Music Radar</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#help">Help</a>
-        <a href="https://github.com/ezzye/BlackYT">Source on GitHub</a><a href="mailto:blackyt@streamit2.me">Contact</a>
+        <a href="#radar">Music Radar</a><a href="#install">Install</a><a href="#updates">Updates</a><a href="#safety">Play Protect</a><a href="#privacy">Privacy</a><a href="#help">Help</a>
+        <a href="https://apps.streamit2.me/source/">Source code</a><a href="mailto:blackyt@streamit2.me?subject=BRC%20support">Contact</a>
       </nav>
     </div>
-    <p>BlackYT is an independent, unofficial educational project by Unsigned Media Ltd. It is unaffiliated with YouTube or the broadcasters. Respect copyright, creators’ rights, platform terms and access restrictions. Availability and playback can change.</p>
-    <p>Android app and station artwork licensed under <a href="https://github.com/ezzye/BlackYT/blob/main/android/LICENSE">GPL-3.0-or-later</a>. <a href="https://github.com/ezzye/BlackYT/blob/main/DISCLAIMER.md">Full disclaimer</a> · <a href="https://github.com/ezzye/BlackYT/blob/main/CONTRIBUTING.md">Contribute</a></p>
+    <p>Blackbird Radio Club (BRC) is an independent educational project by Unsigned Media Ltd. It has no affiliation with YouTube, Google, NewPipe, Spotify or the broadcasters. Respect copyright, creators’ rights, platform terms and access restrictions. Services and playback can change.</p>
+    <p>The Android app and original station artwork use <a href="https://apps.streamit2.me/source/GPL-3.0.txt">GPL-3.0-or-later</a>. <a href="https://apps.streamit2.me/source/NOTICE.txt">Credits and licences</a> · <a href="BRC-Android-Guide.html#disclaimer">Disclaimer</a> · <a href="BRC-Android-Guide.html#contributing">Contribute</a></p>
   </div>
 </footer>
 </body>

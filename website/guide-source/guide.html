@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1713">
+<meta name="description" content="Install Blackbird Radio Club, check Play Protect, update BRC and follow a 1Xtra show to a playlist with Music Radar. Includes real Android screens.">
+<link rel="canonical" href="https://blackyt.streamit2.me/BRC-Android-Guide.html">
+<title>Blackbird Radio Club (BRC) | Android guide 0.8.1</title>
+<link rel="icon" href="assets/brc-bird.png">
+<style>:root{--ink:#0e1713;--paper:#f5f4e9;--muted:#455348;--accent:#c3f568;--forest:#305539;--line:#c3cbbc;--gap:clamp(2.7rem,6vw,5rem);font:100%/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:6rem}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure,dd,ol,dl{margin:0}
+body{font-size:1.075rem}
+p,li,a,h2,dd,code,figcaption,summary,button{overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--forest);text-underline-offset:.21em;text-decoration-thickness:1px;font-weight:630}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+button,summary{cursor:pointer;font:inherit}
+.skip{position:fixed;top:-150%;left:1rem;z-index:5;background:var(--accent);color:var(--ink);padding:.6rem}
+.skip:focus{top:1rem}
+.wrap{width:min(calc(100% - 2.5rem),63rem);margin-inline:auto}
+.dark,header{color:var(--paper);background:var(--ink);--line:#425047;--forest:var(--accent);--muted:#c1d0c4}
+header{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+.bar,.buttons,.wordmark,.chapters,.feed-links{display:flex;align-items:center;gap:.75rem}
+.bar{justify-content:space-between;min-height:4.55rem}
+.wordmark{text-decoration:none;color:var(--paper);font-size:1.6rem;letter-spacing:-.06em;font-weight:850}
+.wordmark img{width:2.9rem}
+.buttons{display:none}
+.enhanced .buttons{display:flex}
+button,.button{font-size:.99rem;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.85rem;line-height:1.24;padding:.74rem 1.22rem;border-radius:2rem;font-weight:700;border:1px solid var(--accent);background:var(--accent);color:var(--ink);text-decoration:none}
+button:hover,.button:hover{filter:brightness(1.09);text-decoration:underline}
+#share{color:var(--paper);background:transparent;border-color:#839084}
+#file-status:not(:empty),noscript p{font-size:.93rem;padding:0 0 .55rem;color:var(--accent)}
+.hero,.split,.story,.checks,.updates-block,.phones{display:grid;gap:2.5rem 6%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{align-items:center;grid-template-columns:1.3fr .7fr;padding-block:clamp(2.65rem,6vw,5rem);background:radial-gradient(ellipse 35% 64% at 83% 48%,#2d512e,transparent)}
+h1,h2{font:400 clamp(3.8rem,8.7vw,6.6rem)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.057em;text-wrap:balance}
+h2{font-size:clamp(2.85rem,6vw,4.35rem);line-height:1.02;margin-bottom:1.5rem}
+em{color:var(--forest)}
+h3{font-size:clamp(1.45rem,2.7vw,1.94rem);line-height:1.2;letter-spacing:-.035em}
+h4{font-size:1.16rem;line-height:1.36}
+p,dd{color:var(--muted);max-width:49rem}
+b,strong,h4{color:var(--ink)}
+.dark b,.dark strong{color:var(--paper)}
+p+p,h3+p,h4+p{margin-top:.85rem}
+p+h3{margin-top:1.9rem}
+.label{font-weight:730;font-size:.875rem;letter-spacing:.125em;text-transform:uppercase;color:var(--forest);margin-bottom:1.1rem}
+.lead,.test-result{font-size:clamp(1.22rem,2.25vw,1.42rem);line-height:1.47;letter-spacing:-.015em}
+.hero .lead{max-width:28rem;margin-top:1.65rem;color:var(--paper)}
+.byline{font-size:1rem;margin-bottom:1.6rem}
+.small,.scope,.references{font-size:.97rem}
+.hero .small{margin-top:.85rem}
+.cover,.story figure,.phones img,.scan-example figure img{width:min(100%,14.7rem);margin-inline:auto}
+.cover img,.story img,.phones img,.scan-example figure img{border-radius:1.55rem;box-shadow:0 1.15rem 2.5rem #10261421;border:4px solid #171c1a}
+.cover img{border-radius:2rem;box-shadow:0 0 0 2px #7f927c,0 1.5rem 2rem #0509048a;transform:rotate(4deg)}
+.chapters{flex-wrap:wrap;gap:.35rem 1.6rem;border-bottom:1px solid var(--line);padding-block:1.15rem}
+.chapters a,.feed-links a{display:inline-flex;align-items:center;min-height:2.65rem;font-size:1rem}
+.section{padding-block:var(--gap)}
+.section+.section{border-top:1px solid var(--line)}
+.setup{grid-template-columns:1.3fr .7fr;margin-block:2rem}
+.install-steps{padding-left:1.65rem;margin-top:1.65rem}
+.install-steps li{padding-left:.5rem}
+.install-steps li+li{margin-top:1.6rem}
+.install-steps li::marker{font-weight:800;color:var(--forest)}
+.install-steps p{margin-top:.32rem}
+.qr{border-top:1px solid var(--line);padding-top:1.4rem;margin-block:1.6rem}
+aside .qr{margin-top:.35rem}
+.qr img{width:11.5rem;border-radius:.65rem;margin-bottom:1rem;image-rendering:pixelated}
+.feed-links{flex-wrap:wrap;gap:.7rem 1.5rem}
+.phones{max-width:42rem;margin:2.3rem auto}
+figcaption{font-size:.945rem;margin-top:1.25rem;color:var(--muted);text-align:center;text-wrap:balance}
+details{margin-top:1.5rem;border-top:1px solid var(--line)}
+summary{padding:1.1rem .1rem;color:var(--forest);font-weight:680}
+code{display:block;font-size:.97rem;white-space:normal;background:#123c1a0c;border:1px solid var(--line);color:var(--ink);border-radius:.5rem;padding:.65rem;margin:.7rem 0 1.2rem;line-height:1.5;user-select:all}
+.test-result{font:italic 1.8rem/1.27 Georgia,serif;color:var(--accent);margin-top:2rem}
+.warning{padding-left:1rem;border-left:3px solid #e7bc83}
+.warning b{color:#f9d4a2}
+.walk{margin-top:2rem}
+.story{grid-template-columns:1.35fr .65fr;align-items:center;margin-top:2.4rem;padding-top:2.4rem;border-top:1px solid var(--line)}
+.walk .story{counter-increment:walk}
+.walk h3:before{content:counter(walk);display:inline-grid;place-items:center;color:var(--ink);font-weight:700;letter-spacing:normal;background:var(--accent);width:2.15rem;height:2.15rem;border-radius:100%;margin-right:.55rem;font-size:1.1rem;vertical-align:.15em}
+.walk .story:nth-child(even),#stations .story:last-child{grid-template-columns:.65fr 1.35fr}
+.walk .story:nth-child(even) figure,#stations .story:last-child figure{grid-area:1/1}
+.story img{width:min(100%,13rem);margin:auto}
+.text-cols{margin-top:2.5rem}
+.key{display:grid;grid-template-columns:auto 1fr;margin-block:2rem;gap:.75rem 1.6rem;border-block:1px solid var(--line);padding:1.55rem 0}
+dt{font-weight:700}
+footer .chapters{border-bottom:0;border-top:1px solid var(--line);margin-top:2rem;padding-bottom:0}
+@media(max-width:46rem){
+:root{scroll-padding-top:5rem}.wrap{width:min(calc(100% - 2.35rem),34rem)}
+.hero,.split,.checks,.story,.walk .story:nth-child(even),#stations .story:last-child,.updates-block{grid-template-columns:100%}
+.hero{background:radial-gradient(ellipse 52% 29% at 50% 74%,#2d512e,transparent)}
+.cover{width:min(63%,12.5rem)}
+.walk .story:nth-child(even) figure,#stations .story:last-child figure{grid-area:auto}
+.chapters{gap:.35rem 1.25rem}.buttons,.wordmark,.bar{gap:.5rem}
+.wordmark{font-size:1.32rem}.wordmark img{width:2.35rem}
+.button,button{font-size:.93rem;padding:.7rem 1rem}
+.bar{min-height:4.1rem}
+.phones{gap:1.3rem}.phones img{border:0;border-radius:1rem}
+.key{gap:.75rem 1rem}.key dt{max-width:6rem}
+}
+@media(max-width:24rem){
+.wordmark img{display:none}.bar{gap:.35rem}.buttons{gap:.35rem}button{font-size:.89rem;padding:.66rem .84rem}
+.phones{grid-template-columns:100%;gap:1.6rem}.phones img{width:11.5rem}
+}
+@media print{
+header,.chapters,.skip,.button,.feed-links{display:none!important}
+:root,body,.dark,.hero{color:#101914;background:white;--forest:#24432c;--muted:#2b3d31;--line:#64786a;--accent:#254720;--paper:#192d1e}
+:root{font-size:10pt}.section,.hero{padding-block:1.6rem}
+.wrap{width:100%}.story,.qr,details,.phones,figure{break-inside:avoid}
+h2,h3,h4{break-after:avoid}
+details>summary{display:block}details>*,details::details-content{display:block!important;content-visibility:visible!important}
+.warning b{color:#492300}.cover img,.phones img,.story img{box-shadow:none}.cover img{transform:none}
+}
+.check-label{font:650 .96rem/1.4 Arial,sans-serif;letter-spacing:0;margin-top:2rem;color:#dae3d4}
+.checks .test-result{margin-top:.45rem}
+.checks .browser-result{color:#ffdaa6}
+@media print{.checks .browser-result,.check-label{color:#24432c}}</style>
+</head>
+<body id="top">
+<a class="skip" href="#install-details">Skip to installation</a>
+<header>
+<div class="wrap bar">
+<a class="wordmark" href="#top"><img alt="" width="54" height="54" src="assets/brc-bird.png"><span>BRC</span></a>
+<div class="buttons"><button id="save" type="button">Save HTML</button><button type="button" id="share">Share file</button></div>
+</div>
+<noscript><p class="wrap">Use your browser’s Save page command to keep the guide offline.</p></noscript><p class="wrap" id="file-status" role="status"></p>
+</header>
+<main>
+<div class="dark">
+<div class="wrap hero">
+<div>
+<p class="label">Your Android guide · 0.8.1</p>
+<h1>Blackbird<br><em>Radio Club</em></h1>
+<p class="lead">Find a song you heard on the radio. Save the recording to a playlist you can play again.</p>
+<p class="byline">Free and open source · Android 8.0+<br>Unsigned Media Ltd · 14 December 2026</p>
+<a class="button" href="https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk" id="apk">Download BRC for Android</a>
+<p class="small">Signed APK · 7.26 MB · <a href="#safety">Chrome &amp; Play Protect</a></p>
+</div>
+<figure class="cover"><img src="assets/radar/brc-home.png" width="1080" height="2424" alt="BRC and Blackbird Radio Club on the Android home screen above the Explore topics."></figure>
+</div>
+</div>
+<nav class="wrap chapters" aria-label="Guide chapters">
+<a href="#install-details">Install</a><a href="#safety">Play Protect</a><a href="#updates">Updates</a><a href="#radar">Music Radar</a><a href="#listen">Playlists</a><a href="#underground">Offline</a><a href="#help">Help</a>
+</nav>
+<section class="wrap section" id="install-details" aria-labelledby="install-title">
+<p class="label">Getting started</p>
+<h2 id="install-title">Install or <em>update</em></h2>
+<p class="lead"><b>BlackYT is now Blackbird Radio Club (BRC).</b> If you have the original app, keep it installed. Update it in place to keep your library.</p>
+<p>Use the <a href="https://apps.streamit2.me/blackbird-radio-club/">Unsigned Media Apps listing</a> for the latest version. This guide covers 0.8.1, build 80. If you already have this build or a newer one, keep it. You don’t need GitHub or developer tools.</p>
+<div class="split setup">
+<div><h3>On your Android phone</h3><ol class="install-steps">
+  <li><h4>Open the APK in Downloads</h4><p>If Chrome warns you, <a href="#safety">cancel and check the message</a>. Otherwise look for <b>Blackbird-Radio-Club-0.8.1.apk</b> from <b>apps.streamit2.me</b>. Tap <b>Open</b> when the download finishes, or find it in Files under Downloads.</p></li>
+  <li><h4>Check which app opened it</h4><p>If Android asks, open <b>Settings</b>. Only use <b>Allow from this source</b> for the browser or file manager you recognise and trust. Keep <a href="#safety">Play Protect</a> on. Stop if a check fails or you see a harmful-app warning.</p></li>
+  <li><h4>Choose Install or Update</h4><p>Look for <b>Blackbird Radio Club</b>. Tap <b>Install</b> for a new copy. Already have the app under either name? Choose <b>Update</b> to keep your playlists, favourites and saved finds. If you expected an update and only see Install, stop and <a href="#help">contact us</a>.</p></li>
+  <li><h4>Switch temporary access off</h4><p>Search Android Settings for <b>Install unknown apps</b>. Choose the same app and turn <b>Allow from this source</b> off again, even if you cancelled. Open BRC and tap <b>Radar</b>.</p></li>
+</ol></div><aside><div class="qr" id="install-qr">
+  <a href="https://blackyt.streamit2.me/#install" aria-label="Open the BRC installation page"><img src="assets/radar/install-qr.png" width="444" height="444" alt="QR code for the BRC installation page"></a>
+  <div><strong>On a computer?</strong><p>Scan with your Android camera to open <a href="https://blackyt.streamit2.me/#install">this install page</a> on your phone.</p></div>
+</div><p class="small">The text and pictures in this file work offline. Downloads, external links, searches and streaming need an internet connection.</p><p class="small">Use <b>Save HTML</b> to keep a copy or <b>Share file</b> to send the guide. If a share sheet isn’t available, attach the downloaded HTML file yourself.</p></aside>
+</div>
+<div class="phones">
+<figure><img width="1080" height="2400" src="assets/radar/android-source-settings.png" alt="Android shows Download Manager with Allow from this source off."><figcaption>Only allow the source you used. Your phone may show Chrome or Files.</figcaption></figure>
+<figure><img width="1080" height="2424" src="assets/radar/android-update-dialog.png" alt="Android names Blackbird Radio Club and asks whether to update the app."><figcaption>Here Android offers Update. A new installation shows Install.</figcaption></figure>
+</div>
+<details class="technical" id="verify">
+  <summary>Check the file and signing certificate</summary>
+  <p>Unsigned Media Ltd signed the Android app. BRC keeps the same Android identity and signing key so it can update your existing copy. The store’s download address uses that ID. Your browser normally saves the file under the new name.</p>
+  <dl>
+    <dt>Version and package</dt><dd>0.8.1 · Build 80 · Android 8.0+<code>uk.blackyt.app</code></dd>
+    <dt>APK file · 7,261,741 bytes</dt><dd><code>Blackbird-Radio-Club-0.8.1.apk</code></dd>
+    <dt>File on the update server</dt><dd><code>uk.blackyt.app_80.apk</code></dd>
+    <dt>APK SHA-256</dt><dd><code id="hash">355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3</code></dd>
+    <dt>Signing certificate SHA-256</dt><dd><code id="cert">6a475af54a417cdcf425f38bd599227d29b6cd8d4e31ddc1346fe00d475bacf8</code></dd>
+  </dl>
+  <p>Compare the file’s SHA-256 with the <a href="https://apps.streamit2.me/blackbird-radio-club/#verify">published checksum</a>. On a Mac, run <code>shasum -a 256 Blackbird-Radio-Club-0.8.1.apk</code> in the download folder. Developers can check the certificate with Android’s <code>apksigner verify --print-certs Blackbird-Radio-Club-0.8.1.apk</code></p>
+  <p>If a value differs, stop. The certificate identifies the signer and the checksum identifies the file. Neither guarantees safety.</p>
+  <p><a href="https://apps.streamit2.me/source/">Review the v0.8.1 source and build instructions</a> or see the <a href="https://apps.streamit2.me/source/reproducible-0.8.1.json">reproducible build result</a>. The source ZIP is for developers. Install the APK on your phone.</p>
+</details>
+</section>
+<section class="dark" aria-label="Safety and streaming"><div class="wrap section"><div class="checks" id="safety">
+  <div class="check-heading">
+    <p class="label">Before you install</p>
+    <h2 id="safety-title">Chrome &amp; <em>Play Protect</em></h2>
+    <h3 class="check-label">Chrome · before download</h3>
+    <p class="test-result browser-result">“File might be harmful”</p>
+    <p class="scope">Chrome showed this warning when we tapped Download on Android. We cancelled. This message appeared before the file downloaded, so it gives no Play Protect scan result.</p>
+    <details class="android-pics scan-example chrome-example">
+      <summary>See the Chrome warning</summary>
+      <figure><img width="1080" height="2424" src="assets/radar/chrome-warning.png" alt="Chrome warns that Blackbird-Radio-Club-0.8.1.apk from apps.streamit2.me might be harmful."><figcaption>Chrome on Android 16, 14 December 2026. We chose Cancel.</figcaption></figure>
+    </details>
+    <h3 class="check-label">Play Protect · during installation</h3>
+    <p class="test-result">“This app looks safe”</p>
+    <p class="scope">In a separate test on 14 December 2026, Play Protect scanned the same signed BRC 0.8.1 file from our F-Droid repository on one Android 16 emulator. Your phone’s result may differ.</p>
+    <details class="android-pics scan-example protect-example">
+      <summary>See the Play Protect result</summary>
+      <figure><img width="1080" height="2424" src="assets/radar/play-protect.png" alt="Google Play Protect shows This app looks safe for Blackbird Radio Club on the test device."><figcaption>Play Protect’s result applies to this test. It doesn’t guarantee safety or mean Google has approved BRC for its store.</figcaption></figure>
+    </details>
+  </div>
+  <div class="check-copy">
+    <h3>Keep Play Protect on</h3>
+    <p><b>If Chrome warns you, choose Cancel.</b> Check the <a href="https://apps.streamit2.me/blackbird-radio-club/">publisher’s listing</a> and <a href="#verify">file details</a>. Don’t bypass a block. <a href="https://support.google.com/chrome/answer/6261569?hl=en-GB">About Chrome download warnings</a></p>
+    <p>Play Protect may offer to scan an app from outside Google Play. A scan sends app details to Google. If you agree, let it finish. Otherwise cancel the installation.</p>
+    <p class="warning"><b>If the scan fails or Android blocks the app, stop.</b> Don’t install it or switch off protection. If the scan couldn’t finish, try again later. If the app is flagged as harmful, <a href="#help">report the warning</a> with its exact wording.</p>
+    <p>BRC is <a href="https://apps.streamit2.me/source/">open source</a>. Anyone can inspect its code and check the signed file. That can’t guarantee safety on every phone. <a href="https://support.google.com/googleplay/answer/2812853?hl=en-GB">How Play Protect works</a></p>
+    <h3 id="streaming">How BRC streams music</h3>
+    <p>BRC uses NewPipeExtractor to find and play YouTube audio. It can play with the screen off and temporarily store audio for gaps in reception. The station’s own player handles radio shows.</p>
+    <p>YouTube restricts how other apps can access and save content. Only use services and recordings you have permission to use. Playback can change or stop.</p>
+    <p>Google Play’s rules on streaming and downloads are separate from Play Protect’s security checks. We found no evidence that streaming volume caused either message.</p>
+    <p class="references"><a href="https://www.youtube.com/static?gl=GB&amp;template=terms">YouTube terms</a> <span>·</span> <a href="https://support.google.com/googleplay/android-developer/answer/9888072?hl=en">Google Play’s rules for copyrighted content</a></p>
+  </div>
+</div></div></section>
+<section class="wrap section" aria-label="Update options"><div class="updates-block" id="updates">
+  <div>
+    <p class="label">Keeping BRC up to date</p>
+    <h2>Keep your <em>playlists.</em></h2>
+    <p>For a manual update, check your version in <b>About</b>. When a newer release appears in <a href="https://apps.streamit2.me/blackbird-radio-club/">Unsigned Media Apps</a>, download it and choose <b>Update</b>. Keep the installed app and its data.</p>
+    <p>If you see a signature conflict or an older version, stop. Don’t uninstall, clear storage or downgrade. <a href="#verify">Check the file and signer</a> or <a href="#help">ask for help</a>.</p>
+  </div>
+  <div>
+    <h3>Prefer F-Droid updates?</h3>
+    <p>Install <a href="https://f-droid.org/">F-Droid</a>, then add <b>Unsigned Media Apps</b> as an independent repository. It’s separate from F-Droid’s main catalogue.</p>
+    <div class="qr" id="fdroid-qr">
+      <a href="https://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F" aria-label="View the signed Unsigned Media Apps repository"><img src="assets/radar/fdroid-qr.png" width="441" height="441" alt="QR code to add the Unsigned Media Apps repository in F-Droid"></a>
+      <div><strong>Scan in F-Droid</strong><p>This QR adds our update source. It doesn’t download the app.</p></div>
+    </div>
+    <p class="feed-links"><a class="button compact secondary" href="fdroidrepos://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F">Add to F-Droid</a> <a href="https://apps.streamit2.me/fdroid/">Setup instructions</a></p>
+    <p>Confirm the fingerprint, refresh the catalogue and search for <b>Blackbird Radio Club</b>. Choose <b>Update</b> when available. If you see <b>Open</b>, check the installed version under <b>Versions</b>.</p>
+    <details class="technical"><summary>Repository address and fingerprint</summary>
+      <p>Paste this address into F-Droid’s repository settings if the button doesn’t open the app.</p>
+      <code>https://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F</code>
+      <p>Check the repository’s SHA-256 fingerprint before you add it.</p>
+      <code>5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F</code>
+    </details>
+  </div>
+</div></section>
+<section class="wrap section" id="radar">
+<p class="label">Music Radar</p><h2>From 1Xtra to <em>your playlist</em></h2>
+<p class="lead">We tried these steps on BRC 0.8.1 on 14 December 2026. Schedules and available recordings change. If the example has moved on, choose another episode with credits.</p>
+<div class="walk"><div class="story"><div><h3>Find 1Xtra</h3><p>Tap <b>Radar</b>, then <b>Find shows</b>. Choose <b>BBC Radio 1Xtra</b> under BBC schedules. If you don’t see it, type <b>1Xtra</b> in the search box.</p></div><figure><img width="1080" height="2424" src="assets/radar/find-shows.png" alt="Find shows lists BBC Radio 1Xtra first, above BBC Radio 6 Music and Radio 1."></figure></div>
+<div class="story"><div><h3>Star DJ Target</h3><p>Choose <b>7 days</b> and search for <b>DJ Target</b>. Tap the star next to the show. You can now open it from <b>Favourites</b>. The schedule uses UK time.</p></div><figure><img width="1080" height="2424" src="assets/radar/radar-xtra-starred.png" alt="A filled star marks DJ Target in the weekly 1Xtra schedule."></figure></div>
+<div class="story"><div><h3>Choose an episode</h3><p>Tap the show name. Find <b>Double Embargo!</b> from <b>10 December 2026</b> and tap <b>Tracks</b>. The newest episodes move to the top as the week goes on.</p></div><figure><img width="1080" height="2424" src="assets/radar/episodes.png" alt="DJ Target’s episode list includes Double Embargo! on 10 December."></figure></div>
+<div class="story"><div><h3>Pick a track</h3><p>We heard <b>Aloe Vera (feat. Asake)</b> by Skepta at 6:35. Tap <b>＋ Playlist</b> beside the title. BRC uses the artist and title to look for a recording on YouTube Music.</p></div><figure><img width="1080" height="2424" src="assets/radar/radar-tracklist.png" alt="Aloe Vera by Skepta is third in a list of 27 tracks. Each row has a Playlist button and a bookmark."></figure></div>
+<div class="story"><div><h3>Choose the recording</h3><p>Check the artist, mix and length. Tap <b>＋ Add</b> beside a playlist, or select <b>＋ New playlist</b>, give it a name and tap <b>Create and add</b>. Open <b>Library</b> to find the track.</p></div><figure><img width="1080" height="2424" src="assets/radar/radar-picker.png" alt="BRC offers a 2 minute 52 second recording by Skepta and a New playlist button."></figure></div></div>
+<div class="story"><div><h3>There it is.</h3><p>We named our playlist <b>1Xtra finds</b>. In <b>Library</b>, tap its name to see the song. BRC saves the selected recording’s link. The radio programme stays with the broadcaster.</p><p>For another mix, try <b>Other recordings</b> if available. If the right one is missing, tap <b>Save for later</b> and look in <b>Saved finds</b>.</p></div>
+<figure><img width="1080" height="2424" src="assets/radar/playlist.png" alt="The finished 1Xtra finds playlist in Library with Aloe Vera by Skepta."></figure></div>
+</section>
+<section class="wrap section" id="stations">
+<p class="label">Your dial</p><h2>Find <em>more shows</em></h2>
+<div class="story"><div><h3>Follow the music</h3>
+<p>Start with Rinse FM, NTS, Worldwide FM or Streamit2.me’s Unsigned Radio. Try Ruby Savage on NTS or Gilles Peterson on Worldwide FM. Use <b>Find stations</b> to search online for “UK garage” or browse the BBC services. <b>Find shows</b> listed 71 BBC schedules in our test.</p>
+<p>To save your own station or show, tap <b>＋ Add</b> and enter its details. Star favourites. Tap the list icon beside <b>Find shows</b> to switch to compact rows. Tap a row to expand it.</p>
+<p><b>Live</b> and <b>Catch-up</b> open the station’s own player. The broadcaster may ask you to sign in. BRC doesn’t rebroadcast the show.</p></div>
+<figure><img src="assets/radar/compact.png" width="1080" height="2424" alt="BRC’s compact list of included stations."></figure></div>
+<div class="story"><div><h3>Missing tracklist?</h3><p>BBC and NTS credits vary by episode. A replay can use credits from the original broadcast, so timings and edits can differ.</p>
+<p>Bookmark a listed track or tap <b>Save episode</b> when offered. Try <b>Mark live</b> while listening, or <b>Mark time</b> for a replay. Enter the position from the broadcaster’s player and leave yourself a clue.</p>
+<p>Go to <b>Radar</b>, then <b>Saved finds</b>. Search from there, edit your notes or add the track to a playlist. BRC doesn’t listen through your microphone.</p></div>
+<figure><img src="assets/radar/saved-find.png" width="1080" height="2424" alt="A credit from the show saved under Saved finds with a timestamp and playlist action."></figure></div>
+</section>
+<section class="dark" id="listen">
+<div class="wrap section" id="playlists">
+<p class="label">Using BRC</p>
+<h2>Set up <em>your queue</em></h2>
+<div class="story" id="v050"><div>
+<h3>Play now or save for later</h3>
+<p>Choose <b>Music</b> for songs, <b>All videos</b> for spoken audio or <b>Creators</b> for a channel. Enter a search or paste a supported YouTube link. Check the preview before playing. A link can carry a start time.</p>
+<p>Tap a result to play from that place in the list, or <b>Add</b> to queue it without interrupting. Open the mini player for pause, seek, previous and next controls. Background listening depends on your phone’s battery settings.</p>
+<p>For a permanent list, select songs in Search and choose <b>Create playlist</b> or <b>Add selected</b>. In <b>Library</b>, use <b>Play playlist</b> to start a new queue or <b>Add all to queue</b> to extend it.</p>
+</div><figure id="preview"><img src="assets/radar/library.png" width="1080" height="2424" alt="Your Library shows 1Xtra finds under Playlists, with one saved track."></figure></div>
+<div class="split text-cols">
+<div><h3>Pick up where you left off</h3><p>Bookmark a creator or an episode to see it in Library. A saved episode remembers your position. The queue can close when the app stops, so save tracks you want to keep.</p></div>
+<div><h3>Make Home yours</h3><p>Tap <b>Edit</b> next to <b>Explore</b>. Add a topic and search phrase, then choose whether to limit it to music. For a playlist, <b>Find more like these</b> offers suggestions you can review.</p></div>
+</div>
+</div>
+</section>
+<section class="wrap section" id="underground">
+<p class="label">Journey buffer</p><h2>Before you go <em>underground</em></h2>
+<p class="lead">On Wi-Fi, play your playlist and give the next tracks time to load. Check the icons beside the songs before you lose reception.</p>
+<dl class="key">
+<dt>Green tick</dt><dd>The full item is ready until its temporary copy expires.</dd>
+<dt>Half circle</dt><dd>Part of the item is available.</dd>
+<dt>Hollow circle</dt><dd>You need a connection.</dd>
+<dt>Dots</dt><dd>BRC is checking. Long-press an icon for details.</dd>
+</dl>
+<p>Open the top-right menu and choose <b>Journey buffer</b>. Preparation uses unmetered connections by default. Enabling mobile data uses your allowance. BRC can prepare the playing item and up to two more, with a limit of about 20 minutes or 24 MiB per upcoming item.</p>
+<p>The temporary cache holds up to 256 MiB. Audio expires after six hours per item and Android may clear it sooner. Offline, the queue can skip to a fully cached, unexpired track. <b>Clear saved audio</b> removes temporary audio and keeps your playlists. BRC doesn’t offer permanent music downloads.</p>
+</section>
+<section class="wrap section" id="privacy">
+<p class="label">Privacy</p><h2>What leaves <em>your phone?</em></h2>
+<p>There’s no BRC account or cloud library. Playlists, searches, notes, favourites, history and progress stay on your device. Clearing app data or uninstalling can remove them. The app has no advertising or analytics SDK.</p>
+<p>Radio Browser receives station searches. The BBC and NTS receive programme requests. A recording lookup sends the artist and title to YouTube. Search, artwork and audio requests can go to YouTube or Google in advance. These providers can receive your IP address and request details. A Spotify search can open another app. It doesn’t edit your Spotify account.</p>
+<p>Downloading the APK or refreshing the independent repository contacts the store’s host. Read the <a href="https://apps.streamit2.me/source/PRIVACY.txt">privacy notice</a> for details.</p>
+</section>
+<section class="wrap section" id="help">
+<p class="label" id="faq">Troubleshooting</p><h2 id="troubleshooting">Need <em>a hand?</em></h2>
+<div class="text-cols split">
+<div><h3>Android won’t install BRC</h3><p>If Android reports a failed scan, harmful app, mismatched signature or device restriction, stop. Keep protection on. See the <a href="#safety">safety checks</a> or contact your device administrator. Don’t clear your library to fix a failed update.</p>
+<h3>Where is my show?</h3><p>Try another day or <b>7 days</b>. Check the broadcaster’s page for schedule changes. You can keep a note in Saved finds when a credit is missing.</p></div>
+<div><h3>Music won’t play</h3><p>Check your connection and Bluetooth output. Try a shorter search or <b>Retry current song</b>. Some services require sign-in or restrict a track. If saved audio stalls, clear only the temporary audio in Journey buffer.</p>
+<h3>Contact the team</h3><p><a href="mailto:blackyt@streamit2.me?subject=BRC%20Android%20support">Email BRC support</a> with your Android version, BRC version, phone model and exact warning. Leave out passwords, private links and playlists.</p></div>
+</div>
+</section>
+</main>
+<footer class="dark" id="about"><div class="wrap section">
+<h2>Blackbird <em>Radio Club</em></h2>
+<p id="disclaimer">BRC is an independent educational project by Unsigned Media Ltd. YouTube, Google, NewPipe, Spotify and the broadcasters have no affiliation with BRC. Respect platform terms, access restrictions, copyright and creators’ rights. Third-party music, broadcasts and brands remain with their rights holders.</p>
+<p id="contributing">The Android source and original station artwork are available under <a href="https://apps.streamit2.me/source/GPL-3.0.txt">GPL-3.0-or-later</a>. See the <a href="https://apps.streamit2.me/source/NOTICE.txt">credits</a> and <a href="https://apps.streamit2.me/source/">source and build instructions</a>. To contribute, <a href="mailto:blackyt@streamit2.me?subject=Contributing%20to%20BRC">contact the BRC team</a>.</p>
+<nav class="chapters" aria-label="More links"><a href="#top">Back to top</a><a href="https://blackyt.streamit2.me/">BRC website</a><a href="https://apps.streamit2.me/blackbird-radio-club/">Current app</a></nav>
+</div></footer>
+<script id="guide-code">(() => {
+  'use strict'
+  // Capture the parsed article before interactions or hosting tools append anything.
+  const fileName = 'BRC-Android-Guide.html'
+  const source = '<!DOCTYPE html>\n' + document.documentElement.outerHTML
+  const status = document.getElementById('file-status')
+  const save = document.getElementById('save')
+  const share = document.getElementById('share')
+  function download(message) {
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(new Blob([source], {type:'text/html;charset=utf-8'}))
+    link.href = url
+    link.download = fileName
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 60000)
+    status.textContent = message
+  }
+  save.addEventListener('click', () => download('Look in Downloads for BRC-Android-Guide.html. Open it in a browser to read offline.'))
+  share.addEventListener('click', async () => {
+    try {
+      const files = [new File([source], fileName, {type:'text/html'})]
+      if (!navigator.share || !navigator.canShare?.({files})) throw new Error('Use download')
+      await navigator.share({files, title:'Blackbird Radio Club · Android guide'})
+      status.textContent = 'Share sheet closed.'
+    } catch (problem) {
+      if (problem.name === 'AbortError') status.textContent = 'Sharing cancelled.'
+      else download('Attach BRC-Android-Guide.html from Downloads to your message.')
+    }
+  })
+  document.documentElement.classList.add('enhanced')
+  function openTarget() {
+    const target = document.getElementById(location.hash.slice(1))
+    const disclosure = target?.closest('details')
+    if (disclosure) disclosure.open = true
+  }
+  window.addEventListener('hashchange', openTarget)
+  openTarget()
+})()</script></body></html>

@@ -1,4 +1,12 @@
-# BlackYT educational Android promo
+# Blackbird Radio Club films
+
+## Stay in the Flow
+
+[Watch on the BRC website](https://blackyt.streamit2.me/#watch) · [Film file](../website/assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4) · [English captions](../website/assets/flow-captions.vtt)
+
+The website’s original 60-second film shows the app under its earlier name. It covers search, saved episodes, the queue and screen-off listening. The music is [“Addicted To You” by Ezzy Elliott](https://soundcloud.com/ezzye-1/addicted-to-you), with synthetic narration by ElevenLabs. Use the [current installation guide](INSTALL.md) and [Music Radar tour](MUSIC-RADAR.md) for BRC 0.8.1.
+
+## Earlier educational film for BlackYT v0.5.1
 
 [MP4 film](https://github.com/ezzye/BlackYT/releases/download/v0.5.1/BlackYT-Promo-60s-Portrait.mp4) · [Portable offline HTML](https://github.com/ezzye/BlackYT/releases/download/v0.5.1/BlackYT-promo.html) · [English captions](BlackYT-promo-captions.srt)
 
@@ -12,4 +20,4 @@ Narration: ElevenLabs Jamie - Upbeat British Ad Voice, Eleven v4, synthetic stoc
 
 The owner approved the storyboard and revised ElevenLabs preview before export. The delivery is H.264/AAC stereo, 1080×1920, 30 fps, with burned-in English captions; a separate SRT is provided. All 1,800 video frames decode without reported errors. The actual encoded output was inspected across all eight scenes; final loudness is about −15.8 LUFS with −2.5 dBFS true peak. These are technical checks, separate from playback acceptance on every device.
 
-BlackYT is an independent educational project. Use lawfully, respect creators’ rights and applicable platform terms. See the project [disclaimer](../DISCLAIMER.md). Android only; an iOS app is planned for later with no release date.
+BRC is an independent educational project. Use lawfully, respect creators’ rights and applicable platform terms. See the project [disclaimer](../DISCLAIMER.md). The current release is for Android only.
