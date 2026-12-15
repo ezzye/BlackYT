@@ -1,19 +1,22 @@
-# BlackYT product website
+# Blackbird Radio Club for Android
 
-Public product site: https://blackyt.streamit2.me/
+[Public website](https://blackyt.streamit2.me/) · [Music Radar](https://blackyt.streamit2.me/#radar) · [Play Protect and streaming](https://blackyt.streamit2.me/#safety) · [Android guide](https://blackyt.streamit2.me/BRC-Android-Guide.html)
 
-Buildless static site. `index.html` contains the page, styling and small guide-sharing enhancement. It works without a JavaScript framework. Assets are local so the promo does not load a third-party video player; it is fetched only when the visitor starts it.
+The product site belongs to Unsigned Media Ltd. The current release is BRC 0.8.1, build 80, for Android 8.0 and later. The [official installer and notes](https://apps.streamit2.me/blackbird-radio-club/), [open source](https://apps.streamit2.me/source/) and [independent F-Droid repository](https://apps.streamit2.me/fdroid/) are on Unsigned Media Apps. The Android package stays `uk.blackyt.app` for in-place updates. Retain the domain, support email, old bookmarks and historical releases.
 
-## Edit and preview
+## Preview
 
-From the repository root, edit `website/index.html`, then run `python3 -m http.server 8000 --directory website` and open http://localhost:8000/. Keep the Android-only statement, accurate current release filename and version, install instructions, GPL/source links, lawful-use disclaimer and privacy qualifications.
+Serve the static site from the repository root with `python3 -m http.server 8000 --bind 127.0.0.1 --directory website` and open [the local preview](http://127.0.0.1:8000/). The installation links, five-step tour, help, film, captions and guide are accessible without scripting. Scripts add keyboard and touch navigation, image enlargement and file sharing.
 
-The promo is the approved `BlackYT-Stay-in-the-Flow-FIXED-v3.mp4`. Preserve its credits. Captions are in `assets/flow-captions.vtt`. Screenshot captions identify earlier-version previews. The offline installation guide is a complete local HTML file downloaded from the signed app release; refresh it with the [guide generator](../android/docs/RELEASE.md#update-the-offline-guide).
+## Release checklist
 
-## Publish
+1. Compare the newest approved signed index entry with the APK in the public listing. Check both index formats, the package, Android minimum, version, build, signer, hash, size, download name and corresponding source tag. Keep the app signing certificate separate from the repository fingerprint. Retain the original keys and package. Stop on any mismatch.
+2. Update the three APK links, social previews, structured data, installer text, source links, checksums and notices in `website/index.html` and the standalone template in `website/guide-source/guide.html`. Check the name saved by a browser. GitHub also offers the [same signed BRC 0.8.1 file](https://github.com/ezzye/BlackYT/releases/tag/v0.8.1). Follow the [release checks](../android/docs/RELEASE.md) and preserve the earlier download aliases.
+3. Keep the Chrome warning and Play Protect result separate. The download prompt was cancelled. A different installation from our F-Droid repository produced the recorded Play Protect result. Keep each statement scoped to the exact release, test device and date. Remove the statement and screenshot when the tested bytes change unless new evidence is available. Describe genuine warnings separately from copyright, streaming and distribution rules. No test is a guarantee.
+4. Use public Android screens without personal details. Check episode date, song, mix, bookmarks and Library. The original film and its verbatim captions are historical. Keep their credits and the link to current installation instructions. The bird and station artwork retain the [app licence](https://apps.streamit2.me/source/GPL-3.0.txt) and [attribution](https://apps.streamit2.me/source/NOTICE.txt).
+5. Run `python3 website/guide-source/build.py` with Python 3.9 or later. This embeds the local illustrations, refreshes the content-addressed download, pins its digest in the sharing script and updates script and stylesheet cache keys. The raw file has a .bin extension because the web host can add markup to HTML. Save and Share return the original HTML. Run `python3 website/guide-source/build.py --check` and compare saved, shared and offline bytes. The guide template should keep browser-normalised HTML with no trailing newline after the closing tag.
+6. Update the sitemap and refresh asset version suffixes after replacing images. Scan the rendered installation QR to open the website’s install section. The F-Droid QR must contain the HTTPS repository URL with the verified fingerprint. Check the F-Droid link and its manual fallback. No signing material, test logs or personal screenshots belong here.
+7. Run `python3 android/tools/package-guide.py --check` from the repository root to verify the other offline copies. Test at narrow phone and desktop widths with touch, keyboard and scripting disabled. Check all five tour steps, the image dialog, help, captions, current support links, update instructions, Play Protect section, old guide bookmarks and new downloads. Test the guide offline. Keep the established Android distribution and the website deployment independent.
+8. Publish to the existing public project with the same domain and hosting configuration. Recheck anonymous responses, downloads and checksums on the public address. Preserve the previous managed version for rollback.
 
-The managed Sites checkout uses `dist/` and retains its identity in `.openai/hosting.json`; this public folder mirrors the contents of that `dist/` directory. Copy edits back into the existing managed checkout before publishing. Use the installed Sites skill and source-workflow helper to commit/push, package and save the exact source state before deploying a version. Never create a replacement Site or change the project ID for normal updates. Custom-domain DNS is managed in the existing streamit2.me Route53 hosted zone; preserve unrelated records and mail settings.
-
-In this source version the download buttons use the [signed GitHub APK](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) and [release notes](https://github.com/ezzye/BlackYT/releases/latest). There is no need to put a new APK in Git. The v0.8.0 installer is 7,262,045 bytes (code 79). Check the [hashes and signing certificate](../android/docs/RELEASE.md). Confirm the deployed site separately before identifying its download as current.
-
-No browser analytics, advertising script, external font, signup or cloud library is added by this static page. Hosting providers still process ordinary network requests.
+The website mirror follows the managed public site. A GitHub commit alone does not change the deployed website. Its historical Android files are retained separately.

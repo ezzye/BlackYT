@@ -1,6 +1,6 @@
 # Legacy Termux + Chrome PWA (v0.2.0)
 
-For BlackYT on Android, use the [current installation guide](INSTALL.md). This page documents the retired BlackYT Phone setup. The public v0.2.0 release used Termux for its Python/Node runtime and Chrome for the separate **BlackYT Phone** icon. Its audio and device evidence belongs to that older route, not to the native APK.
+For Blackbird Radio Club (BRC) on Android, use the [current installation guide](INSTALL.md). This page documents the retired BlackYT Phone setup. The public v0.2.0 release used Termux for its Python/Node runtime and Chrome for the separate **BlackYT Phone** icon. Its audio and device evidence belongs to that older route, not to the native APK.
 
 ## How the legacy route works
 

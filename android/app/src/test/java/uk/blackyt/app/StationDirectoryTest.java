@@ -112,7 +112,7 @@ public class StationDirectoryTest {
         await(client);
         assertEquals(1,requests.get());
         assertEquals("all.api.radio-browser.info",rq.get().url().host());
-        assertTrue(rq.get().header("User-Agent").startsWith("BlackYT/"));
+        assertTrue(rq.get().header("User-Agent").startsWith("BlackbirdRadioClub/"));
         assertEquals("One",result.get().get(0).name);
     }
 

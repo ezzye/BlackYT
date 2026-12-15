@@ -76,7 +76,7 @@ public final class YouTubeRepository {
                     requireGoogleVideoUrl(request.url().uri().toString());
                     okhttp3.Response response = chain.proceed(request);
                     Diagnostics.event("audio",request.url().host()+" status="+response.code()+" type="+response.header("Content-Type","unknown"));
-                    android.util.Log.i("BlackYTNetwork", "audio host=" + request.url().host() + " status=" + response.code() + " type=" + response.header("Content-Type", "unknown"));
+                    android.util.Log.i("BRCNetwork", "audio host=" + request.url().host() + " status=" + response.code() + " type=" + response.header("Content-Type", "unknown"));
                     return response;
                 })
                 .build();
@@ -322,7 +322,7 @@ public final class YouTubeRepository {
             return new SearchPage(tracks, next, suggestion);
         } catch (Exception failure) {
             Diagnostics.failure("search-error",failure);
-            if (BuildConfig.DEBUG) android.util.Log.w("BlackYTNetwork", "Search error=" + failure.getClass().getSimpleName());
+            if (BuildConfig.DEBUG) android.util.Log.w("BRCNetwork", "Search error=" + failure.getClass().getSimpleName());
             throw new IOException("YT search failed. Check your connection and retry.");
         }
     }
@@ -370,7 +370,7 @@ public final class YouTubeRepository {
             throw e;
         } catch (Exception failure) {
             Diagnostics.failure("resolve-error",failure);
-            if (BuildConfig.DEBUG) android.util.Log.w("BlackYTNetwork", "Resolve error=" + failure.getClass().getSimpleName());
+            if (BuildConfig.DEBUG) android.util.Log.w("BRCNetwork", "Resolve error=" + failure.getClass().getSimpleName());
             throw new IOException("YT stream resolution failed. Check your connection and retry.", failure);
         }
     }
@@ -596,7 +596,7 @@ public final class YouTubeRepository {
                 builder.method(method, body);
                 try (okhttp3.Response response = client.newCall(builder.build()).execute()) {
                     Diagnostics.event("extract",response.request().url().host()+" status="+response.code());
-                    if (BuildConfig.DEBUG) android.util.Log.i("BlackYTNetwork", "extract host=" + response.request().url().host() + " status=" + response.code());
+                    if (BuildConfig.DEBUG) android.util.Log.i("BRCNetwork", "extract host=" + response.request().url().host() + " status=" + response.code());
                     String responseBody = response.body() == null ? "" : response.body().string();
                     return new Response(response.code(), response.message(),
                             response.headers().toMultimap(), responseBody,

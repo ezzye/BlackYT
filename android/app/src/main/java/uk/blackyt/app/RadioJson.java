@@ -51,7 +51,7 @@ final class RadioJson {
                 || ("www.nts.live".equals(url.host()) && url.encodedPath().startsWith("/api/v2/shows/"))))
             throw new IllegalArgumentException("Expected a radio metadata address.");
         cancel();
-        Request request = new Request.Builder().url(url).header("User-Agent","BlackYT/" + BuildConfig.VERSION_NAME)
+        Request request = new Request.Builder().url(url).header("User-Agent","BlackbirdRadioClub/" + BuildConfig.VERSION_NAME)
                 .header("Accept","application/json").build();
         active = calls.newCall(request);
         active.enqueue(new Callback() {

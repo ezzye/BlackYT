@@ -702,7 +702,7 @@ final class RadarPage {
                 card.addView(playlistButton(f),a.lp(-1,-2,3,8,3,0));
             if (!f.query().isEmpty()) {
                 LinearLayout lookup = a.row();
-                lookup.addView(action("Find in BlackYT", "Find in BlackYT: " + f.query(), true, () -> search.accept(f.query())), weight());
+                lookup.addView(action("Find in BRC", "Find in BRC: " + f.query(), true, () -> search.accept(f.query())), weight());
                 lookup.addView(external("Spotify", "Search Spotify for " + f.query(), RadarLinks.spotify(f.query()), false), weight());
                 card.addView(lookup, a.lp(-1, -2, 0, 10, 0, 0));
             }

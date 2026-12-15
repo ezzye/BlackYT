@@ -263,7 +263,7 @@ public final class DiscoveryUiDeviceTest {
     }
     private void capture(String name) throws Exception {
         String heading = name.contains("search") ? "Search" : name.contains("player") ? "Now Playing"
-                : name.contains("queue") ? "Queue" : "BlackYT";
+                : name.contains("queue") ? "Queue" : "Blackbird Radio Club";
         main(() -> { assertHeadingBelowStatusBar(heading); return true; });
         Bitmap bitmap=main(() -> {
             layoutOwnContent();

@@ -197,7 +197,7 @@ public final class RadarDeviceTest {
         assertTrue(hasText("At 23:40"));
         assertTrue(hasText("Vocal over breakbeat"));
         capture("finds");
-        click("Find in BlackYT: Nina Simone Come Ye");
+        click("Find in BRC: Nina Simone Come Ye");
         assertEquals("Nina Simone Come Ye", main(() -> input("Search songs").getText().toString()));
         await(() -> mainUnchecked(() -> !((Boolean) read("activeSearch"))), 50000, "Music search did not finish");
         String summary = main(() -> "status=" + read("statusMessage") + " active=" + read("activeSearch")
@@ -1202,14 +1202,14 @@ public final class RadarDeviceTest {
         try {
             context.startActivity(intent);
             Activity next = monitor.waitForActivityWithTimeout(12000);
-            assertNotNull("BlackYT did not open", next);
-            assertNotSame("Expected a fresh BlackYT activity", activity, next);
+            assertNotNull("BRC did not open", next);
+            assertNotSame("Expected a fresh BRC activity", activity, next);
             activity = next;
         } finally { inst.removeMonitor(monitor); }
         settle();
         assertSame("A test must never use personal Radar data", store, read("radarStore"));
         assertSame("A test must never use personal playlists", music, read("playlists"));
-        assertTrue("No active BlackYT window", mainUnchecked(() -> !activity.isDestroyed()
+        assertTrue("No active BRC window", mainUnchecked(() -> !activity.isDestroyed()
                 && activity.getWindow().getDecorView().isAttachedToWindow()));
     }
 

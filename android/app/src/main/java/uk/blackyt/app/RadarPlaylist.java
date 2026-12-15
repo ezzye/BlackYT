@@ -277,7 +277,7 @@ final class RadarPlaylist {
 
     private void destinations() {
         List<Playlist> playlists = store.list();
-        label("Choose a BlackYT playlist");
+        label("Choose a BRC playlist");
         if (playlists.size() < PlaylistStore.MAX_PLAYLISTS)
             button("＋ New playlist","Create a playlist with this track",playlists.isEmpty(),() -> create(""));
         else hint("Your playlist limit is reached. Choose an existing one.");

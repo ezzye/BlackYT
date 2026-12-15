@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /downloads/
 Sitemap: https://blackyt.streamit2.me/sitemap.xml

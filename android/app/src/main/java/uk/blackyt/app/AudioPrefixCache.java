@@ -28,7 +28,7 @@ final class AudioPrefixCache {
             new java.util.concurrent.atomic.AtomicInteger();
     private static final java.util.concurrent.ExecutorService maintenance =
             java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-                Thread thread = new Thread(r, "BlackYT-audio-cache-maintenance");
+                Thread thread = new Thread(r, "BRC-audio-cache-maintenance");
                 thread.setDaemon(true);
                 return thread;
             });

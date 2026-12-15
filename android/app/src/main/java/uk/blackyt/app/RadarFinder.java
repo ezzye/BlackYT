@@ -346,7 +346,7 @@ final class RadarFinder {
                     .addQueryParameter("q",query + " radio show catch up official site").build().toString();
             rows.items.add(() -> page.external("Search Google for shows",query,url,false));
         }
-        hint("Open a BBC schedule to search by presenter. On another website, share a show page to BlackYT and choose Favourite show.");
+        hint("Open a BBC schedule to search by presenter. On another website, share a show page to Blackbird Radio Club and choose Favourite show.");
     }
 
     private void bbcRows(String query, boolean full) {
@@ -441,7 +441,7 @@ final class RadarFinder {
         if (!busy && query.length()>=2 && !query.contains("://")) {
             rows.items.add(() -> page.external("Search Google instead",query,
                     StationDirectory.webSearch(query,uk),false));
-            hint("Found the right page? Share it to BlackYT and choose Add station.");
+            hint("Found the right page? Share it to Blackbird Radio Club and choose Add station.");
         }
     }
 

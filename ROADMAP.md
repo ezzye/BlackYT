@@ -1,9 +1,16 @@
-# Roadmap
+# Blackbird Radio Club for Android
 
-The current native release is v0.5.1 (versionCode 51). It includes Home/Search/Library/Queue navigation, Android Share/Open handling for supported YT links with timestamps and preview-before-play, Music/All videos/Creators discovery, paged creator Videos, locally saved episodes and creators, and editable Explore topics.
+## Available in 0.8.1
 
-Saved episodes retain listening progress and restart from the beginning when 30 seconds or less remain. Saved creators fetch their latest videos when opened. Library data and Explore edits stay on the phone, with no account or cloud sync and no offline audio. Existing music search, queue, direct streaming, and Media3 background playback are preserved.
+[Blackbird Radio Club (BRC)](https://blackyt.streamit2.me/) is the new name for the Android app. Build 80 keeps the existing package, signing identity and local library. **About** links to privacy and source information.
 
-Spoken videos are discovered through All videos search, shareable YT links, and creator browsing. They are not classified by a podcast detector. BlackYT does not include a podcast directory, RSS feeds, or subscriptions.
+- [Music Radar](docs/MUSIC-RADAR.md) lets you add stations and shows, follow favourites, browse BBC schedules and use available BBC and NTS episode credits. Choose a recording for a playlist or bookmark a find.
+- Search, creator pages, supported shared links, editable Explore topics and saved episodes help you return to music and spoken videos. Playback can continue with the screen off.
+- The [Journey buffer](docs/JOURNEY-BUFFER.md) can prepare audio temporarily for gaps in coverage. There is no cloud library.
+- [Install or update](docs/INSTALL.md) from Unsigned Media Apps or GitHub. The independent Unsigned Media repository also works with the F-Droid client.
 
-An iOS app for iPhone and iPad is planned for later; there is no release date. BlackYT remains Android only today.
+## Distribution and platform plans
+
+The published app is for Android 8.0 and later. The presence of an independent F-Droid repository doesn’t establish acceptance into F-Droid’s main catalogue. No Google Play or iOS release date is announced.
+
+[See the release history](docs/HISTORY.md) or [suggest an improvement](CONTRIBUTING.md). Include the station, show or listening situation you want BRC to support.

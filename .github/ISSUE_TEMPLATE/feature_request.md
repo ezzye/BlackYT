@@ -14,4 +14,4 @@ assignees: ""
 
 ## Examples or alternatives (optional)
 
-Please discuss substantial changes before starting a large implementation. BlackYT is Android only today. Keep personal information and credentials out of public issues.
+Please discuss substantial changes before starting a large implementation. Blackbird Radio Club (BRC) is currently available on Android. Keep personal information and credentials out of public issues.

@@ -28,10 +28,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Native foreground audio playback for BlackYT-owned queue items. */
+/** Native foreground audio playback for BRC-owned queue items. */
 @UnstableApi
 public final class PlaybackService extends MediaSessionService {
-    private static final String TAG = "BlackYTPlayback";
+    private static final String TAG = "BRCPlayback";
     private ExoPlayer player;
     private MediaSession session;
     private ListeningStore listening;
@@ -124,7 +124,7 @@ public final class PlaybackService extends MediaSessionService {
 
             @Override public void onPlaybackStateChanged(int state) {
                 if (state == Player.STATE_READY || state == Player.STATE_ENDED) { waitingForConnection = false; retryDeadlineMs = 0; }
-                if (BuildConfig.DEBUG) Log.i(TAG, "BlackYTPlayback:state state=" + stateName(state)
+                if (BuildConfig.DEBUG) Log.i(TAG, "BRCPlayback:state state=" + stateName(state)
                         + " isPlaying=" + player.isPlaying() + " mediaId=" + safeCurrentMediaId()
                         + " positionMs=" + player.getCurrentPosition());
             }
@@ -143,7 +143,7 @@ public final class PlaybackService extends MediaSessionService {
             @Override public void onIsPlayingChanged(boolean isPlaying) {
                 cacheRecovery.playing(isPlaying, android.os.SystemClock.elapsedRealtime());
                 saveCurrentProgress();
-                if (BuildConfig.DEBUG) Log.i(TAG, "BlackYTPlayback:state state=" + stateName(player.getPlaybackState())
+                if (BuildConfig.DEBUG) Log.i(TAG, "BRCPlayback:state state=" + stateName(player.getPlaybackState())
                         + " isPlaying=" + isPlaying + " mediaId=" + safeCurrentMediaId()
                         + " positionMs=" + player.getCurrentPosition());
             }
@@ -343,7 +343,7 @@ public final class PlaybackService extends MediaSessionService {
                     .setUri(spec.uri).build();
             return NativeMediaItems.parse(item);
         } catch (RuntimeException invalid) {
-            throw new IOException("Only BlackYT queue items can be played.");
+            throw new IOException("Only BRC queue items can be played.");
         }
     }
 
@@ -398,7 +398,7 @@ public final class PlaybackService extends MediaSessionService {
             } catch (RuntimeException invalid) {
                 Log.w(TAG, "Rejected unsupported queue media items");
                 return Futures.immediateFailedFuture(
-                        new IllegalArgumentException("Only BlackYT YT queue items are supported."));
+                        new IllegalArgumentException("Only BRC queue items are supported."));
             }
         }
     }

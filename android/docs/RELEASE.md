@@ -1,76 +1,119 @@
-# Check and build BlackYT for Android
+# Verify Blackbird Radio Club 0.8.1
 
-For a phone install, start with the [illustrated installation steps](../../docs/INSTALL.md). The commands below are optional.
+[Install on your phone](../../docs/INSTALL.md) · [GitHub release](https://github.com/ezzye/BlackYT/releases/tag/v0.8.1) · [Store verification](https://apps.streamit2.me/blackbird-radio-club/#verify) · [Test record](verification-v0.8.1.json)
+
+GitHub and Unsigned Media Apps distribute the **same signed APK**. This page covers build 80 only. Compare every value with the release you actually downloaded.
 
 ## Check the APK
 
-This page describes **[v0.8.0](https://github.com/ezzye/BlackYT/releases/tag/v0.8.0)**. Keep the files and hashes for the same version together. The [latest APK](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk) will change when a later version ships.
-
-| Item | v0.8.0 |
+| Property | BRC 0.8.1 |
 | --- | --- |
-| Installer | [BlackYT.apk](https://github.com/ezzye/BlackYT/releases/download/v0.8.0/BlackYT.apk) · 7,262,045 bytes |
-| Application ID | `uk.blackyt.app` |
-| Android | 8.0 (API 26) and newer |
-| Version | `0.8.0-native` · versionCode 79 |
-| APK SHA-256 | `9a2026a1c3ed0d44998be3bb152571e01f5801b813ce00c4d5d92e47ac16d9a4` |
+| GitHub | [Blackbird-Radio-Club-0.8.1.apk](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/Blackbird-Radio-Club-0.8.1.apk) |
+| Unsigned Media Apps | [uk.blackyt.app_80.apk](https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk) |
+| Package | `uk.blackyt.app` |
+| Android | 8.0 (API 26) or newer · target API 36 |
+| Version | `0.8.1` · versionCode `80` |
+| Length | 7,261,741 bytes |
+| APK SHA-256 | `355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3` |
 | Signing certificate SHA-256 | `6a475af54a417cdcf425f38bd599227d29b6cd8d4e31ddc1346fe00d475bacf8` |
-| Contents | [Source at the tag](https://github.com/ezzye/BlackYT/tree/v0.8.0/android) · [Licence](../LICENSE) · [Notices](../NOTICE) · [Test report](verification-v0.8.0.json) |
+| Android source revision | [7be1cab862ec1bf8364946d57949805b6f12c326](https://github.com/ezzye/BlackYT/commit/7be1cab862ec1bf8364946d57949805b6f12c326) |
+
+The store URL ends with the package ID and build number. The browser normally saves the file as **Blackbird-Radio-Club-0.8.1.apk**. GitHub also provides `BlackYT.apk` and `BlackYT-Android-Guide.html` so previous download links keep working. They contain the same bytes as the current APK and illustrated guide respectively. You only need one installer.
 
 ### Check the download
 
-Download the [APK](https://github.com/ezzye/BlackYT/releases/download/v0.8.0/BlackYT.apk) and [SHA256SUMS.txt](https://github.com/ezzye/BlackYT/releases/download/v0.8.0/SHA256SUMS.txt). The checksum file also covers the [offline guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.0/BlackYT-Android-Guide.html). For just the APK, run one of these commands from its folder and compare the result with the **APK SHA-256** above.
+Use [SHA256SUMS.txt](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/SHA256SUMS.txt) and the [publisher’s file details](https://blackyt.streamit2.me/#verify). Run the appropriate command in the download folder.
 
 | Platform | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\BlackYT.apk` |
-| macOS | `shasum -a 256 BlackYT.apk` |
-| Linux | `sha256sum BlackYT.apk` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\Blackbird-Radio-Club-0.8.1.apk` |
+| macOS | `shasum -a 256 Blackbird-Radio-Club-0.8.1.apk` |
+| Linux | `sha256sum Blackbird-Radio-Club-0.8.1.apk` |
 
 ### Check the signer
 
-With Android SDK Build Tools on your path, run this command against the downloaded file.
+With [Android SDK Build Tools](https://developer.android.com/tools/apksigner) on your path, run
 
 ```sh
-apksigner verify --verbose --print-certs BlackYT.apk
+apksigner verify --verbose --print-certs Blackbird-Radio-Club-0.8.1.apk
+aapt dump badging Blackbird-Radio-Club-0.8.1.apk
 ```
 
-Check that verification succeeds and compare **Signer #1 certificate SHA-256 digest** with the signing certificate above. Android’s [apksigner reference](https://developer.android.com/tools/apksigner) describes this check. The previous [v0.7.0-rc5 installer](https://github.com/ezzye/BlackYT/releases/download/v0.7.0-rc5/BlackYT-Android-v0.7.0-rc5.apk) has the same signer. You can use a previously trusted copy for comparison.
+Check the SHA-256 **certificate** digest and package against the table. The original certificate still carries the earlier project name. The previous [0.8.0 build 79 record](verification-v0.8.0.json) lists the same signer. The [F-Droid repository fingerprint](../../docs/INSTALL.md#f-droid-updates) authenticates the catalogue and is a different value.
 
-The file hash identifies one exact download. The signing certificate identifies the key used for updates. A checksum on the same website alone cannot prove who published the file. **Stop on a mismatch.** Keep your installed copy and report the error without sharing personal data. See [Android app signing](https://developer.android.com/studio/publish/app-signing).
+**Stop on any mismatch, failed check or harmful-app warning.** Keep Play Protect on. The file digest identifies these exact bytes. The certificate identifies the signer. Neither proves a file is safe on every device. [What the two warnings mean](../../docs/INSTALL.md#chrome-and-play-protect)
 
 ## Build from source
 
-Follow the [Java and Android SDK setup](../README.md#build-from-source). Use a clean checkout for an independent build. You can run the checks below on a computer without connecting a phone.
+The [full GitHub tag](https://github.com/ezzye/BlackYT/tree/v0.8.1) includes the website, documentation, Android project and older prototypes. All 147 files from the standalone Android revision are present unchanged under `android/`, alongside extra documentation and tools. The [Android licence](../LICENSE), [notices](../NOTICE) and [privacy statement](../PRIVACY.md) travel with that source.
+
+Use JDK 17, Android SDK Platform 36, Build Tools 35.0.0 and the included Gradle 8.13 wrapper. Set `ANDROID_HOME` to your SDK. The first build needs the repositories declared in [settings.gradle](../settings.gradle). No release key or API key is required.
+
+For normal development start at the repository root. On Windows use `gradlew.bat`.
 
 ```sh
-git clone --depth 1 --branch v0.8.0 https://github.com/ezzye/BlackYT.git
-cd BlackYT/android
-./gradlew :app:testDebugUnitTest :app:testReleaseUnitTest :app:lintRelease
-./gradlew :app:assembleDebug :app:assembleRelease
+cd android
+./gradlew --no-daemon :app:testDebugUnitTest :app:testReleaseUnitTest :app:lintRelease
+./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
 ```
 
-Without private signing configuration, Gradle produces a debug APK and an unsigned release APK. The debug key is different from the official key. Use a separate emulator for development. Keep the official copy and library on your phone.
+Use a separate test device or emulator for the debug build. The release task outputs an **unsigned** APK in `app/build/outputs/apk/release/`. Never replace an installed production library with a debug build. [Device testing notes](../../CONTRIBUTING.md#testing-on-android)
 
-The Android project uses the Gradle wrapper, Google’s Maven repository, Maven Central and JitPack. A first build requires network access. The [verification record](verification-v0.8.0.json) explains the comparison of the signed and unsigned contents. Differences in the toolchain, archives and signing can change the final bytes.
+## Reproduce the store build
+
+The Android build records its Git revision inside `META-INF/version-control-info.textproto`. A build in the combined repository’s subdirectory or an extracted ZIP can produce different metadata. Use the original Android revision as the root of its own Git checkout for a byte comparison. Both the GitHub project history and the [store’s standalone source repository](https://apps.streamit2.me/source/) include that exact commit.
+
+```sh
+git clone --no-checkout https://github.com/ezzye/BlackYT.git brc-source
+cd brc-source
+git switch --detach 7be1cab862ec1bf8364946d57949805b6f12c326
+./gradlew --no-daemon :app:assembleRelease
+```
+
+Alternatively, download [the Git bundle](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BlackbirdRadioClub-0.8.1.bundle), check its digest and clone that file with `git clone BlackbirdRadioClub-0.8.1.bundle brc-source`. Check that `git rev-parse HEAD` returns the revision above. The [standalone ZIP](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BlackbirdRadioClub-0.8.1.zip) is convenient for inspection but omits the Git history.
+
+The unsigned APK’s expected SHA-256 is `b609ff5cc1469d42eeaba8c0e1aa457e5cc92409d60d4555987d93b859b2f0ef`. The [published reproduction result](https://apps.streamit2.me/source/reproducible-0.8.1.json) records both hashes.
+
+To compare it with the signed store download, place the verified APK in the parent directory of `brc-source`. With F-Droid’s `fdroidserver` 2.4.6 installed in your Python environment and `apksigner` on your path, run the following in `brc-source`. This uses the existing public signature for verification. It needs no private signing material.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from fdroidserver import apksigcopier
+import hashlib, subprocess
+
+signed = Path("../Blackbird-Radio-Club-0.8.1.apk")
+built = Path("app/build/outputs/apk/release/app-release-unsigned.apk")
+expected = "355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3"
+if hashlib.sha256(signed.read_bytes()).hexdigest() != expected:
+    raise SystemExit("Wrong reference APK")
+subprocess.run(["apksigner", "verify", str(signed)], check=True)
+with TemporaryDirectory() as folder:
+    check = Path(folder) / "comparison.apk"
+    apksigcopier.do_copy(str(signed), str(built), str(check),
+                         v1_only=None, exclude=apksigcopier.exclude_meta)
+    subprocess.run(["apksigner", "verify", str(check)], check=True)
+    if check.read_bytes() != signed.read_bytes():
+        raise SystemExit("The files differ")
+    print("Exact match", expected)
+PY
+```
 
 ## Update the offline guide
 
-From the repository root, edit [the guide source](guide.html.in) and its images. Use Python 3.9 or newer.
+Edit [the guide template](../../website/guide-source/guide.html) and [the website](../../website/index.html) together. Use the [website checklist](../../website/README.md). From the full repository root, run
 
 ```sh
 python3 android/tools/package-guide.py
 python3 android/tools/package-guide.py --check
 ```
 
-The script embeds the local images and writes identical offline copies to `README.html`, `android/docs/native-android.html` and `website/BlackYT-Android-Guide.html`. The last file also ships as the GitHub guide. Editing this repository does not deploy the product website. Test at phone width with the network off. Check Save HTML, reopening the saved copy and the file-sharing fallback.
+The command uses the website generator, checks the app version, installer, file hash and signer, and keeps the root and Android HTML copies identical. The old website guide path redirects to the current one. Release downloads under both guide names contain the full standalone document.
 
 ## Publish an update
 
-1. Increase the Android version code and name. Build from the reviewed sources. Use the existing release key privately, keep it out of Git, and verify the signer against the previous trusted APK.
-2. Check both unit test variants, release lint and a data-preserving upgrade. Record the limits of the device checks. Refresh the version, screenshots, checksums and linked verification record.
-3. Name the **single signed installer** `BlackYT.apk`. Keep the APK in GitHub Releases. Keep the matching source, notices, build instructions and test results under its version tag.
-4. Place the APK and `BlackYT-Android-Guide.html` together. Run `shasum -a 256 BlackYT.apk BlackYT-Android-Guide.html > SHA256SUMS.txt` on macOS or use `sha256sum` on Linux.
-5. Attach those three files to a draft release for the reviewed commit. Check asset names and hashes before publishing it as Latest. Leave previous versions intact.
-6. In a signed-out browser, test the [release page](https://github.com/ezzye/BlackYT/releases/latest), [direct download](https://github.com/ezzye/BlackYT/releases/latest/download/BlackYT.apk), QR destination and guide. Recheck the downloaded bytes and signing certificate. [GitHub’s release links](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases) depend on the asset name staying the same.
-
-Corrections are welcome through [issues](https://github.com/ezzye/BlackYT/issues) or a [pull request](../../CONTRIBUTING.md).
+1. Verify the package, higher build number, original signing identity, matching source and both signed store indexes. Never expose keys, credentials or private device logs.
+2. Test fresh installation and in-place update on suitable test devices. Check saved data and record what actually ran. Keep Play Protect results specific to the file and test date.
+3. Publish the verified store file unchanged. Keep old download names available as identical copies. Refresh the illustrated guide, source files, verification record and checksums.
+4. Check the release tag and source revision independently. Download each asset without a GitHub login. Compare hashes, verify the APK signature and test the guide offline. A GitHub release does not deploy the website or publish a new F-Droid catalogue.

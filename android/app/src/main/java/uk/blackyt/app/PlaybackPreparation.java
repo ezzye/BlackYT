@@ -24,7 +24,7 @@ final class PlaybackPreparation {
     private static volatile PlaybackPreparation instance;
     private final Context context;
     private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(() -> { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND); r.run(); }, "BlackYT-prepare");
+        Thread t = new Thread(() -> { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND); r.run(); }, "BRC-prepare");
         t.setDaemon(true); return t;
     });
     private final Map<String, List<Candidate>> sources = new LinkedHashMap<>();
