@@ -8,7 +8,7 @@
 
 **Free and open source · Android 8.0+ · 7.26 MB · Build 80 · Unsigned Media Ltd**
 
-[BRC website](https://brc.streamit2.me/) · [Install or update](docs/INSTALL.md) · [Unsigned Media Apps](https://apps.streamit2.me/blackbird-radio-club/) · [F-Droid updates](docs/INSTALL.md#f-droid-updates) · [Verify the APK](android/docs/RELEASE.md) · [Save the illustrated guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html)
+[BRC website](https://brc.streamit2.me/) · [Watch the 57-second guide](https://brc.streamit2.me/#watch) · [Install or update](docs/INSTALL.md) · [Unsigned Media Apps](https://apps.streamit2.me/blackbird-radio-club/) · [F-Droid updates](docs/INSTALL.md#f-droid-updates) · [Verify the APK](android/docs/RELEASE.md) · [Save the illustrated guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html)
 
 **BlackYT is now Blackbird Radio Club.** Keep your current Android app installed and choose **Update** to keep your playlists, favourites and saved finds. If you already have BRC 0.8.1 from Unsigned Media Apps, you have the same signed file. There’s no need to install it again.
 

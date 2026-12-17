@@ -1,8 +1,18 @@
 # Blackbird Radio Club films
 
+## What was that tune?
+
+[Watch the 57-second guide](https://brc.streamit2.me/#watch) · [Download the MP4](https://brc.streamit2.me/assets/BRC-Three-Dots-Bounce.mp4) · [English steps](../website/assets/BRC-Three-Dots-Bounce.vtt)
+
+An illustrated radio and three bouncing dots lead into the actual BRC download page and Android screens. The film shows where to get the APK, how to read the prompts and how to move from a BBC Radio 1Xtra show to a BRC playlist. [Follow the example](MUSIC-RADAR.md) or [install the app](INSTALL.md). Keep Play Protect on and cancel if Android shows a warning.
+
+The music is a clean excerpt of [Three Dots Bounce by Posh Thug](https://soundcloud.com/ezzye-1/three-dots-bounce) on Ezzy Elliott’s SoundCloud. The full recording has explicit lyrics. The playlist example is “Aloe Vera (feat. Asake)” by Skepta. Only the film soundtrack is heard.
+
+This animated guide uses public UI screenshots, illustrated tap markers, BRC artwork, Bricolage Grotesque and DM Sans. The illustrated screen-off sequence shows the feature in use. The Android code licence does not grant reuse rights to music, cover art or third-party content.
+
 ## Stay in the Flow
 
-[Watch on the BRC website](https://brc.streamit2.me/#watch) · [Film file](../website/assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4) · [English captions](../website/assets/flow-captions.vtt)
+[Watch the original film](https://brc.streamit2.me/#original-film) · [Film file](../website/assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4) · [English captions](../website/assets/flow-captions.vtt)
 
 The website’s original 60-second film shows the app under its earlier name. It covers search, saved episodes, the queue and screen-off listening. The music is [“Addicted To You” by Ezzy Elliott](https://soundcloud.com/ezzye-1/addicted-to-you), with synthetic narration by ElevenLabs. Use the [current installation guide](INSTALL.md) and [Music Radar tour](MUSIC-RADAR.md) for BRC 0.8.1.
 

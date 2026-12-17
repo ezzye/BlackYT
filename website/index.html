@@ -24,7 +24,7 @@
   <meta name="twitter:image:alt" content="The BRC blackbird wearing headphones">
   <link rel="icon" href="assets/brc-bird.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brc-bird.png">
-  <link rel="stylesheet" href="assets/site.css?v=4ca83a4761">
+  <link rel="stylesheet" href="assets/site.css?v=831b0d9f9e">
   <script src="assets/site.js?v=bc75c021dd" defer></script>
   <script type="application/ld+json">
   {
@@ -52,6 +52,7 @@
     "softwareHelp": "https://brc.streamit2.me/BRC-Android-Guide.html"
   }
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Blackbird Radio Club — What was that tune?","description":"How to install BRC on Android, follow a radio show in Music Radar and add a track to your playlist. Featuring Three Dots Bounce by Posh Thug.","thumbnailUrl":"https://brc.streamit2.me/assets/BRC-Three-Dots-Bounce.jpg","uploadDate":"2026-12-17","duration":"PT57S","contentUrl":"https://brc.streamit2.me/assets/BRC-Three-Dots-Bounce.mp4","inLanguage":"en-GB"}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -84,6 +85,7 @@
         </div>
         <p class="download-note">Free · <a href="https://apps.streamit2.me/source/">Open source</a> · 7.26 MB · Android 8.0+</p>
         <p class="download-note download-help"><a href="#install">Install or update</a> <span>·</span> <a href="#safety">Chrome &amp; Play Protect</a></p>
+        <a class="quick-film" href="#watch"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="m10 7.5 7 4.5-7 4.5Z" stroke="none" fill="currentColor"/></svg> Watch how it works · 57 seconds</a>
       </div>
       <div class="hero-art">
         <img class="dial" width="760" height="760" src="assets/radar/dial.svg" alt="">
@@ -284,10 +286,31 @@
   </section>
 
   <section id="watch" class="watch light" aria-labelledby="watch-title">
-    <div class="wrap film-layout">
+    <div class="wrap film-layout premiere">
+      <div class="film-info">
+        <p class="label">BRC on Android · 57 seconds</p>
+        <h2 id="watch-title">What was <em>that tune?</em></h2>
+        <p class="intro">You remember the show. You missed the song title. Watch how to install BRC, open DJ Target’s tracklist on 1Xtra and save a song to your playlist.</p>
+        <p class="soundtrack"><span class="music-dots" aria-hidden="true"><i></i><i></i><i></i></span> <b>Film soundtrack</b><br><a href="https://soundcloud.com/ezzye-1/three-dots-bounce">Three Dots Bounce by Posh Thug</a><br>Listen on Ezzy Elliott’s SoundCloud. The full track has explicit lyrics.</p>
+        <p class="film-next"><a class="line-link" href="#install">Install BRC</a> <span aria-hidden="true">·</span> <a class="line-link" href="#radar">Try the five steps</a></p>
+      </div>
+      <figure class="film-player">
+        <video id="brc-film" controls playsinline preload="none" width="1080" height="1920" poster="assets/BRC-Three-Dots-Bounce.jpg" aria-label="How to install Blackbird Radio Club and find a radio track">
+          <source src="assets/BRC-Three-Dots-Bounce.mp4" type="video/mp4">
+          <track src="assets/BRC-Three-Dots-Bounce.vtt" kind="subtitles" srclang="en" label="English steps">
+          Use the link below to download the film.
+        </video>
+        <figcaption><a href="assets/BRC-Three-Dots-Bounce.mp4" download="BRC-Three-Dots-Bounce.mp4">Download the film</a><span>·</span>MP4, 19.3 MB</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="original-film" class="light film-archive" aria-labelledby="original-title">
+    <details class="wrap previous"><summary>Watch the original film · Stay in the Flow</summary>
+    <div class="film-layout">
       <div id="listen">
-        <p class="label">Watch the film · 60 seconds</p>
-        <h2 id="watch-title">Beyond <em>radio.</em></h2>
+        <p class="label">Original film · 60 seconds</p>
+        <h2 id="original-title">Beyond <em>radio.</em></h2>
         <p class="intro">BRC also plays music, interviews and talks from YouTube. Find a creator, save an episode and build a queue for your journey.</p>
         <p>See how search, your Library and screen-off listening work in <cite>Stay in the Flow</cite>. This original film shows the app under its earlier name.</p>
         <p class="legacy-note">Get the same signed BRC app from <a href="#install">Unsigned Media</a> or <a href="https://github.com/ezzye/BlackYT/releases/latest">GitHub</a>.</p>
@@ -303,6 +326,7 @@
         <figcaption>English captions <span>·</span> <a download="BRC-Stay-in-the-Flow.mp4" href="assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4">Download the film</a></figcaption>
       </figure>
     </div>
+    </details>
   </section>
 
   <section class="light info" id="use" aria-labelledby="use-title">
