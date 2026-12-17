@@ -2,7 +2,7 @@
 
 **Heard a song you want to keep?** Start with the station and show. When the broadcaster publishes a tracklist, you can go straight from a credit to a recording without typing a search.
 
-[Install BRC](INSTALL.md) · [Take the interactive tour](https://blackyt.streamit2.me/#radar) · [Save the illustrated guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html)
+[Install BRC](INSTALL.md) · [Take the interactive tour](https://brc.streamit2.me/#radar) · [Save the illustrated guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html)
 
 ## From 1Xtra to a playlist
 
@@ -46,4 +46,4 @@ BBC and NTS credits vary by episode. A replay can use the original broadcast’s
   <img src="../website/assets/radar/library.png" width="30%" alt="Playlists in the BRC Library">
 </p>
 
-[What stays on your phone](../android/docs/PRIVACY.md#music-radar) · [Missing shows or recordings](TROUBLESHOOTING.md#music-radar) · [Listening and playlists](https://blackyt.streamit2.me/#use)
+[What stays on your phone](../android/docs/PRIVACY.md#music-radar) · [Missing shows or recordings](TROUBLESHOOTING.md#music-radar) · [Listening and playlists](https://brc.streamit2.me/#use)

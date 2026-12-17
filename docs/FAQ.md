@@ -1,6 +1,6 @@
 # Blackbird Radio Club questions
 
-[Install or update](INSTALL.md) · [Music Radar](MUSIC-RADAR.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Website help](https://blackyt.streamit2.me/#help)
+[Install or update](INSTALL.md) · [Music Radar](MUSIC-RADAR.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Website help](https://brc.streamit2.me/#help)
 
 ## Is this the app I used before?
 

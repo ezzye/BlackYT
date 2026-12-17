@@ -2,7 +2,7 @@
 
 ## Stay in the Flow
 
-[Watch on the BRC website](https://blackyt.streamit2.me/#watch) · [Film file](../website/assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4) · [English captions](../website/assets/flow-captions.vtt)
+[Watch on the BRC website](https://brc.streamit2.me/#watch) · [Film file](../website/assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4) · [English captions](../website/assets/flow-captions.vtt)
 
 The website’s original 60-second film shows the app under its earlier name. It covers search, saved episodes, the queue and screen-off listening. The music is [“Addicted To You” by Ezzy Elliott](https://soundcloud.com/ezzye-1/addicted-to-you), with synthetic narration by ElevenLabs. Use the [current installation guide](INSTALL.md) and [Music Radar tour](MUSIC-RADAR.md) for BRC 0.8.1.
 

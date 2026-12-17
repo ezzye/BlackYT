@@ -2,7 +2,7 @@
 
 BRC is an independent Android project from Unsigned Media Ltd. You can help by checking the instructions on your phone, improving accessibility, reporting a missing station or contributing code.
 
-[Start here](README.md) · [Install BRC](docs/INSTALL.md) · [Website](https://blackyt.streamit2.me/) · [Roadmap](ROADMAP.md) · [Terms and credits](DISCLAIMER.md)
+[Start here](README.md) · [Install BRC](docs/INSTALL.md) · [Website](https://brc.streamit2.me/) · [Roadmap](ROADMAP.md) · [Terms and credits](DISCLAIMER.md)
 
 ## Report a problem or suggest an improvement
 

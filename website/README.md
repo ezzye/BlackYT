@@ -1,6 +1,6 @@
 # Blackbird Radio Club for Android
 
-[Public website](https://blackyt.streamit2.me/) · [Music Radar](https://blackyt.streamit2.me/#radar) · [Play Protect and streaming](https://blackyt.streamit2.me/#safety) · [Android guide](https://blackyt.streamit2.me/BRC-Android-Guide.html)
+[Public website](https://brc.streamit2.me/) · [Music Radar](https://brc.streamit2.me/#radar) · [Play Protect and streaming](https://brc.streamit2.me/#safety) · [Android guide](https://brc.streamit2.me/BRC-Android-Guide.html)
 
 The product site belongs to Unsigned Media Ltd. The current release is BRC 0.8.1, build 80, for Android 8.0 and later. The [official installer and notes](https://apps.streamit2.me/blackbird-radio-club/), [open source](https://apps.streamit2.me/source/) and [independent F-Droid repository](https://apps.streamit2.me/fdroid/) are on Unsigned Media Apps. The Android package stays `uk.blackyt.app` for in-place updates. Retain the domain, support email, old bookmarks and historical releases.
 

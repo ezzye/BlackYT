@@ -19,7 +19,7 @@ Already using BlackYT? **Leave it installed.** Choose **Update** to keep your li
   <img src="../website/assets/radar/android-update-dialog.png" width="36%" alt="Android offers to update Blackbird Radio Club">
 </p>
 
-On a computer? Scan this code with your Android camera to open [the installation page](https://blackyt.streamit2.me/#install). It opens instructions before downloading.
+On a computer? Scan this code with your Android camera to open [the installation page](https://brc.streamit2.me/#install). It opens instructions before downloading.
 
 <img src="../website/assets/radar/install-qr.png" alt="QR code for the BRC installation page" width="178">
 
@@ -44,7 +44,7 @@ No computer, USB debugging or Developer options are required. [Google’s Pixel 
 
 Anyone can [inspect the Android code](../android/) and [verify the package](../android/docs/RELEASE.md). The rules for streaming and downloads are separate from security checks. We found no evidence that streaming volume caused either message.
 
-[See both tests on the website](https://blackyt.streamit2.me/#safety) · [Chrome warnings](https://support.google.com/chrome/answer/6261569?hl=en-GB) · [Google Play Protect](https://support.google.com/googleplay/answer/2812853?hl=en-GB) · [Streaming terms](../DISCLAIMER.md)
+[See both tests on the website](https://brc.streamit2.me/#safety) · [Chrome warnings](https://support.google.com/chrome/answer/6261569?hl=en-GB) · [Google Play Protect](https://support.google.com/googleplay/answer/2812853?hl=en-GB) · [Streaming terms](../DISCLAIMER.md)
 
 ## Manual updates
 
@@ -79,6 +79,6 @@ This identifies the catalogue. The Android app has its [own signing certificate]
 
 ## Save or share these instructions
 
-[Download the illustrated Android guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html) or [read it online](https://blackyt.streamit2.me/BRC-Android-Guide.html). Open the saved HTML file in a browser. All 17 illustrations are included. Use **Save HTML** or **Share file**. If file sharing isn’t available, attach the downloaded HTML to your message. Installation, updates and online searches still need a connection.
+[Download the illustrated Android guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html) or [read it online](https://brc.streamit2.me/BRC-Android-Guide.html). Open the saved HTML file in a browser. All 17 illustrations are included. Use **Save HTML** or **Share file**. If file sharing isn’t available, attach the downloaded HTML to your message. Installation, updates and online searches still need a connection.
 
 [Try Music Radar](MUSIC-RADAR.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Privacy](../android/PRIVACY.md)
