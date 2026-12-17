@@ -8,6 +8,10 @@ The product site belongs to Unsigned Media Ltd. The current release is BRC 0.8.1
 
 Serve the static site from the repository root with `python3 -m http.server 8000 --bind 127.0.0.1 --directory website` and open [the local preview](http://127.0.0.1:8000/). The installation links, five-step tour, help, film, captions and guide are accessible without scripting. Scripts add keyboard and touch navigation, image enlargement and file sharing.
 
+## Films
+
+[What was that tune?](https://brc.streamit2.me/#watch) is the 57-second BRC guide. Its MP4, poster and English steps live together in the public assets folder. The clean excerpt of [Three Dots Bounce by Posh Thug](https://soundcloud.com/ezzye-1/three-dots-bounce) comes from Ezzy Elliott’s SoundCloud. The full track has explicit lyrics. Keep the music credit with the film. The earlier [Stay in the Flow](https://brc.streamit2.me/#original-film) film has separate credits and captions.
+
 ## Release checklist
 
 1. Compare the newest approved signed index entry with the APK in the public listing. Check both index formats, the package, Android minimum, version, build, signer, hash, size, download name and corresponding source tag. Keep the app signing certificate separate from the repository fingerprint. Retain the original keys and package. Stop on any mismatch.
