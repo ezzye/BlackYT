@@ -100,7 +100,7 @@
   const save = document.getElementById('saveGuide')
   const share = document.getElementById('shareGuide')
   const feedback = document.getElementById('share-status')
-  const expected = '60a2356474cf2910bda0654389d4e16d30f66eae34162d7ebb8726847a6f5219'
+  const expected = '55fde57aba769e601faef941174c8df5967cea01e442110932f2aae98d212ee8'
   let article
   async function loadGuide() {
     if (article) return article

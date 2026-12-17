@@ -1,6 +1,6 @@
 # Blackbird Radio Club privacy and playback
 
-[Privacy statement shipped with BRC 0.8.1](../PRIVACY.md) · [Website summary](https://blackyt.streamit2.me/#privacy) · [Android manifest](../app/src/main/AndroidManifest.xml)
+[Privacy statement shipped with BRC 0.8.1](../PRIVACY.md) · [Website summary](https://brc.streamit2.me/#privacy) · [Android manifest](../app/src/main/AndroidManifest.xml)
 
 ## What stays on the phone
 

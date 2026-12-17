@@ -32,8 +32,8 @@
   },
   "guide": {
     "file": "BRC-Android-Guide.html",
-    "bytes": 4055352,
-    "sha256": "60a2356474cf2910bda0654389d4e16d30f66eae34162d7ebb8726847a6f5219"
+    "bytes": 4055324,
+    "sha256": "55fde57aba769e601faef941174c8df5967cea01e442110932f2aae98d212ee8"
   },
   "sourceCheck": {
     "androidRevision": "7be1cab862ec1bf8364946d57949805b6f12c326",

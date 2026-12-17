@@ -22,7 +22,7 @@ The store URL ends with the package ID and build number. The browser normally sa
 
 ### Check the download
 
-Use [SHA256SUMS.txt](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/SHA256SUMS.txt) and the [publisher’s file details](https://blackyt.streamit2.me/#verify). Run the appropriate command in the download folder.
+Use [SHA256SUMS.txt](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/SHA256SUMS.txt) and the [publisher’s file details](https://brc.streamit2.me/#verify). Run the appropriate command in the download folder.
 
 | Platform | Command |
 | --- | --- |
