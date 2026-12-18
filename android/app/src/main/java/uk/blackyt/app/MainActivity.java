@@ -2099,6 +2099,14 @@ public final class MainActivity extends android.app.Activity {
 
     private boolean handleIncomingLink(Intent intent) {
         if (intent == null) return false;
+        if (RadioTrackTile.ACTION.equals(intent.getAction())) {
+            // Always open an empty chooser. An intent cannot trigger a player read or lookup.
+            setIntent(new Intent(this, MainActivity.class));
+            radar.closeEditors();
+            showTab(TAB_RADAR);
+            radar.openLive("");
+            return true;
+        }
         String incoming = null;
         if (Intent.ACTION_SEND.equals(intent.getAction())) {
             CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
