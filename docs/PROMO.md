@@ -1,5 +1,7 @@
 # Blackbird Radio Club films
 
+For the **0.8.2** pull-down shortcut, see [Find live track](https://brc.streamit2.me/#find-track). The films below predate the shortcut.
+
 ## What was that tune?
 
 [Watch the 57-second guide](https://brc.streamit2.me/#watch) · [Download the MP4](https://brc.streamit2.me/assets/BRC-Three-Dots-Bounce.mp4) · [English steps](../website/assets/BRC-Three-Dots-Bounce.vtt)
@@ -14,7 +16,7 @@ This animated guide uses public UI screenshots, illustrated tap markers, BRC art
 
 [Watch the original film](https://brc.streamit2.me/#original-film) · [Film file](../website/assets/BlackYT-Stay-in-the-Flow-FIXED-v3.mp4) · [English captions](../website/assets/flow-captions.vtt)
 
-The website’s original 60-second film shows the app under its earlier name. It covers search, saved episodes, the queue and screen-off listening. The music is [“Addicted To You” by Ezzy Elliott](https://soundcloud.com/ezzye-1/addicted-to-you), with synthetic narration by ElevenLabs. Use the [current installation guide](INSTALL.md) and [Music Radar tour](MUSIC-RADAR.md) for BRC 0.8.1.
+The website’s original 60-second film shows the app under its earlier name. It covers search, saved episodes, the queue and screen-off listening. The music is [“Addicted To You” by Ezzy Elliott](https://soundcloud.com/ezzye-1/addicted-to-you), with synthetic narration by ElevenLabs. Use the [current installation guide](INSTALL.md) and [Music Radar tour](MUSIC-RADAR.md) for BRC 0.8.2.
 
 ## Earlier educational film for BlackYT v0.5.1
 

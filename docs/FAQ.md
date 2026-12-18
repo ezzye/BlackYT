@@ -8,7 +8,7 @@ Yes, if you installed the signed Android app called **BlackYT**. It is now **Bla
 
 ## Which file do I need?
 
-Choose [Blackbird-Radio-Club-0.8.1.apk](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/Blackbird-Radio-Club-0.8.1.apk) for Android 8.0 or later. Unsigned Media Apps and GitHub offer the same signed file. You only need one copy. The HTML file is an illustrated manual. ZIP, bundle and tar archives contain source code. There’s no iPhone or iPad installer.
+Choose [Blackbird-Radio-Club-0.8.2.apk](https://github.com/ezzye/BlackYT/releases/download/v0.8.2/Blackbird-Radio-Club-0.8.2.apk) for Android 8.0 or later. Unsigned Media Apps and GitHub offer the same signed file. You only need one copy. The HTML file is an illustrated manual. ZIP, bundle and tar archives contain source code. There’s no iPhone or iPad installer.
 
 ## Do I need an account, a computer or Developer options?
 
@@ -26,13 +26,21 @@ Unsigned Media distributes the Android app directly, on GitHub and through its i
 
 You can [add Unsigned Media Apps to F-Droid](INSTALL.md#f-droid-updates) without reinstalling BRC. Refresh and check **Versions**. The F-Droid client uses the independent repository. BRC has no in-app update downloader. For manual updates check [Unsigned Media Apps](https://apps.streamit2.me/blackbird-radio-club/) or [GitHub](https://github.com/ezzye/BlackYT/releases/latest), then choose **Update** when a newer version is available.
 
+## Can I use the artist and song in the pull-down player?
+
+Yes, if the playing app supplies them to Android. Add **BRC Find track** to Quick Settings. Tap the tile, then **Read player**, check the details and choose **＋ Playlist**. When only a show name appears, pick the BBC station and look at recent songs. [Illustrated walkthrough](MUSIC-RADAR.md#find-live-track)
+
+## Do I have to give notification access?
+
+BBC station lookup works with access off. **Read player** on Android 8.1 and later needs this optional permission. It can expose private notifications. BRC ignores their content and checks the active media sessions only on a tap. To turn it off, search Android Settings for notification access and choose BRC. [Privacy details](../android/docs/PRIVACY.md#music-radar)
+
 ## Can I add my own stations, shows and songs?
 
 Yes. Use **Radar → ＋ Add** or share a public broadcaster link to BRC. Star a show to follow it in **Favourites**. Look for **Tracks** on a BBC or NTS episode. Tap **＋ Playlist**, check the recording and select a playlist. If the right version is missing, bookmark the credit. [Try the 1Xtra example](MUSIC-RADAR.md).
 
 ## Does BRC identify songs through the microphone?
 
-No. Radar uses published credits and the information you choose to save. **Mark live** records a moment in a live broadcast. **Mark time** saves a replay position. BRC doesn’t record the programme or request microphone access.
+No. Radar uses published credits or song details the playing app shares with Android. **Mark live** records a moment in a live broadcast. **Mark time** saves a replay position. BRC doesn’t record the programme or request microphone access.
 
 ## Can I listen to talks and interviews?
 

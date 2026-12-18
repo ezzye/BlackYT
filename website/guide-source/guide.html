@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1713">
-<meta name="description" content="Install Blackbird Radio Club, check Play Protect, update BRC and follow a 1Xtra show to a playlist with Music Radar. Includes real Android screens.">
+<meta name="description" content="Install Blackbird Radio Club, check Play Protect and save songs from BBC Sounds or a radio player to a BRC playlist. Includes real Android screens.">
 <link rel="canonical" href="https://brc.streamit2.me/BRC-Android-Guide.html">
-<title>Blackbird Radio Club (BRC) | Android guide 0.8.1</title>
+<title>Blackbird Radio Club (BRC) | Android guide 0.8.2</title>
 <link rel="icon" href="assets/brc-bird.png">
 <style>:root{--ink:#0e1713;--paper:#f5f4e9;--muted:#455348;--accent:#c3f568;--forest:#305539;--line:#c3cbbc;--gap:clamp(2.7rem,6vw,5rem);font:100%/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:6rem}
 *{box-sizing:border-box}
@@ -75,7 +75,7 @@ code{display:block;font-size:.97rem;white-space:normal;background:#123c1a0c;bord
 .test-result{font:italic 1.8rem/1.27 Georgia,serif;color:var(--accent);margin-top:2rem}
 .warning{padding-left:1rem;border-left:3px solid #e7bc83}
 .warning b{color:#f9d4a2}
-.walk{margin-top:2rem}
+.walk{margin-top:2rem;counter-reset:walk}
 .story{grid-template-columns:1.35fr .65fr;align-items:center;margin-top:2.4rem;padding-top:2.4rem;border-top:1px solid var(--line)}
 .walk .story{counter-increment:walk}
 .walk h3:before{content:counter(walk);display:inline-grid;place-items:center;color:var(--ink);font-weight:700;letter-spacing:normal;background:var(--accent);width:2.15rem;height:2.15rem;border-radius:100%;margin-right:.55rem;font-size:1.1rem;vertical-align:.15em}
@@ -130,27 +130,27 @@ details>summary{display:block}details>*,details::details-content{display:block!i
 <div class="dark">
 <div class="wrap hero">
 <div>
-<p class="label">Your Android guide · 0.8.1</p>
+<p class="label">Your Android guide · 0.8.2</p>
 <h1>Blackbird<br><em>Radio Club</em></h1>
 <p class="lead">Find a song you heard on the radio. Save the recording to a playlist you can play again.</p>
-<p class="byline">Free and open source · Android 8.0+<br>Unsigned Media Ltd · 14 December 2026</p>
-<a class="button" href="https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_80.apk" id="apk">Download BRC for Android</a>
-<p class="small">Signed APK · 7.26 MB · <a href="#safety">Chrome &amp; Play Protect</a></p>
+<p class="byline">Free and open source · Android 8.0+<br>Unsigned Media Ltd · 18 December 2026</p>
+<a class="button" href="https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_82.apk" id="apk">Download BRC for Android</a>
+<p class="small">Signed APK · 7.27 MB · <a href="#safety">Chrome &amp; Play Protect</a></p>
 </div>
 <figure class="cover"><img src="assets/radar/brc-home.png" width="1080" height="2424" alt="BRC and Blackbird Radio Club on the Android home screen above the Explore topics."></figure>
 </div>
 </div>
 <nav class="wrap chapters" aria-label="Guide chapters">
-<a href="#install-details">Install</a><a href="#safety">Play Protect</a><a href="#updates">Updates</a><a href="#radar">Music Radar</a><a href="#listen">Playlists</a><a href="#underground">Offline</a><a href="#help">Help</a>
+<a href="#install-details">Install</a><a href="#safety">Play Protect</a><a href="#updates">Updates</a><a href="#find-track">Find live track</a><a href="#radar">Music Radar</a><a href="#listen">Playlists</a><a href="#underground">Offline</a><a href="#help">Help</a>
 </nav>
 <section class="wrap section" id="install-details" aria-labelledby="install-title">
 <p class="label">Getting started</p>
 <h2 id="install-title">Install or <em>update</em></h2>
 <p class="lead"><b>BlackYT is now Blackbird Radio Club (BRC).</b> If you have the original app, keep it installed. Update it in place to keep your library.</p>
-<p>Use the <a href="https://apps.streamit2.me/blackbird-radio-club/">Unsigned Media Apps listing</a> for the latest version. This guide covers 0.8.1, build 80. If you already have this build or a newer one, keep it. You don’t need GitHub or developer tools.</p>
+<p>Use the <a href="https://apps.streamit2.me/blackbird-radio-club/">Unsigned Media Apps listing</a> for the latest version. This guide covers 0.8.2, build 82. If you already have this build or a newer one, keep it. You don’t need GitHub or developer tools.</p>
 <div class="split setup">
 <div><h3>On your Android phone</h3><ol class="install-steps">
-  <li><h4>Open the APK in Downloads</h4><p>If Chrome warns you, <a href="#safety">cancel and check the message</a>. Otherwise look for <b>Blackbird-Radio-Club-0.8.1.apk</b> from <b>apps.streamit2.me</b>. Tap <b>Open</b> when the download finishes, or find it in Files under Downloads.</p></li>
+  <li><h4>Open the APK in Downloads</h4><p>If Chrome warns you, <a href="#safety">cancel and check the message</a>. Otherwise look for <b>Blackbird-Radio-Club-0.8.2.apk</b> from <b>apps.streamit2.me</b>. Tap <b>Open</b> when the download finishes, or find it in Files under Downloads.</p></li>
   <li><h4>Check which app opened it</h4><p>If Android asks, open <b>Settings</b>. Only use <b>Allow from this source</b> for the browser or file manager you recognise and trust. Keep <a href="#safety">Play Protect</a> on. Stop if a check fails or you see a harmful-app warning.</p></li>
   <li><h4>Choose Install or Update</h4><p>Look for <b>Blackbird Radio Club</b>. Tap <b>Install</b> for a new copy. Already have the app under either name? Choose <b>Update</b> to keep your playlists, favourites and saved finds. If you expected an update and only see Install, stop and <a href="#help">contact us</a>.</p></li>
   <li><h4>Switch temporary access off</h4><p>Search Android Settings for <b>Install unknown apps</b>. Choose the same app and turn <b>Allow from this source</b> off again, even if you cancelled. Open BRC and tap <b>Radar</b>.</p></li>
@@ -167,31 +167,31 @@ details>summary{display:block}details>*,details::details-content{display:block!i
   <summary>Check the file and signing certificate</summary>
   <p>Unsigned Media Ltd signed the Android app. BRC keeps the same Android identity and signing key so it can update your existing copy. The store’s download address uses that ID. Your browser normally saves the file under the new name.</p>
   <dl>
-    <dt>Version and package</dt><dd>0.8.1 · Build 80 · Android 8.0+<code>uk.blackyt.app</code></dd>
-    <dt>APK file · 7,261,741 bytes</dt><dd><code>Blackbird-Radio-Club-0.8.1.apk</code></dd>
-    <dt>File on the update server</dt><dd><code>uk.blackyt.app_80.apk</code></dd>
-    <dt>APK SHA-256</dt><dd><code id="hash">355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3</code></dd>
+    <dt>Version and package</dt><dd>0.8.2 · Build 82 · Android 8.0+<code>uk.blackyt.app</code></dd>
+    <dt>APK file · 7,274,029 bytes</dt><dd><code>Blackbird-Radio-Club-0.8.2.apk</code></dd>
+    <dt>File on the update server</dt><dd><code>uk.blackyt.app_82.apk</code></dd>
+    <dt>APK SHA-256</dt><dd><code id="hash">2624403b0dd1779bc13701ee1328c82895ec5bf8c278f4584c8e181d5288fcfa</code></dd>
     <dt>Signing certificate SHA-256</dt><dd><code id="cert">6a475af54a417cdcf425f38bd599227d29b6cd8d4e31ddc1346fe00d475bacf8</code></dd>
   </dl>
-  <p>Compare the file’s SHA-256 with the <a href="https://apps.streamit2.me/blackbird-radio-club/#verify">published checksum</a>. On a Mac, run <code>shasum -a 256 Blackbird-Radio-Club-0.8.1.apk</code> in the download folder. Developers can check the certificate with Android’s <code>apksigner verify --print-certs Blackbird-Radio-Club-0.8.1.apk</code></p>
+  <p>Compare the file’s SHA-256 with the <a href="https://apps.streamit2.me/blackbird-radio-club/#verify">published checksum</a>. On a Mac, run <code>shasum -a 256 Blackbird-Radio-Club-0.8.2.apk</code> in the download folder. Developers can check the certificate with Android’s <code>apksigner verify --print-certs Blackbird-Radio-Club-0.8.2.apk</code></p>
   <p>If a value differs, stop. The certificate identifies the signer and the checksum identifies the file. Neither guarantees safety.</p>
-  <p><a href="https://apps.streamit2.me/source/">Review the v0.8.1 source and build instructions</a> or see the <a href="https://apps.streamit2.me/source/reproducible-0.8.1.json">reproducible build result</a>. The source ZIP is for developers. Install the APK on your phone.</p>
+  <p><a href="https://apps.streamit2.me/source/">Review the v0.8.2 source and build instructions</a> or see the <a href="https://apps.streamit2.me/source/reproducible-0.8.2.json">reproducible build result</a>. The source ZIP is for developers. Install the APK on your phone.</p>
 </details>
 </section>
 <section class="dark" aria-label="Safety and streaming"><div class="wrap section"><div class="checks" id="safety">
   <div class="check-heading">
     <p class="label">Before you install</p>
     <h2 id="safety-title">Chrome &amp; <em>Play Protect</em></h2>
-    <h3 class="check-label">Chrome · before download</h3>
+    <h3 class="check-label">Chrome · before download on 0.8.1</h3>
     <p class="test-result browser-result">“File might be harmful”</p>
     <p class="scope">Chrome showed this warning when we tapped Download on Android. We cancelled. This message appeared before the file downloaded, so it gives no Play Protect scan result.</p>
     <details class="android-pics scan-example chrome-example">
       <summary>See the Chrome warning</summary>
       <figure><img width="1080" height="2424" src="assets/radar/chrome-warning.png" alt="Chrome warns that Blackbird-Radio-Club-0.8.1.apk from apps.streamit2.me might be harmful."><figcaption>Chrome on Android 16, 14 December 2026. We chose Cancel.</figcaption></figure>
     </details>
-    <h3 class="check-label">Play Protect · during installation</h3>
+    <h3 class="check-label">Play Protect · 0.8.1 only</h3>
     <p class="test-result">“This app looks safe”</p>
-    <p class="scope">In a separate test on 14 December 2026, Play Protect scanned the same signed BRC 0.8.1 file from our F-Droid repository on one Android 16 emulator. Your phone’s result may differ.</p>
+    <p class="scope">This result was for BRC 0.8.1 from our F-Droid repository on one Android 16 emulator on 14 December 2026. <b>We have no Play Protect result for 0.8.2.</b> Keep protection on. Stop if Android blocks the file or a scan can’t finish.</p>
     <details class="android-pics scan-example protect-example">
       <summary>See the Play Protect result</summary>
       <figure><img width="1080" height="2424" src="assets/radar/play-protect.png" alt="Google Play Protect shows This app looks safe for Blackbird Radio Club on the test device."><figcaption>Play Protect’s result applies to this test. It doesn’t guarantee safety or mean Google has approved BRC for its store.</figcaption></figure>
@@ -234,6 +234,20 @@ details>summary{display:block}details>*,details::details-content{display:block!i
     </details>
   </div>
 </div></section>
+<section class="wrap section" id="find-track">
+<p class="label">New in 0.8.2 · Music Radar</p><h2>What’s playing <em>right now?</em></h2>
+<p class="lead">Leave BBC Sounds or another radio app playing. Open BRC and tap <b>Radar → Find live track</b>. You can keep listening while you choose a recording.</p>
+<div class="walk">
+<div class="story"><div><h3>Choose a station or read the player</h3><p>For BBC Sounds, tap the station you’re listening to. No notification access is needed. There are nine shortcuts, including Radio 1, 1Xtra, Radio 2 and 6 Music. For other BBC stations, open the station in Radar and tap <b>Find live track</b>.</p><p>If the Android player shows an artist and song, try <b>Read player</b> on Android 8.1 or later. This needs <a href="#privacy">optional notification access</a>. After enabling it, return and tap again. Keep just one player running. Check the suggestion and use <b>Swap artist and title</b> if the order is wrong.</p></div>
+<figure><img width="1080" height="2424" src="assets/radar/live-chooser.png" alt="Find live track shows Read player and nine BBC stations."><figcaption>Station lookup works with access off.</figcaption></figure></div>
+<div class="story"><div><h3>Check the time</h3><p>Here, Radio 1 was playing <b>Merry Xmas Everybody</b> by Slade. <b>On air when checked</b> refers to the BBC listing at the time of the check. Tap <b>Refresh</b> for a new list.</p><p>If you’re listening on a delay, look at earlier songs. When a player only gives a programme name, date or rewind time, try the BBC station list. Credits can arrive late or be missing. <b>Mark live</b> saves the time on your phone.</p></div>
+<figure><img width="1080" height="2424" src="assets/radar/live-radio.png" alt="Radio 1 lists Slade followed by earlier tracks."><figcaption>Radio 1 on 18 December 2026</figcaption></figure></div>
+<div class="story"><div><h3>Pick the right recording</h3><p>Tap <b>＋ Playlist</b>. BRC searches YouTube Music using the artist and title. Check the mix and length. If a different version appears, try <b>Other recordings</b> when offered.</p><p>Tap <b>＋ Add</b> beside an existing playlist, or <b>＋ New playlist</b> and <b>Create and add</b>. Open <b>Library</b> to check the saved link. The broadcast stays with the station. To keep just the credit, use <b>Save find</b> on the song.</p></div>
+<figure><img width="1080" height="2424" src="assets/radar/live-match.png" alt="BRC offers a 3 minute 44 second Slade recording and a New playlist button."><figcaption>Check the recording before adding it.</figcaption></figure></div>
+</div>
+<h3>Put BRC in your pull-down panel</h3>
+<p>On Android 13 and later, scroll down in <b>Find live track</b>, tap <b>Add to Quick Settings</b> and confirm. You can also edit Quick Settings and add <b>BRC Find track</b>. Tap the tile in the pull-down panel next time. It opens the chooser. You decide whether to read the player or choose a station.</p>
+</section>
 <section class="wrap section" id="radar">
 <p class="label">Music Radar</p><h2>From 1Xtra to <em>your playlist</em></h2>
 <p class="lead">We tried these steps on BRC 0.8.1 on 14 December 2026. Schedules and available recordings change. If the example has moved on, choose another episode with credits.</p>
@@ -288,6 +302,7 @@ details>summary{display:block}details>*,details::details-content{display:block!i
 <section class="wrap section" id="privacy">
 <p class="label">Privacy</p><h2>What leaves <em>your phone?</em></h2>
 <p>There’s no BRC account or cloud library. Playlists, searches, notes, favourites, history and progress stay on your device. Clearing app data or uninstalling can remove them. The app has no advertising or analytics SDK.</p>
+<p><b>Read player</b> is optional on Android 8.1 or later. Android’s notification access can expose private notifications. BRC ignores their content and checks for one playing app only when you tap <b>Read player</b>. You can turn access off in Android Settings. Choosing a BBC station sends a request for recent credits to the BBC and works with access off.</p>
 <p>Radio Browser receives station searches. The BBC and NTS receive programme requests. A recording lookup sends the artist and title to YouTube. Search, artwork and audio requests can go to YouTube or Google in advance. These providers can receive your IP address and request details. A Spotify search can open another app. It doesn’t edit your Spotify account.</p>
 <p>Downloading the APK or refreshing the independent repository contacts the store’s host. Read the <a href="https://apps.streamit2.me/source/PRIVACY.txt">privacy notice</a> for details.</p>
 </section>

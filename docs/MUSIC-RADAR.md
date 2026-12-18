@@ -1,8 +1,30 @@
 # Music Radar in Blackbird Radio Club
 
-**Heard a song you want to keep?** Start with the station and show. When the broadcaster publishes a tracklist, you can go straight from a credit to a recording without typing a search.
+**Heard a song you want to keep?** Check the player while you listen, choose a BBC station or open a show’s tracklist. You can go from a credit to a recording without typing a search.
 
-[Install BRC](INSTALL.md) · [Take the interactive tour](https://brc.streamit2.me/#radar) · [Save the illustrated guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.1/BRC-Android-Guide.html)
+[Install BRC](INSTALL.md) · [Take the interactive tour](https://brc.streamit2.me/#radar) · [Save the illustrated guide](https://github.com/ezzye/BlackYT/releases/download/v0.8.2/BRC-Android-Guide.html)
+
+## Find live track
+
+Open **Radar → Find live track** with the radio playing. Pick the route that matches what you can see.
+
+- **BBC Sounds.** Choose your station. Radio 1, 1Xtra, Radio 2, 6 Music, Radio 1 Dance, Radio 1 Anthems, Asian Network, Radio 3 Unwind and Radio 6 Indie Forever have shortcuts. For other BBC stations, open the station card and tap **Find live track**. This works with notification access off.
+- **Artist and song on your Android player.** Tap **Read player**. Leave one player running and check the suggestion. Tap **Swap artist and title** if necessary. Android 8.1 and later require [notification access](../android/docs/PRIVACY.md#music-radar) for this option. That broad permission can expose private notifications. BRC ignores their content and checks media sessions only on a tap. If you turn access on, come back and tap again. You can disable it in Android Settings at any time.
+- **Programme, date or rewind time only.** Check the station’s earlier songs. **On air when checked** describes the BBC listing when you looked. It can differ from a delayed player. Use **Refresh** to check again. If no credit is available, **Mark live** saves the current time on your phone.
+
+Tap **＋ Playlist** to search YouTube Music for the artist and title. Check the mix and duration, then choose **＋ Add** alongside a playlist. For a new one use **＋ New playlist**, enter a name and tap **Create and add**. Check the link in **Library**. You can also tap **Save find** to keep a credit without searching.
+
+<p>
+  <img src="../website/assets/radar/live-chooser.png" width="30%" alt="Read player and nine BBC stations in Find live track">
+  <img src="../website/assets/radar/live-radio.png" width="30%" alt="Recent BBC Radio 1 songs and their Playlist buttons">
+  <img src="../website/assets/radar/live-match.png" width="30%" alt="Selecting a recording of Merry Xmas Everybody by Slade">
+</p>
+
+The screens show BBC Radio 1 on 18 December 2026. On a separate Pixel test, BBC Sounds sent *Merry Christmas, Please Don’t Call* by Bleachers. BRC found the recording and saved it in Library.
+
+### Add the pull-down shortcut
+
+On Android 13 or later, scroll to **Add to Quick Settings** at the bottom of **Find live track** and confirm. You can also edit your Quick Settings panel and add **BRC Find track** manually. The tile opens the chooser. You choose when to check a player or station. [Illustrated steps](https://brc.streamit2.me/BRC-Android-Guide.html#find-track)
 
 ## From 1Xtra to a playlist
 
