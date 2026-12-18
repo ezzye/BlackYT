@@ -153,7 +153,7 @@ final class LiveRadio {
         if (preview == null) return;
         if (song == null) {
             preview.addView(a.text("No clear song details. Check that one station is playing, "
-                    + "or choose a BBC station below. A show name or rewind time can hide the song.",15,CREAM,false));
+                    + "or choose a BBC station below. A show name, date or rewind time can hide the song.",15,CREAM,false));
         } else {
             playerCard(song);
         }

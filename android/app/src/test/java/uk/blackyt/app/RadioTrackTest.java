@@ -222,6 +222,34 @@ public class RadioTrackTest {
         assertEquals("Example Kickstarts",RadioPlayer.credit(metadata("Example","Kickstarts"),1).query());
     }
 
+    @Test public void bbcLiveProgrammeAndDateLeaveTheStationChooserReady() {
+        String show = "The Official Chart on Radio 1 with Jack Saunders";
+        addPlayer("com.bbc.sounds",metadata("18/12/2026",show),PlaybackState.STATE_PLAYING);
+        simulatedGrant(true);
+        isolated();
+        tap("Read player");
+        assertNull(find(body,"Possible match · title first"));
+        assertNull(find(body,"Save find · " + show));
+        assertNotNull(find(body,"Recent tracks · BBC Radio 1"));
+        assertTrue(store.finds().isEmpty());
+        assertTrue(lookups.isEmpty());
+        assertEquals(0,requests.get());
+    }
+
+    @Test public void broadcastDatesAndStationNamesAreNotArtistCredits() {
+        String show = "The Official Chart on Radio 1 with Jack Saunders";
+        for (String value : new String[]{"18/12/2026","1.2.26","2026-12-18","18 December 2026",
+                "Radio 1","Radio 1Xtra","BBC 1Xtra","BBC Radio 6 Music"}) {
+            assertNull(value,RadioPlayer.credit(metadata(value,show),1));
+            assertNull(value,RadioPlayer.credit(metadata(show,value),1));
+            assertNull(value,RadioPlayer.credit(new MediaMetadata.Builder()
+                    .putString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE,show)
+                    .putString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE,value).build(),1));
+        }
+        assertEquals("Prince 1999",RadioPlayer.credit(metadata("Prince","1999"),1).query());
+        assertEquals("Queen Radio Ga Ga",RadioPlayer.credit(metadata("Queen","Radio Ga Ga"),1).query());
+    }
+
     @Test public void requiresRecentResponseAndExplicitFirstMusicFlag() throws Exception {
         long now = Instant.parse("2026-12-18T15:04:51Z").toEpochMilli();
         Headers h = Headers.of("Date","Fri, 18 Dec 2026 15:04:51 GMT","Age","3");

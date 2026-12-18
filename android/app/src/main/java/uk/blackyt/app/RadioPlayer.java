@@ -55,14 +55,23 @@ final class RadioPlayer {
         return credit(selected.getMetadata(), System.currentTimeMillis());
     }
 
+    // A live BBC Sounds session can publish the programme title and its transmission date
+    // in the same two fields normally used for the recording and artist.
+    private static boolean isProgrammeDate(String value) {
+        return value.matches("(?:\\d{1,2}[/.-]\\d{1,2}[/.-](?:\\d{2}|\\d{4})"
+                + "|\\d{4}[/.-]\\d{1,2}[/.-]\\d{1,2}"
+                + "|\\d{1,2} [a-z]{3,9} \\d{4})");
+    }
+
     private static String clean(String value) {
         if (value == null || value.length() > 200 || value.matches("(?s).*[\\p{C}\\p{Zl}\\p{Zp}<>].*")
                 || value.contains("://")) return "";
         String t = value.trim();
         String s = t.toLowerCase(Locale.UK);
-        if (s.contains("rewound to") || s.equals("live") || s.equals("unknown") || s.equals("unknown artist")
-                || s.equals("bbc sounds") || s.startsWith("bbc radio ") || s.startsWith("live on ")
-                || s.startsWith("now playing:") || s.matches("\\d{1,2}:\\d\\d\\s*(am|pm)?")) return "";
+        if (isProgrammeDate(s) || s.contains("rewound to") || s.equals("live") || s.equals("unknown") || s.equals("unknown artist")
+                || s.equals("bbc sounds") || s.startsWith("bbc radio ") || s.startsWith("bbc 1xtra") || s.startsWith("live on ")
+                || s.startsWith("now playing:") || s.matches("radio [1-6](?:xtra| dance| anthems| music)?")
+                || s.matches("\\d{1,2}:\\d\\d\\s*(am|pm)?")) return "";
         return t;
     }
 
