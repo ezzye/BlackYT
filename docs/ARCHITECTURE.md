@@ -1,12 +1,14 @@
 # How Blackbird Radio Club works
 
-BRC 0.8.1 is a native Android app. It runs on the phone. The [Android source](../android/) includes the user interface, Music Radar, playback service and local storage. The [product website](../website/) and [independent store](https://apps.streamit2.me/) distribute instructions, source and the app.
+BRC 0.8.2 is a native Android app. It runs on the phone. The [Android source](../android/) includes the user interface, Music Radar, playback service and local storage. The [product website](../website/) and [independent store](https://apps.streamit2.me/) distribute instructions, source and the app.
 
 ```mermaid
 flowchart LR
   UI[BRC on Android] --> R[Music Radar]
   R -->|online station search| RB[Radio Browser]
-  R -->|schedules and credits| BBC[BBC]
+  R -->|schedules and recent credits| BBC[BBC]
+  T[Quick Settings tile] -->|open chooser| R
+  R -->|Read player with access| M[Android media sessions]
   R -->|episodes and credits| NTS[NTS]
   R -->|Live or Catch-up| EX[Browser or broadcaster app]
   R -->|selected artist and title| NP[NewPipeExtractor]
@@ -26,6 +28,12 @@ The on-device directory includes BBC stations. Online station searches contact R
 
 A listener can bookmark a track, save an episode or mark a moment. **＋ Playlist** searches for a recording using the selected artist and title. The listener confirms a version before BRC adds its video ID and metadata to a local playlist. [Walkthrough](MUSIC-RADAR.md) · [Data flows](../android/docs/PRIVACY.md#music-radar)
 
+### Live track lookup
+
+[RadioTrackTile](../android/app/src/main/java/uk/blackyt/app/RadioTrackTile.java) opens [LiveRadio](../android/app/src/main/java/uk/blackyt/app/LiveRadio.java) without reading a session. [BbcRecent](../android/app/src/main/java/uk/blackyt/app/BbcRecent.java) requests up to ten recent entries for a station in the directory and removes duplicate credits. Only the first explicitly marked music item from a fresh response can get the current label. The player may be behind that snapshot.
+
+The optional [Read player action](../android/app/src/main/java/uk/blackyt/app/RadioPlayer.java) queries Android media sessions after the user enables notification access. It ignores BRC, paused sessions, ambiguous simultaneous players, date labels and rewind messages. [The listener](../android/app/src/main/java/uk/blackyt/app/RadioPlayerAccess.java) has no notification callbacks. A tentative credit stays local until you choose an action. **＋ Playlist** starts the recording search. **Save find** keeps the credit locally.
+
 ## Search, Library and queue
 
 [NewPipeExtractor v0.26.5](https://github.com/TeamNewPipe/NewPipeExtractor/tree/v0.26.5) runs on the phone. **Music**, **All videos** and **Creators** use provider metadata. Include words keep a result if any term matches the title or channel. Exclude words remove matches. Shared video links can carry a start time. Incoming links open a preview before playback.
@@ -44,7 +52,7 @@ The [Journey buffer](JOURNEY-BUFFER.md) stores audio temporarily, subject to a 2
 
 The Android project uses Java 17, SDK 36, Build Tools 35.0.0, Android Gradle Plugin 8.13.2 and Gradle 8.13. The release task builds an unsigned APK. Signing takes place separately. The source revision recorded in the store APK remains in GitHub’s history. Follow the [reproduction instructions](../android/docs/RELEASE.md#reproduce-the-store-build) for a byte comparison.
 
-[0.8.1 checks](../android/docs/verification-v0.8.1.json) · [Release history](HISTORY.md) · [Android licence](../android/LICENSE) · [Notices](../android/NOTICE)
+[0.8.2 checks](../android/docs/verification-v0.8.2.json) · [Release history](HISTORY.md) · [Android licence](../android/LICENSE) · [Notices](../android/NOTICE)
 
 ## Legacy Termux and Chrome PWA
 

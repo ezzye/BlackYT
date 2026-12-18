@@ -1,6 +1,6 @@
 # Blackbird Radio Club privacy and playback
 
-[Privacy statement shipped with BRC 0.8.1](../PRIVACY.md) · [Website summary](https://brc.streamit2.me/#privacy) · [Android manifest](../app/src/main/AndroidManifest.xml)
+[Privacy statement shipped with BRC 0.8.2](../PRIVACY.md) · [Website summary](https://brc.streamit2.me/#privacy) · [Android manifest](../app/src/main/AndroidManifest.xml)
 
 ## What stays on the phone
 
@@ -9,6 +9,9 @@ BRC keeps your playlists, favourites, notes, saved tracks and episodes, recent s
 Uninstalling or clearing storage can remove the library. To update, leave the app installed and choose **Update**. To remove temporary audio, use **Journey buffer → Clear saved audio**. [Installation and updates](../../docs/INSTALL.md)
 
 ## Music Radar
+
+- **BRC Find track** opens a chooser. Only choosing a station requests recent BBC credits. The BBC route works with notification access off.
+- **Read player** is optional. Android requires notification access, a broad permission that may expose private notifications. BRC ignores their content and reads active media sessions locally when you tap the button. You can disable the permission from Android Settings. A possible title and artist are shown for review. No song is saved or searched automatically.
 
 - **Find stations** sends online station searches, the name or genre choice and any country filter to Radio Browser. The built-in BBC station list is local.
 - BBC schedules, series, episode and credit lookups send the requested station, dates or programme identifiers to BBC services. NTS receives the selected show or episode identifiers for archive and tracklist requests. Reopening a view may repeat a request.

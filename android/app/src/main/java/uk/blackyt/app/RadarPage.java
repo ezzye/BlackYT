@@ -56,6 +56,9 @@ final class RadarPage {
     private RadarSchedule schedule;
     private RadarProgramme episodes, tracklist;
     private RadarPlaylist picker;
+    private LiveRadio live;
+    private final RadioJson recentFeed;
+    private final RadarPlaylist.Lookup recording;
     private final Map<String,RadarPlaylist.Selection> selections = new java.util.LinkedHashMap<>();
     private final PlaylistStore playlists;
     private final ExecutorService searches;
@@ -75,6 +78,14 @@ final class RadarPage {
 
     RadarPage(MainActivity activity, Consumer<String> search, RadarStore store,
               PlaylistStore playlists, ExecutorService searches) {
+        this(activity,search,store,playlists,searches,new RadioJson(),null);
+    }
+
+    RadarPage(MainActivity activity, Consumer<String> search, RadarStore store,
+              PlaylistStore playlists, ExecutorService searches, RadioJson recentFeed,
+              RadarPlaylist.Lookup recording) {
+        this.recentFeed = recentFeed;
+        this.recording = recording;
         this.playlists = playlists;
         this.searches = searches;
         a = activity;
@@ -145,6 +156,10 @@ final class RadarPage {
             if (!picker.back()) finishPicker();
             return true;
         }
+        if (live != null) {
+            if (!live.back()) dismissSchedule();
+            return true;
+        }
         if (tracklist != null) { tracklist.close(); tracklist = null; pop(); return true; }
         if (episodes != null) { episodes.close(); episodes = null; pop(); return true; }
         if (schedule != null) { finishSchedule(); return true; }
@@ -177,6 +192,7 @@ final class RadarPage {
         if (schedule != null) state.putBundle("schedule", schedule.snapshot());
         if (episodes != null) state.putBundle("episodes",episodes.snapshot());
         if (tracklist != null) state.putBundle("tracks",tracklist.snapshot());
+        if (live != null) state.putString("liveRadio",live.code());
         if (picker != null) state.putBundle("picker",picker.snapshot());
         state.putInt("showLimit",showLimit);
         state.putBoolean("showsCollapsed",showsCollapsed);
@@ -212,6 +228,7 @@ final class RadarPage {
             tracklist = RadarProgramme.restore(a,this,tracks);
             push(tracklist.build(tracks));
         }
+        if (state.containsKey("liveRadio")) openLive(state.getString("liveRadio",""));
         Bundle match = state.getBundle("picker");
         if (match != null) openPicker(RadarPlaylist.restore(match),match);
         if (state.getBundle("draft") != null) forms.open(state.getBundle("draft"));
@@ -264,6 +281,8 @@ final class RadarPage {
 
     private void drawStations() {
         drawStationTools();
+        root.addView(action("Find live track","Find live track",true,() -> openLive("")),
+                a.lp(-1,-2,0,4,0,6));
         if (starredOnly) drawFavouriteShows();
         if (!starredOnly && stations.isEmpty()) {
             root.addView(a.text("Add a station or a favourite show to get started.", 17, CREAM, true),
@@ -482,6 +501,13 @@ final class RadarPage {
         return action("Schedule","Schedule · " + s.name,false,() -> openSchedule(bbc,null));
     }
 
+    void openLive(String code) {
+        dismissSchedule();
+        dismissFinder();
+        live = new LiveRadio(a,this,recentFeed);
+        push(live.build(code));
+    }
+
     void openSchedule(BbcStation bbc, Bundle state) {
         dismissSchedule();
         schedule = new RadarSchedule(a,this,bbc);
@@ -492,6 +518,7 @@ final class RadarPage {
         if (picker != null) { picker.close(); picker = null; pop(); }
         if (tracklist != null) { tracklist.close(); tracklist = null; pop(); }
         if (episodes != null) { episodes.close(); episodes = null; pop(); }
+        if (live != null) { live.close(); live = null; pop(); }
         if (schedule == null) return;
         schedule.close();
         schedule = null;
@@ -542,7 +569,8 @@ final class RadarPage {
 
     private void openPicker(Find find, Bundle state) {
         if (tracklist != null) tracklist.hideKeyboard();
-        picker = new RadarPlaylist(a,this,playlists,searches,find);
+        picker = recording == null ? new RadarPlaylist(a,this,playlists,searches,find)
+                : new RadarPlaylist(a,this,playlists,searches,find,recording);
         push(picker.build(state));
     }
 
@@ -602,6 +630,8 @@ final class RadarPage {
         else if (!s.live.isEmpty()) buttons.addView(action("Mark live", "Mark live on " + s.name, false,
                 () -> quickSave(Find.mark(s, System.currentTimeMillis()))), weight());
         card.addView(buttons, a.lp(-1, -2, 0, 10, 0, 0));
+        if (bbc != null) card.addView(action("Find live track","Recent tracks · " + s.name,
+                false,() -> openLive(bbc.code)),a.lp(-1,-2,0,7,0,0));
         if (bbc != null && hasShow) card.addView(scheduleButton(s,bbc), a.lp(-1,-2,0,7,0,0));
         if (!s.tracks.isEmpty()) card.addView(external("Station playlist", s.name, s.tracks, false), a.lp(-1, -2, 0, 7, 0, 0));
         for (int j=0; j<s.shows.size(); j++) {
@@ -857,6 +887,8 @@ final class RadarPage {
         if (episode != null) menu.add("View tracklist",() -> openTracklist(episode));
         BbcStation found = BbcStation.fromPage(shared.url);
         if (found != null) {
+            if (BbcStation.pageDate(shared.url) == null)
+                menu.add("Find live track on " + found.name,() -> openLive(found.code));
             menu.add("Browse " + found.name + " schedule",() -> {
                 java.time.LocalDate date = BbcStation.pageDate(shared.url);
                 Bundle listing = new Bundle();

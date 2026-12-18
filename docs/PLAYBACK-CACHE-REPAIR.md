@@ -1,6 +1,6 @@
 # Playlist cache recovery in v0.7.0-rc4
 
-This historical test covers an earlier release. For Blackbird Radio Club 0.8.1 see [playback help](TROUBLESHOOTING.md#search-and-playback) and [current checks](HISTORY.md#what-was-checked).
+This historical test covers an earlier release. For Blackbird Radio Club 0.8.2 see [playback help](TROUBLESHOOTING.md#search-and-playback) and [current checks](HISTORY.md#what-was-checked).
 
 A newly resolved representation could replace a speculative cache binding while the player retained an older format pin. A controlled reproduction on rc3 stopped with Media3 code 2000 / AudioFormatChangedException and did not recover within 60 seconds. Rc4 discards the conflicting binding and rebuilds the full sources at the same item and timestamp. One automatic attempt is allowed until another item or 30 seconds of sustained playback. The queue and play/pause intent are preserved; representation identity checks remain strict.
 

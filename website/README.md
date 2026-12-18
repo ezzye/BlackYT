@@ -1,8 +1,10 @@
 # Blackbird Radio Club for Android
 
-[Public website](https://brc.streamit2.me/) · [Music Radar](https://brc.streamit2.me/#radar) · [Play Protect and streaming](https://brc.streamit2.me/#safety) · [Android guide](https://brc.streamit2.me/BRC-Android-Guide.html)
+[Public website](https://brc.streamit2.me/) · [Find live track](https://brc.streamit2.me/#find-track) · [Music Radar](https://brc.streamit2.me/#radar) · [Play Protect and streaming](https://brc.streamit2.me/#safety) · [Android guide](https://brc.streamit2.me/BRC-Android-Guide.html)
 
-The product site belongs to Unsigned Media Ltd. The current release is BRC 0.8.1, build 80, for Android 8.0 and later. The [official installer and notes](https://apps.streamit2.me/blackbird-radio-club/), [open source](https://apps.streamit2.me/source/) and [independent F-Droid repository](https://apps.streamit2.me/fdroid/) are on Unsigned Media Apps. The Android package stays `uk.blackyt.app` for in-place updates. Retain the domain, support email, old bookmarks and historical releases.
+The product site belongs to Unsigned Media Ltd. The current release is BRC 0.8.2, build 82, for Android 8.0 and later. The [official installer and notes](https://apps.streamit2.me/blackbird-radio-club/), [open source](https://apps.streamit2.me/source/) and [independent F-Droid repository](https://apps.streamit2.me/fdroid/) are on Unsigned Media Apps. The Android package stays `uk.blackyt.app` for in-place updates. Retain the domain, support email, old bookmarks and historical releases.
+
+The live track section shows a Radio 1 check in BRC 0.8.2 on Android 16. Station lookup works without notification access. Read player needs separate, optional access and can only suggest details shared by a playing app. Chrome and Play Protect examples are from build 80 only.
 
 ## Preview
 

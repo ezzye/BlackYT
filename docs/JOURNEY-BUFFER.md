@@ -31,7 +31,7 @@ Audio remains direct from YT/Google to the phone; this change adds no media prox
 
 ## Earlier device evidence and rc2 repair
 
-The following tests cover older releases. See the [BRC 0.8.1 checks](HISTORY.md#what-was-checked) for the current app.
+The following tests cover older releases. See the [BRC 0.8.2 checks](HISTORY.md#what-was-checked) for the current app.
 
 The first handset run found missing optional extractor format metadata caused preparation to skip caching. Rc2 uses hashed stable representation/revision identifiers and available language metadata, rejecting ambiguous identities. Signed URL tokens are excluded. Both songs were cached after repair. Two preliminary screen-off attempts were interrupted by lift-to-wake; the controlled passing run temporarily disabled that gesture and restored it afterward. Original Library and network settings were restored; the temporary test queue was cleared. See [device evidence](testing/pixel-journey-20261107.json) and [build checks](testing/journey-build-rc2.json). The full passing test took about four minutes. Restricted-bandwidth listening remains unverified.
 

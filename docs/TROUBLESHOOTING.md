@@ -11,16 +11,20 @@
 | Chrome says “File might be harmful” | Cancel. Check the [publisher and file details](https://apps.streamit2.me/blackbird-radio-club/#verify). A Chrome download warning gives no Play Protect scan result. |
 | Play Protect offers a scan | Let it finish if you agree to send app details to Google. Otherwise cancel. If it can’t finish, stop and try later. |
 | An app is blocked or flagged as harmful | Don’t install it or switch off protection. [Report the warning privately](mailto:blackyt@streamit2.me) with its exact text. If the phone is managed, ask its administrator. |
-| I can’t find the file | On the [0.8.1 release](https://github.com/ezzye/BlackYT/releases/tag/v0.8.1), open **Assets** and select **Blackbird-Radio-Club-0.8.1.apk**. Look under **Files → Downloads**. A source ZIP cannot install the app. |
+| I can’t find the file | On the [0.8.2 release](https://github.com/ezzye/BlackYT/releases/tag/v0.8.2), open **Assets** and select **Blackbird-Radio-Club-0.8.2.apk**. Look under **Files → Downloads**. A source ZIP cannot install the app. |
 | Android asks for a setting | Check the app opening the file. Only allow a trusted source temporarily and turn permission off afterwards. No USB debugging or Developer options are needed. |
 | Android shows Install when I expected Update, a signature conflict or a downgrade | Stop. Keep your existing installation and data. Check **About**, the package and [signing certificate](../android/docs/RELEASE.md#check-the-signer). Don’t uninstall or clear storage. |
 | F-Droid can’t find BRC | [Add the independent Unsigned Media Apps repository](INSTALL.md#f-droid-updates), compare its fingerprint, enable it and refresh. Search **Blackbird Radio Club**. |
-| F-Droid shows Open | Look under **Versions**. If the installed and suggested versions are both 0.8.1 (80), no update is needed for this release. Check update and notification preferences for later releases. |
+| F-Droid shows Open | Look under **Versions**. If the installed and suggested versions are both 0.8.2 (82), no update is needed for this release. Check update and notification preferences for later releases. |
 
 ## Music Radar
 
 | What you see | What to try |
 | --- | --- |
+| Read player shows no song | Make sure exactly one app is playing. Check that the player shares a song and artist. If you see a programme name, date or rewind time, choose a BBC station and check recent tracks. |
+| I don’t want to enable notification access | Choose the station directly. **Read player** is optional and appears from Android 8.1 onwards. |
+| The song is different | BBC listings can lag or lead a rewound player. Look at earlier songs, refresh, or swap the title and artist in a player suggestion. Verify the mix before saving. |
+| I can’t see the shortcut | Edit Quick Settings to add **BRC Find track**. It may appear on a later page. On Android 13 and later you can also add it from the bottom of **Find live track**. [See the steps](MUSIC-RADAR.md#add-the-pull-down-shortcut). |
 | No Radar tab | Check **About** in **Blackbird Radio Club**. The old BlackYT Phone browser shortcut belongs to an earlier prototype. [Update the Android app](INSTALL.md). |
 | A missing station | Clear filters, switch between **BBC Sounds** and **Internet**, or choose **＋ Add** and use the station’s official public link. |
 | No show or an incomplete schedule | Check UK time, **7 days**, another date or **Try again**. Some stations are part-time. Check the broadcaster’s own page. |

@@ -1,6 +1,10 @@
 # Blackbird Radio Club privacy
 
-Unsigned Media Ltd · Version 0.8.1 · 14 December 2026
+Unsigned Media Ltd · Version 0.8.2 · 18 December 2026
+
+Find live track can request recent music credits directly from the BBC for a selected station. The BBC receives the station identifier. This works without special access. Opening the shortcut alone makes no station request.
+
+Read player is optional. Android requires notification access, a broad permission that may expose private notifications and media sessions. The app requests no notification categories on supported Android versions and does not process notification content. Tapping Read player checks active media sessions locally for one playing external app and previews a possible artist and title. BRC does not record audio or keep a player log. Save find stores a chosen credit on this device. Tapping + Playlist starts a recording search with the displayed artist and title. You can turn off BRC in Android Settings under Notification access at any time.
 
 BRC keeps playlists, recent searches, listening history, progress, starred stations and shows, notes, preferences and saved finds on the device. It has no app account, cloud library, advertising SDK or analytics SDK. Uninstalling or clearing storage removes local data. The app does not request microphone access.
 

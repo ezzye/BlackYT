@@ -1,0 +1,84 @@
+{
+  "app": "Blackbird Radio Club",
+  "versionName": "0.8.2",
+  "versionCode": 82,
+  "tag": "v0.8.2",
+  "applicationId": "uk.blackyt.app",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "checked": "2026-12-18",
+  "file": "Blackbird-Radio-Club-0.8.2.apk",
+  "bytes": 7274029,
+  "sha256": "2624403b0dd1779bc13701ee1328c82895ec5bf8c278f4584c8e181d5288fcfa",
+  "signerSha256": "6a475af54a417cdcf425f38bd599227d29b6cd8d4e31ddc1346fe00d475bacf8",
+  "storeApk": "https://apps.streamit2.me/fdroid/repo/uk.blackyt.app_82.apk",
+  "storeRepository": "https://apps.streamit2.me/fdroid/repo?fingerprint=5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F",
+  "repositoryFingerprint": "5B484B98F9E983E37E095828EDC43E1203EBDE67E734BC3670F7AEE26C3BC91F",
+  "verifiedIndexes": [
+    "v1",
+    "v2"
+  ],
+  "signatureChecks": {
+    "apksignerVerified": true,
+    "signers": 1,
+    "schemes": [
+      "v2",
+      "v3"
+    ],
+    "previousPublicRelease": "v0.8.1",
+    "previousVersionCode": 80,
+    "previousApkSha256": "355173dbdcd34676f408b8fc9c124ddb96d1fc1c29a0d36519db2d4acea766f3",
+    "previousSignerMatches": true
+  },
+  "sourceCheck": {
+    "androidRevision": "d21611a8cc747ffdb28eadead328507948667ec1",
+    "filesAndModesMatched": 154,
+    "releaseArchiveSHA256": "a4d9c260d93e20a29b4e7aafbef81f2245d28aa49093616b893cef58c180cdfb",
+    "releaseBundleSHA256": "c0ae8b4a56227582289289800c78440d0b080e87a86e947f7f5900bb89e2c7c3",
+    "build": "Two clean standalone builds with Gradle 8.13, JDK 17, Android SDK 36 and Build Tools 35.0.0, using cached dependencies.",
+    "combinedRepositoryBuild": "All 188 other entries match. The Android subdirectory build records NO_SUPPORTED_VCS_FOUND in META-INF/version-control-info.textproto. Use the standalone Git revision for exact reproduction.",
+    "comparison": "F-Droid apksigcopier followed by apksigner and a byte-for-byte comparison with the signed release APK.",
+    "unsignedSha256": "6c8da396711b0d074c400376480e52e6c89442dc22fa28d6531c1faee686c04e",
+    "signedSha256": "2624403b0dd1779bc13701ee1328c82895ec5bf8c278f4584c8e181d5288fcfa",
+    "reconstructedSha256": "2624403b0dd1779bc13701ee1328c82895ec5bf8c278f4584c8e181d5288fcfa",
+    "exact": true,
+    "members": 189
+  },
+  "unitTestVariants": {
+    "debug": {
+      "tests": 157,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "release": {
+      "tests": 157,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "lintErrors": 0,
+  "lintWarnings": 19,
+  "lintWarningTypes": {
+    "AppLinkWarning": 1,
+    "ExportedService": 1,
+    "DataExtractionRules": 1,
+    "ObsoleteSdkInt": 2,
+    "UnusedResources": 1,
+    "SetTextI18n": 13
+  },
+  "deviceChecks": {
+    "date": "2026-12-18",
+    "pixel": "Pixel 10 Pro XL, Android 17. In-place USB upgrade from build 80 through an unpublished test candidate to build 82. Five local data store fingerprints matched across each installation. Installed APK hash checked.",
+    "bbcSounds": "BBC Radio 1. Quick Settings → BRC Find track → Read player. Live title and artist matched the separate BBC station list. The selected Bleachers recording was saved, checked in Library and removed with the temporary playlist.",
+    "emulator": "Android 16 fresh installation of the identical signed APK. BBC Radio 1 returned Slade. The recording was added and reopened in Library with notification access off.",
+    "playProtect": "No Play Protect result for build 82. The previous screenshot was for build 80 only.",
+    "scope": "These device checks used the signed APK before publication. Song credits and recording availability vary. No automatic update or audible playback quality claim."
+  },
+  "guide": {
+    "file": "BRC-Android-Guide.html",
+    "bytes": 4771348,
+    "sha256": "a469cf8fdc8de93c534522ae5962c9f9f9bcdcf264b739c2774bf5b2ed75849a"
+  }
+}
